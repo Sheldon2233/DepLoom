@@ -4,7 +4,7 @@
 
 MASHIRO MAO · December 2026 · Technical preprint v1.0 · Self-published, not peer reviewed
 
-[**Read the paper**](paper/DepLoom.pdf) · [**Watch the carton replay**](figures/crossing.mp4) · [Reproduce the experiments](replay/README.md) · [Check the counts](data/README.md) · [中文版](README.zh-CN.md)
+[**Read the paper**](paper/DepLoom.pdf) · [**Watch the carton replay**](figures/crossing.mp4) · [Reproduce the experiments](replay/README.md) · [Check the counts](data/README.md) · [Results ZIP](data/results.zip?raw=true) · [中文版](README.zh-CN.md)
 
 A robot is carrying a cup. Its wrist hides part of the rail, and the controller has time to retrieve **one tile** from two previous depth frames. Which tile could change a decision to wait?
 
@@ -47,6 +47,12 @@ A robot is carrying a cup. Its wrist hides part of the rail, and the controller 
 ¹ With a single direction and time, all positive tiles tie on the path–time count. The two coverage rules coincide by construction. EC² uses disjoint full-archive decision labels, equal costs and uniform compatible histories. The legacy column `direct` in the replay refers to this one-step comparison.
 
 At 60 ms the window-based choice recovers 200,132 of 202,865 recoverable waits, or **12.80% of all 1,562,976 excess waits** relative to exact positions. Across the full window the gain over Coverage on ties comes from two of eight sampling phases. Five phases tie and one favors the ablation. EC² leads in the pooled comparison. These are single-step model-based decisions. Online latency, closed-loop task success and hardware performance remain open questions.
+
+### Inspect the results without running code
+
+[Download 50 replay tables and 44 supplementary files](data/results.zip?raw=true) · [Table guide](data/RESULTS.md) · [Frozen v1.0 release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.0)
+
+The numerical supplement includes camera-level records at four sampling pitches, label and timing controls, and the full outputs of the v1.0 replay. The warm-cache benchmark times ranking alone. The joint rule has a slightly lower median ranking time in that benchmark.
 
 ### Reproduce locally
 
