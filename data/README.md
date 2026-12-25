@@ -10,6 +10,19 @@ python tools/test_verify.py
 
 The verifier computes the integer-grid bowl results from motion samples and visibility masks. It compares each reconstructed row with the saved counts. For the continuous-center check and carton experiments it aggregates archived counts and checks consistency across tables. The [full replay](../replay/README.md) regenerates these experiments from frozen inputs.
 
+## Analyses added in v1.1
+
+| File | One row | Reproduce and verify |
+|:--|:--|:--|
+| [changes.csv](changes.csv) | One bowl observation group where the two rankings select different addresses | `python tools/evidence.py` |
+| [timing_case.csv](timing_case.csv) | One current carton center in camera 4, phase 0, approach −12 mm, right step, view 2 | `python tools/timing_case.py` |
+
+In **changes.csv**, `batch`, `mask` and `view` identify the group. The column `histories` counts compatible trajectories and `eligible` counts recoverable history–path–time decisions. The prefixes `full_` and `tie_` denote the per-ray ranking and the tie ablation. Both read at most one tile. Each prefix has a tile address, supported path–time count T, position coverage Q, and a recovery count split by the measured evidence. In the `one` category, at least one measured bit suffices on its own. In `joint_only`, the complete reading suffices and each bit alone leaves a blocker. The difference between the two totals gives `net`. All 14 rows use the original ray counts.
+
+In **timing_case.csv**, the columns `outer`, `inner` and `full` count recoveries at 60 ms from each of two candidate addresses and the complete archive. The two candidate counts overlap. The `histories` column counts all histories at that center.
+
+Both commands above verify the saved rows by default. Pass `--write` to regenerate a file. Run `python tools/timing_figure.py` to rebuild [Figure 6](../figures/timing.svg) from the per-center and time-sweep data. With the [replay dependencies](../replay/requirements.txt) installed, `python tools/compare_supports.py` compares the supported sets for every nonempty address. It reports all groups with a nonconstant clearance profile and, separately, groups that trigger a read. The latter supply Table 5.
+
 ## Counting units
 
 A wait is **recoverable** when the current view requires waiting and the same check using the complete visible history allows the requested motion. A one-tile rule recovers the wait if the check passes after reading its selected tile. The reported percentage is 100 times total recovered divided by total recoverable waits. The pool includes every eligible path and dispatch time for the bowl, and the requested direction and specified evaluation times for the cartons.

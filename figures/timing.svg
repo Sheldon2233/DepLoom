@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="378" viewBox="0 0 1020 378">
+<title>Recovery in a single observation and across dispatch times</title>
+<rect width="1020" height="378" fill="white"/>
+<text x="8" y="27" fill="#142635" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">A   Recovered histories at 60 ms</text>
+<text x="531" y="27" fill="#142635" font-size="23" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">B   Per ray minus one-step EC²</text>
+<path d="M506 6 L506 365" stroke="#CAD6DF" stroke-width="1.3"/>
+<rect x="14" y="49" width="21" height="14" fill="#00786D"/>
+<text x="43" y="63" fill="#00786D" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Outer (90 total)</text>
+<rect x="246" y="49" width="21" height="14" fill="#496689"/>
+<text x="275" y="63" fill="#496689" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="700">Inner (56 total)</text>
+<text x="531" y="63" fill="#374F63" font-size="19" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start" font-weight="400">Recovery difference (percentage points)</text>
+<path d="M48 298.0 L486 298.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="38" y="305.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<path d="M48 247.0 L486 247.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="38" y="254.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">10</text>
+<path d="M48 196.0 L486 196.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="38" y="203.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">20</text>
+<path d="M48 145.0 L486 145.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="38" y="152.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">30</text>
+<path d="M48 94.0 L486 94.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="38" y="101.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">40</text>
+<text x="76" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">112</text>
+<text x="76" y="289" fill="#374F63" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text x="130" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">113</text>
+<text x="130" y="289" fill="#374F63" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">0</text>
+<text x="184" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">114</text>
+<rect x="185" y="292.9" width="17" height="5.1" fill="#496689"/>
+<text x="238" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">115</text>
+<rect x="239" y="282.7" width="17" height="15.299999999999999" fill="#496689"/>
+<text x="292" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">116</text>
+<rect x="274" y="252.1" width="17" height="45.9" fill="#00786D"/>
+<rect x="293" y="267.4" width="17" height="30.599999999999998" fill="#496689"/>
+<text x="346" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">117</text>
+<rect x="328" y="206.2" width="17" height="91.8" fill="#00786D"/>
+<rect x="347" y="247.0" width="17" height="51.0" fill="#496689"/>
+<text x="400" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">118</text>
+<rect x="382" y="160.3" width="17" height="137.7" fill="#00786D"/>
+<rect x="401" y="221.5" width="17" height="76.5" fill="#496689"/>
+<text x="454" y="324" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">119</text>
+<rect x="436" y="114.4" width="17" height="183.6" fill="#00786D"/>
+<rect x="455" y="190.9" width="17" height="107.1" fill="#496689"/>
+<path d="M48 298 L486 298" stroke="#374F63" stroke-width="1.5"/>
+<text x="268" y="361" fill="#142635" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Current carton distance (mm)</text>
+<path d="M584 282.0 L1005 282.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="573" y="288.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">-8</text>
+<path d="M584 228.0 L1005 228.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="573" y="234.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">-4</text>
+<path d="M584 174.0 L1005 174.0" stroke="#374F63" stroke-width="1.3"/>
+<text x="573" y="180.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">0</text>
+<path d="M584 120.0 L1005 120.0" stroke="#CAD6DF" stroke-width="1.3"/>
+<text x="573" y="126.0" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="end" font-weight="400">+4</text>
+<rect x="585.0" y="174" width="90.25" height="119.1407154092135" fill="#496689"/>
+<text x="630.125" y="312.1407154092135" fill="#496689" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-8.83</text>
+<rect x="677.25" y="174" width="100.5" height="24.503886404099177" fill="#496689"/>
+<text x="727.5" y="217.50388640409918" fill="#496689" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-1.82</text>
+<rect x="779.75" y="114.17450028343973" width="100.5" height="59.82549971656027" fill="#00786D"/>
+<text x="830.0" y="106.17450028343973" fill="#00786D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+4.43</text>
+<rect x="882.25" y="153.4980694980695" width="100.5" height="20.501930501930502" fill="#00786D"/>
+<text x="932.5" y="145.4980694980695" fill="#00786D" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">+1.52</text>
+<rect x="984.75" y="174" width="18.5" height="41.86880951024909" fill="#496689"/>
+<text x="980" y="246.8688095102491" fill="#496689" font-size="17" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="700">-3.10</text>
+<text x="589.125" y="336" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">40</text>
+<text x="691.625" y="336" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">50</text>
+<text x="794.125" y="336" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">60</text>
+<text x="896.625" y="336" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">70</text>
+<text x="997" y="336" fill="#374F63" font-size="18" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">80</text>
+<text x="794" y="366" fill="#142635" font-size="20" font-family="Arial, Liberation Sans, sans-serif" text-anchor="middle" font-weight="400">Dispatch after exposure (ms)</text>
+</svg>
