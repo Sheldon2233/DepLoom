@@ -1,8 +1,16 @@
-# Three decisions you can reproduce
+# Worked decisions
 
-[Paper, sections 7–9](../paper/DepLoom.pdf) · [Method](method.md) · [Project](../README.md)
+## A complete v1.2 example
 
-All examples use the Python standard library. The first two use the bowl motion samples and masks. The third reconstructs one carton view from a visibility record. Each run keeps stored historical depth out of ranking.
+Run `python study/example.py` with NumPy installed. Figure 1 in the [current paper](../paper/DepLoom.pdf) uses mask 68 and an all-background current view. The older A strip is the expected-gain winner. Its worst loss is 82 requests. C at −80 ms minimizes that loss at 55. Assigning 1.1575% of the prior to a particular path can bring the newer A strip level with the older one.
+
+For the possible path −74, −70, −73 mm, the older A strip returns 18 background bits. Both first failures are 40 ms, so the controller waits. A separate replay with A at −40 ms gives `0000100000` and deadlines 54 and 81 ms. This permits 14 + 41 additional requests. The controller gets only one of those two returns. The older program below labels the background group view 16 by insertion order. The v1.2 arrays number it 0 after sorting the signatures.
+
+## Three v1.1 examples
+
+[v1.1 paper, sections 7–9](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) · [Method](method.md) · [Project](../README.md)
+
+The three examples below use the Python standard library. The first two use the bowl motion samples and masks. The third reconstructs one carton view from a visibility record. Each run keeps stored historical depth out of ranking.
 
 ## One view, six addresses
 

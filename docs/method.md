@@ -1,6 +1,8 @@
-# What is selected before a depth read?
+# Per-ray position coverage in v1.1
 
-[Preprint](../paper/DepLoom.pdf) · [Worked examples](examples.md) · [Replay protocol](../replay/README.md)
+The [v1.2 paper](../paper/DepLoom.pdf) uses this rule as a baseline. The [new selector](../study/envelope.py) ranks whole response patterns by the number of compatible histories and the requests each reading resolves. See [the study](../study/README.md) for the graph calculation and [related work](related-work.md) for the overlap with earlier methods.
+
+[v1.1 preprint](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) · [Worked examples](examples.md) · [Replay protocol](../replay/README.md)
 
 DepLoom maps a candidate stopping motion to one archived depth address. The camera, motion family and visible ray coordinates are given. The available actions are **read one tile** or **skip**. Each replay begins from the same state for all selectors.
 
@@ -55,6 +57,6 @@ For a given tile, let $P_x$ contain all patterns that could arise from histories
 
 An address counts once per observation group. These are counts of candidate addresses, not decisions or trials. `python tools/compare_supports.py` checks each position and request, including nonconstant groups that skip retrieval. The actual frequency of a useful pattern is a separate quantity.
 
-## What the experiments leave open
+## Scope of the original experiments
 
-The bowl uses synthetic occlusion masks and prescribed motion. The cartons use exported visibility and known rail geometry. The selector has a one-transfer constraint and the verifier samples time at 1 ms. The next control experiment would measure the time to obtain visibility, rank addresses, fetch the chosen tile and verify a step, then compare erroneous releases and task completion across independent closed-loop episodes. The released programs operate on replay inputs only.
+The bowl uses synthetic occlusion masks and prescribed motion. The cartons use exported visibility and known rail geometry. The selector has a one-transfer constraint and the verifier samples time at 1 ms. The follow-up in v1.2 measures query time under several storage layouts and runs repeated kinematic tasks. A physical evaluation still needs independent clearance measurements and the cost of estimating visibility.

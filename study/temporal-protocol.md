@@ -1,0 +1,9 @@
+# Temporal check of observation support
+
+This follow-up responds to the poor four-frame retention in the midpoint sample. It is a development and temporal evaluation on the same 24 object and lighting sequences. No new class, camera or laboratory is held out. The choice of a 10 mm tolerance and the following rule were informed by the midpoint diagnostic. Record the specification before inspecting additional depths.
+
+Keep the same 16 fixed rays, camera calibration, mesh, annotation and eight alternative tracks as in [the initial design](sensor-protocol.md). For a candidate track, count the valid measurements for which its predicted surface intersects the ray. Let the mismatch fraction be the share whose absolute predicted and measured depths differ by more than 10 mm. A candidate with no valid predicted hits provides no constraint and is retained. Record any such cases.
+
+For object i set the threshold to the largest mismatch fraction among the 32 unshifted midpoint tracks of the other two objects. Freeze these fractions at 17/35, 17/35 and 8/17 for objects 1, 2 and 3. A track passes if its fraction is at most the threshold. No shifted samples enter this fit. The tolerance and form of the procedure were chosen after seeing results for all three objects at their midpoints.
+
+Collect the same eight-frame windows at sorted indices floor(n/4) and floor(3n/4) for each sequence of n exposures, using offsets −4 through +3. Score the resulting 96 four-frame clips, disjoint from the 48 midpoint clips. Report reference and translated survival for each object and shift, along with the same three direct controls at 10 mm. Report how often exactly the reference track survives among the nine. No tuning on the new time windows. This test evaluates support for an annotated pose among artificial alternatives. The robot simulations use their original observation model.

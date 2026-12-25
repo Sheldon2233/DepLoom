@@ -1,6 +1,6 @@
 # Public record
 
-[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](replay/README.md)
+[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](study/README.md)
 
 **MASHIRO MAO** · *DepLoom: Selecting One Cached Depth Tile Under Occlusion*
 
@@ -11,6 +11,15 @@ The dates below refer to the public repository. GitHub displays times in the rea
 | v1.0 · December 2026 | Six-page technical preprint, five figures, the one-tile position score, post-read check, tie ablation, two replay studies, numerical inputs and independent verification. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.0) · [PDF at 1073dbc](https://github.com/Sheldon2233/DepLoom/blob/1073dbcc367de4685b12c2a7910c153fcd7fe664/paper/DepLoom.pdf) · [Selector](https://github.com/Sheldon2233/DepLoom/blob/1073dbcc367de4685b12c2a7910c153fcd7fe664/replay/src/choose_tile.py) |
 | Numerical supplement · December 2026 | Outputs from the v1.0 replay and separate sensitivity tables, including sampling pitches, label definitions and warm-cache timing. | [Commit 17a99b9](https://github.com/Sheldon2233/DepLoom/commit/17a99b9c54bcb7a6e162ed66e4b851374a604f5b) · [Archive guide](https://github.com/Sheldon2233/DepLoom/blob/17a99b9c54bcb7a6e162ed66e4b851374a604f5b/data/RESULTS.md) |
 | v1.1 · December 2026 | Nine-page revision, the numerical supplement, a criterion for a strict coverage gap, and new analyses of the existing inputs and counts. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) · [PDF](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) |
+| v1.2 · December 2026 | Four-page short paper, twenty-page technical preprint, graph inference, reference comparisons, task simulation, dense archive measurements and a recorded-depth test. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom.pdf) |
+
+## What changed in v1.2
+
+- **Method.** Expected recovery under a uniform history prior already appeared as an enumerated control. The new calculation operates on a layered motion graph. It also gives the worst loss, first challenger under a mixture prior and a decomposition of recoverable waits.
+- **Comparisons.** The matched gate isolates ranking from additional reads. The first DIRECT test is evaluated separately from EC², including overlapping decision regions. A two-stage analysis separates stopping after the first return from changing the second address.
+- **New evidence.** A planar MuJoCo fixture, fixed and continuous registration errors, bounded substitution tests, 36,864 first-release episodes and 6,144 four-visit disturbances extend the two earlier rails. A separate test uses 576 TUD-L depth frames for observation consistency.
+- **Timing.** Lookups, selection, online checking and hypothetical service delays have separate measurements. Both compressed and uncompressed storage appear in the comparison.
+- **Archival record.** The original replay source, numerical supplement and verification tools remain unchanged. The new [study guide](study/README.md), [data dictionary](data/study/README.md) and [method comparison](docs/related-work.md) document v1.2.
 
 ## What changed in v1.1
 

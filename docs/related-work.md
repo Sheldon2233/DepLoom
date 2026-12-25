@@ -1,0 +1,42 @@
+# What is specific to DepLoom?
+
+[Short paper](../paper/DepLoom-Short.pdf) · [Definitions and proofs](../paper/DepLoom.pdf) · [Reproduction](../study/README.md) · [Version history](../CHANGELOG.md)
+
+The controller has a motion to check, a finite set of compatible histories, and a limit on how much of the past it can retrieve. It may use the pose and visibility of each archived strip before a read. It must decide before seeing the actual return. A motion passes only when the common post-read deadline exceeds the requested delay.
+
+The useful distinction is between **the information criterion**, **its computation**, and **the observation model**. A new code path for an old criterion can change cost without changing the decision. Identical decisions against a direct implementation are a correctness check.
+
+## What the earlier versions contain
+
+The [original selector](https://github.com/Sheldon2233/DepLoom/blob/v1.0/replay/src/choose_tile.py) ranks by coverage of possible present positions. The [v1.1 paper](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) already compares it with a uniform expected-recovery optimum obtained by enumeration. A change from the old per-ray rule to that objective alone would leave the computational question open.
+
+The [v1.2 graph](../study/envelope.py) represents response-dependent utility at the exposure that produces it. It computes expected release counts, worst losses relative to a history-informed address and, with [one more calculation](../study/stability.py), the smallest mixture weight at which another address can tie. A four-term accounting separates the recoveries that a new ranking can reach from those that require additional information. [A bounded-error extension](../study/bit_errors.py) changes the local deadlines while retaining the same counting pass.
+
+## Method-level comparison
+
+| Prior result | Shared idea | Distinction relevant to the experiment |
+|:--|:--|:--|
+| [NanoMap](https://doi.org/10.1109/ICRA.2018.8463195) · [Lee et al.](https://arxiv.org/abs/2411.04326) | Search stored depth or project a candidate trajectory into earlier views. | Here one strip is selected before inspecting any target measurements from history. The timing test compares this restriction with searching all available blocks. |
+| [FootQuery](https://arxiv.org/abs/2609.21447) | Future action directs retrieval from historical depth. | FootQuery conditions learned feature retrieval on predicted touchdowns. Our observation returns a discrete pattern with an explicit feasible set and stopping deadline. |
+| [Looking for Trouble](https://ece.uwaterloo.ca/~sl2smith/papers/2022ICRA-Looking_for_Trouble.pdf) · [Visibility-Aware Mobile Grasping](https://arxiv.org/abs/2605.02487) | Predict how occluded motion affects a planned action and control visibility. | These studies help decide where to sense or move. A past exposure has a fixed pose and mask. The problem here is which historical evidence to fetch. |
+| [Athena](https://doi.org/10.3390/jsan7010005) · [Check Your Blind Spots](https://arxiv.org/abs/2611.23030) · [The Decision Value of Perception Compute](https://arxiv.org/abs/2609.35910) | Decisions guide sensor delivery, spatial processing or time spent on perception. | A decision-aware budget is established. Our specific inputs are predicted historical responses and latest permissible dispatch times. The streaming and batched controls test whether the transfer assumption matters. |
+| [Krause and Guestrin](https://arxiv.org/abs/1401.3474) · [Acquisition Conditioned Oracle](https://proceedings.mlr.press/v235/valancius24a.html) | Choose evidence for its expected decision value. Extra observations can be complementary. | Our objective is an instance of one-step information value. Explicit enumeration and the graph must agree under a common prior. The two-step control includes branches requiring two readings. |
+| [Covering approximations](https://doi.org/10.1186/s40064-016-2670-y) · [Cost-constrained feature selection](https://arxiv.org/abs/1209.5601) | Count cases fully contained in a decision set. | Per-ray coverage counts each compatible present position once per request. Expected recovery assigns weight to histories and credits only responses that permit a motion. |
+| [EC²](https://proceedings.neurips.cc/paper/2010/hash/1e6e0a04d20f50967c64dac2d639a577-Abstract.html) · [DIRECT, Eq. 3](https://doi.org/10.1609/aaai.v29i1.9694) · [Bayesian active edge evaluation](https://www.ijcai.org/proceedings/2018/679) | Choose informative tests on equivalence classes or overlapping decision regions. | A partial distinction can eliminate many pairs without clearing a motion. The [matched implementation](../study/direct.py) compares the first test only. The known-time experiment also includes histories permitting either direction. |
+| [Sum-product](https://doi.org/10.1109/18.910572) · [Structured prediction cascades](https://proceedings.mlr.press/v9/weiss10a.html) | Local message passing and constrained path extrema. | The observation class first induces a common deadline. This makes the tile payoff local, so path counts and prefix or suffix extrema suffice to evaluate all deterministic addresses. |
+| [Wang and Boutilier](https://ijcai.org/proceedings/2003/46) · [Berger and Berliner](https://scholars.duke.edu/publication/652713) · [Jansen and Schollmeyer](https://arxiv.org/abs/2605.10495) | Worst-case regret, contamination and stability of Bayes acts. | We keep the verifier fixed, allow arbitrary reweighting of the same feasible paths in the mixture component, and propagate the smallest compatible payoff of the nominal winner. The result includes a concrete path for each first challenger. |
+| [Jaulin](https://doi.org/10.1016/j.robot.2011.03.005) · [Hamming](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x) | Relax inconsistent constraints and reason about shared noisy readings. | A bounded observation changes how many requests an address can guarantee. The distance criterion is classical. The [recorded-depth diagnostic](../study/sensor-protocol.md) and bounded-bit simulation concern different error models. |
+
+## How to interpret the comparisons
+
+**First test.** EC² and DIRECT target a sequential decision problem. With equal costs, a common one-read cap and full-archive deadline labels, their objectives can be evaluated exactly. Performance comparisons in the paper cover these encodings and their first tests. Athena, FootQuery and the navigation systems have different interfaces and serve as related work. We have no matched task-level comparison with those systems.
+
+**Computation.** Enumerating the same expected objective is a strong control. Where only the mean is needed and geometry repeats, a precomputed pattern-to-terminal table can answer queries faster than fresh message passing. The online advantage over a full read depends on how the data are stored.
+
+**Evidence.** The camera-block ranges measure sensitivity within the given fixtures. In the repeated task a streaming filter can outperform every retrospective policy. The [TUD-L source](https://bop.felk.cvut.cz/datasets/) supplies recorded depth and annotated poses, without independent labels for these simulated robot actions.
+
+## Search record
+
+The review followed the cited papers, proceedings and public implementations across robot perception, planning, information acquisition, decision regions, graphical inference, robust decisions and set-based estimation. Search terms included “historical depth retrieval”, “trajectory visibility”, “decision-guided perception”, “decision region determination”, “active edge evaluation”, “value of information graphical models”, “minimax regret query”, “prior contamination”, “positive region feature selection” and “set-membership localization outliers”.
+
+Public code and project materials consulted include [NanoMap ROS](https://github.com/peteflorence/nanomap_ros), [FootQuery](https://github.com/beiketaoerge/footquery), [DGSP](https://github.com/kongwoang/DGSP), [visibility-aware grasping](https://github.com/AdaCompNUS/Visibility-Awared-Mobile-Grasping) and [hyperedge cutting](https://github.com/personalrobotics/hyperedge_cutting). The cited papers define the comparisons. No third-party policy weights or reported success rates were substituted for replay results. The review covers accessible public records as of December 2026. Publication priority cannot be established by this search.

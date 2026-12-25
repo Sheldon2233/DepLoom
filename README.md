@@ -3,129 +3,121 @@
 # DepLoom
 ### Selecting One Cached Depth Tile Under Occlusion
 
-**MASHIRO MAO** &nbsp; · &nbsp; Robotics technical preprint v1.1 &nbsp; · &nbsp; December 2026
+**MASHIRO MAO** · Robotics technical preprint · v1.2 · December 2026
 
-[**Paper (PDF)**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Simulation video**](figures/crossing.mp4) &nbsp; · &nbsp; [**Worked examples**](docs/examples.md) &nbsp; · &nbsp; [**Results**](data/RESULTS.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
+[**Short paper · 4 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 20 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](study/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
+
+[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.2.zip) · [Simulation video](figures/crossing.mp4) · [Results](data/study/README.md) · [Prior work](docs/related-work.md) · [BibTeX](paper/DepLoom.bib)
 
 </div>
 
-As a robot carries a cup, its wrist obscures part of a rail. Four bowl positions fit the current view. Only one would block the next step. The controller can fetch **one of six historical depth tiles**. How can it tell which one to read before seeing any of them?
+A robot is carrying a cup past a moving bowl. Its wrist blocks the latest view. **If there is time to read just one strip of an earlier depth image, which strip could change the decision to wait?**
 
-[![The controller ranks six addresses before reading depth. A ray in the middle tile of the previous frame can rule out the blocking position.](figures/selection.png)](docs/examples.md)
+[![Two historical tiles tie in position coverage. The older one has higher expected gain but leaves this particular motion blocked.](figures/choice.svg)](docs/examples.md)
 
-**The idea.** Work backward from the stopping constraint. For each historical ray, predict which current obstacle positions could have produced a hit or background. If a possible return rules out every blocker, count the positions it supports. Count each position once per path and dispatch time within a tile. Read the highest-scoring tile and verify the motion against **all** its measured returns.
+Both strips cover 2,091 pairs of possible positions and requests. The older strip gains **24.89 requests per history** on average, compared with **24.25** for the newer one. In the last two rows a separate replay of the same history shows what each address would return. The policy can read just one. [Run this example](study/example.py) or [inspect the six candidate tiles](docs/examples.md).
 
-**The finding.** Ranking by position coverage instead of using it to break ties changes 9 of 366 choices in the first bowl replay. Those changes recover 682,014 additional history–path–time decisions, raising recovery from 56.34% to 58.07%. A second scene shows why counting possible positions can mislead when some useful returns are rare.
+## What the graph computes
 
-[Download v1.1](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.1.zip) · [First public manuscript](https://github.com/Sheldon2233/DepLoom/blob/1073dbcc367de4685b12c2a7910c153fcd7fe664/paper/DepLoom.pdf) · [Version history](CHANGELOG.md) · [Cite](#citation)
+A request is a motion and a dispatch delay. At selection time, the controller knows the current view, its past poses, calibrated visibility and the bound on obstacle motion. It can predict what a strip would show for each possible state. It has yet to see the actual historical measurements.
 
-## Try one decision
+1. **Work backward from clearance.** For each motion, find the first delay that fails at each possible current position. Pass the earliest reachable failure backward through the motion graph. Merge vertices that predict the same complete tile response.
+2. **Count the decisions a read can change.** Combine the number of paths reaching each vertex with the number of compatible continuations. Weight its additional passing requests by that count. The best mean matches direct enumeration on **65,487 candidate addresses** across 9,830 observation groups.
+3. **Find where that choice loses.** Propagate the largest alternative gain along feasible paths. This gives the worst loss against a single address chosen with knowledge of the history. A further pass identifies a competing tile and the smallest change to the prior that can bring it level.
+4. **Verify the measured tile.** Release a requested motion only if it passes for every surviving history. The worked example shows why a high score cannot authorize motion by itself.
 
-With Python 3.10+ and the standard library, run the following from the extracted repository.
+[Selector](study/envelope.py) · [Stability and counterexamples](study/stability.py) · [Bounded errors](study/bit_errors.py) · [Two-read policy](study/two.py) · [Derivations](paper/main.typ)
 
-```bash
-python tools/explain.py --case ranking
-```
+The [previous version](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) already computed the mean by enumeration as a reference. This revision gives a graph calculation for the mean, the largest loss and sensitivity to the prior. It measures how much of the shortfall is attributable to ranking and how much requires different information. The [comparison with prior work](docs/related-work.md) covers historical depth retrieval, decision-guided sensing, value of information and decision regions.
 
-The script computes all six scores from the current observation, historical visibility and motion geometry. It freezes both choices before replaying 6,330 compatible histories. Three candidates illustrate the tradeoff in mask 68, view 16.
+## How much can one read recover?
 
-| Tile | Supported path–time pairs | Position–request pairs | Recovered after the read |
-|:--|--:|--:|--:|
-| C at −80 ms · Coverage on ties | 82 | 1,052 | 56,640 |
-| A at −40 ms · DepLoom | 41 | 2,091 | 153,486 |
-| A at −80 ms · one-step EC² | 41 | 2,091 | 157,563 |
+A recoverable wait is a request that the current view blocks and the complete archive would clear. Each method can read at most one historical tile. All use the same post-read check. The metric pools requests over the 40–80 ms window. **These percentages concern single decisions.** Task completions appear below.
 
-Both A tiles cover the same number of position–request pairs. The per-ray rule selects the newer one. The older one actually recovers 4,077 more decisions. [Inspect both outcomes and the six candidates](docs/examples.md#one-view-six-addresses).
-
-## What the score measures
-
-[Prior depth search](https://arxiv.org/abs/2411.04326) finds past views of a path. [Athena](https://doi.org/10.3390/jsan7010005) schedules sensing around decision variables. [EC²](https://proceedings.neurips.cc/paper/2010/hash/1e6e0a04d20f50967c64dac2d639a577-Abstract.html) values separation between classes of hypotheses. DepLoom asks which **visible archived rays could exclude the positions that block a particular motion** under a one-tile budget. The [method note](docs/method.md) gives the ranking equations, post-read verifier, comparison protocol and relation to [DIRECT](https://doi.org/10.1609/aaai.v29i1.9694).
-
-## Results
-
-A wait is *recoverable* when the current image requires waiting and the complete visible archive would permit motion. **Recovery** is the fraction of those waits resolved by the chosen tile. The unit is a single simulated decision. Trajectories and neighboring dispatch times share observations.
-
-### Does position coverage matter beyond tie-breaking?
-
-*Coverage on ties* is an internal ablation. It maximizes the number of supported path–time pairs and compares position coverage only among tied candidates. The per-ray rule ranks directly by position coverage.
-
-| Bowl replay | Per ray | Coverage on ties | Difference in pp [95% interval] | Changed groups |
+| Selection rule | Bowl 1 | Bowl 2 | Cartons | Planar disk |
 |:--|--:|--:|--:|--:|
-| First 128 masks | 58.07% | 56.34% | +1.72 [0.66, 3.04] | 9 / 366 |
-| Additional 128 masks | 59.57% | 58.39% | +1.18 [0.23, 2.44] | 5 / 354 |
-| Equal rays, first batch | 52.01% | 48.96% | +3.05 [1.46, 4.93] | 15 / 223 |
+| Coverage on ties | 56.34% | 58.39% | 91.45% | 69.63% |
+| Per-ray coverage | 58.07% | 59.57% | 94.99% | 76.09% |
+| Joint position coverage | 58.86% | 60.90% | 94.99% | 78.92% |
+| EC², first test | 54.93% | 57.70% | 96.16% | 73.07% |
+| DIRECT, first test | 54.32% | 56.91% | 96.16% | 72.75% |
+| Mean gain, same trigger as per ray | 60.10% | 62.29% | 96.61% | 84.90% |
+| **Mean gain, graph or enumeration** | **60.10%** | **62.29%** | **96.61%** | **86.10%** |
+| Full-archive recoverable waits | 39,543,751 | 38,126,824 | 8,374,287 | 18,431,921 |
 
-The first row compares 22,961,427 and 22,279,413 recoveries out of 39,543,751. Differences use unrounded counts. Paired intervals resample whole masks 20,000 times. Both batches share one scene and motion family. The tie ablation and additional comparison are retrospective.
+The mean rule directly optimizes this metric for equally weighted compatible histories. On the plane, at **2,439,467 reads for each policy**, changing only the ranking adds 1,623,018 recoveries, or **8.81 percentage points**. Allowing another 85,533 reads brings the gain to 10.01 points. Among all 42,713,538 excess waits, the mean resolves 37.16% and even the full archive resolves only 43.15%.
 
-![Seven selectors and a separate comparison of 64 matched candidate pairs.](figures/recovery.png)
+[![Decomposition of the additional waits that require better ranking, knowledge of the history or several reads.](figures/gap.svg)](data/study/gaps.csv)
 
-The right panel compares two candidates on their shared path–time set with equal ray counts. The broader candidate wins 50 pairs, ties once and loses 13. In the separate [changed-group analysis](data/changes.csv), the net difference in recoveries supported by one measured bit accounts for 97.11% of the first batch's gain over the tie rule.
+On the bowl fixture, the hidden history accounts for much of the gap. On the plane the ranking and the unavailable history cost similar amounts. EC² and DIRECT are evaluated under the same first-test budget, with an additional test for overlapping admissible motions. [First-test code](study/direct.py) · [Block comparisons](data/study/paired.csv) · [Counts](data/study/gaps.csv)
 
-### When do several rays help?
+## When does selecting a tile pay off?
 
-For the first bowl batch, scoring complete tile patterns recovers **58.86%**. The joint rule expands support in 154 of 2,104 candidate tiles in groups that trigger a read. In the additional batch it expands support in 166 of 2,023 candidates and recovers 60.90%. In the carton scene, the two rules support exactly the same position–request pairs at all 5,992 candidate addresses in groups that trigger a read. A [two-ray counterexample](docs/examples.md#two-background-returns) explains how a tile can score zero per ray yet support 3,813 position–request pairs jointly.
+**Computation.** For one group of 6,136 compatible histories, mean and worst-loss scoring takes 0.872 ms on the graph and 15.60 ms by explicit enumeration. Both receive precomputed response codes. A prebuilt index is faster for the mean alone when the geometry repeats. [Timing scope](study/README.md#local-timing)
 
-### How does timing affect the choice?
+**Storage.** On 184 paired MuJoCo depth histories, the median CPU times below include selection, access, decoding where needed and filtering of the candidate states. Geometry and predicted codes are resident. Full reads skip selection. The full archive resolves 1,123 requests before charging time, compared with 999 for one selected band. [Measurements](data/study/online.csv)
 
-[![In the same simulated scene, a read resolves a left step while the right step must wait. Click for the video.](figures/crossing.png)](figures/crossing.mp4)
+| Historical storage | Mean, one tile | All available tiles |
+|:--|--:|--:|
+| Individually compressed bands | 0.575 ms | 2.697 ms |
+| Raw range arrays | 0.261 ms | 0.041 ms |
+| Pre-extracted bits | 0.259 ms | 0.020 ms |
 
-| Cartons, lateral step 26 mm | Per ray | Coverage on ties | One-step EC² |
+**Repeated motion.** When a wait yields new observations, local gains can shrink. In 36,864 first-release episodes the mean adds 108 releases over per-ray coverage. In a separate four-visit kinematic task, an assumed 2 ms per transaction gives the following paired results. The same disturbance streams are used for every controller. The service cost is a sensitivity setting, independent of the CPU measurements above.
+
+| Four visits by 1,920 ms | Uniform / 3,072 | Persistent / 3,072 | Tiles, persistent |
 |:--|--:|--:|--:|
-| Select over 40–80 ms, evaluate at 60 ms | 98.65% | 90.41% | 94.22% |
-| Same choices, pool all 41 times | 94.99% | 91.45% | 96.16% |
-| Know 60 ms at selection | 98.45% | 98.45%¹ | 99.49% |
+| Per-ray coverage | 869 | 1,204 | 6,585 |
+| Mean, same trigger | 869 | 1,200 | 6,595 |
+| Mean | 869 | 1,211 | 10,024 |
+| Fixed pair with early stop | 869 | 1,222 | 16,898 |
+| Adaptive, up to two | 871 | 1,227 | 17,230 |
+| Full archive in one transaction | 872 | 1,234 | 87,610 |
+| Continuous filter | 881 | 1,291 | 0 retrospective |
 
-¹ With one direction and one time, all positive tiles tie on the path–time count. The coverage rules coincide by construction.
+Under persistent motion the mean adds seven completions, or 0.23 points. The paired camera range runs from −0.07 to +0.59 points. With the original read trigger it completes four fewer tasks. Continuously processing every exposure yields the highest completion count here and incurs processing outside the historical transfer count. [All service costs](data/study/route_totals.csv) · [Paired differences](data/study/comparisons.csv) · [Task design](study/route-protocol.md)
 
-![A single camera view explains the effect of return frequency. Across all views, the sign of the comparison with EC² depends on dispatch time.](figures/timing.svg)
+## What happens when observations disagree?
 
-At 60 ms the window-based choice resolves **200,132 of 202,865 recoverable waits**, or **12.80% of all 1,562,976 excess waits** relative to exact positions. EC² leads across the full window. The advantage over the tie rule comes from two of eight sampling phases. Five phases tie and one favors the ablation. [Inspect the 648-history example](docs/examples.md#four-positions-or-six).
+A [recorded-depth diagnostic](study/temporal-protocol.md) uses **576 TUD-L depth frames**. In 96 four-frame evaluation clips, strict 10 mm agreement at every predicted hit retains six reference tracks. An empirically calibrated mismatch threshold retains 95, including 54 in which the annotated track is the sole survivor among nine alternatives. The clips include supplied poses and synthetic translations. This tests consistency of observations, separately from robot motion.
 
-## Reproduce the paper
+In a [bounded-error simulation](study/bit-protocol.md), one historical bit may flip. Keeping the same error-tolerant verifier, optimizing for the worst return raises guaranteed planar recovery from 24.17% to 25.43% and reduces clean recovery from 50.27% to 48.89%. A measured error distribution and an independent clearance reference remain necessary for physical deployment.
+
+[![Carton task in the original MuJoCo kinematic fixture.](figures/crossing.png)](figures/crossing.mp4)
+
+*The earlier carton replay illustrates the motion geometry.* [Video](figures/crossing.mp4) · [Earlier figures](figures/editable/) · [Original numerical supplement](data/RESULTS.md)
+
+## Reproduce
 
 ```bash
-git clone --branch v1.1 https://github.com/Sheldon2233/DepLoom.git
+git clone --branch v1.2 --depth 1 https://github.com/Sheldon2233/DepLoom.git
 cd DepLoom
-python tools/verify.py
-python -m unittest discover -s tools -p "test_*.py"
+python -m pip install numpy==2.5.5
+python study/example.py
+python study/reproduce.py --quick
 ```
 
-The verifier reconstructs the discrete bowl experiment and checks the continuous-position and carton totals against the archived counts. The NumPy replay below regenerates both studies from exported motion samples and visibility masks. Use Python 3.12 in a virtual environment for the full run.
+The quick run tests the code and audits the saved results. The [study guide](study/README.md) covers the full replay, regeneration of MuJoCo rays, optional external depth data and machine-specific timing. [Tables and units](data/study/README.md) · [Original replay](replay/README.md) · [Version history](CHANGELOG.md)
+
+Rebuild both papers with Typst 0.15.1 from the repository root.
 
 ```bash
-python -m pip install -r replay/requirements.txt
-python replay/run.py all
-python tools/compare_supports.py
+typst compile --root . paper/main.typ paper/DepLoom.pdf
+typst compile --root . paper/short.typ paper/DepLoom-Short.pdf
 ```
-
-| Paper item | Command or data |
-|:--|:--|
-| Figures 1–2 · Selection and continuous-position check | `python replay/run.py example` |
-| Table 1 and Figure 3 · Two mask batches and equal rays | `python replay/run.py bowl` |
-| Table 2 and Figures 4–5 · Direction, offset and timing | `python replay/run.py cartons` |
-| Table 3 · Six candidates | `python tools/explain.py --case ranking` |
-| Table 4 · Single-ray and joint contributions | `python tools/evidence.py` · [14 rows](data/changes.csv) |
-| Figure 6 · Return frequency and time dependence | `python tools/timing_case.py` · [counts](data/timing_case.csv) · [plot source](tools/timing_figure.py) |
-| Table 5 · Support comparison | `python tools/compare_supports.py` · [witness](docs/examples.md#two-background-returns) |
-
-[Replay guide](replay/README.md) · [Data dictionary](data/README.md) · [94 numerical files](data/results.zip?raw=true) · [Typst source](paper/main.typ) · [Editable diagrams](figures/editable/)
-
-To rebuild the PDF, run `typst compile --root . paper/main.typ paper/DepLoom.pdf` from the repository root with Typst 0.15.1.
-
-The inputs fix the camera visibility, geometry and motion bounds. The public replay runs on a CPU without simulator meshes. The study measures single-step recovery. Online retrieval time, erroneous releases on hardware and completed placements require closed-loop tests. The [timing notes](data/RESULTS.md) describe a separate ranking-only CPU measurement.
 
 ## Citation
 
-This is a self-published technical preprint. It has not undergone peer review. Cite the version you used.
+This is a self-published technical preprint. It has not undergone peer review. Please cite the version used.
 
 ```bibtex
 @misc{mao2026deploom,
   author = {{MASHIRO MAO}},
   title = {{DepLoom}: Selecting One Cached Depth Tile Under Occlusion},
   year = {2026},
-  note = {Technical preprint, version 1.1},
-  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1}
+  note = {Technical preprint, version 1.2},
+  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2}
 }
 ```
 
-[BibTeX](paper/DepLoom.bib) · [CITATION.cff](CITATION.cff) · [Credits and disclosure](NOTICE.md) · [Report a reproduction issue](https://github.com/Sheldon2233/DepLoom/issues)
+[CITATION.cff](CITATION.cff) · [BibTeX](paper/DepLoom.bib) · [Credits and disclosure](NOTICE.md) · [Report a reproduction issue](https://github.com/Sheldon2233/DepLoom/issues)

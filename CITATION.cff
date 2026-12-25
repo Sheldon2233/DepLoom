@@ -4,10 +4,10 @@ title: "DepLoom: Selecting One Cached Depth Tile Under Occlusion"
 type: software
 authors:
   - name: "MASHIRO MAO"
-version: "1.1"
+version: "1.2"
 date-released: "2026-12-26"
 repository-code: "https://github.com/Sheldon2233/DepLoom"
-url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1"
+url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2"
 keywords:
   - robotics
   - depth sensing
@@ -19,8 +19,8 @@ preferred-citation:
   authors:
     - name: "MASHIRO MAO"
   title: "DepLoom: Selecting One Cached Depth Tile Under Occlusion"
-  version: "1.1"
+  version: "1.2"
   year: 2026
   month: 12
-  notes: "Technical preprint, version 1.1"
-  url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1"
+  notes: "Technical preprint, version 1.2"
+  url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2"

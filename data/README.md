@@ -1,4 +1,6 @@
-# Replay data and independent checks
+# Original rail data and independent checks
+
+For the v1.2 paper, start with the [decision study](../study/README.md) and [new data dictionary](study/README.md). The following sections document the earlier rail results and their separate counting conventions.
 
 Run these commands from the repository root with Python 3.10 or later. Both scripts use only the standard library.
 

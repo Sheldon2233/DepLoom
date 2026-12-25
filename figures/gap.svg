@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="310" viewBox="0 0 1020 310">
+<title>Where one-read recoveries are lost</title>
+<rect x="0.00" y="0.00" width="1020.00" height="310.00" fill="#FFFFFF" stroke="none" stroke-width="0" rx="0"/>
+<rect x="23.00" y="10.00" width="18.00" height="18.00" fill="#1D3B55" stroke="none" stroke-width="0" rx="0"/>
+<text x="49.00" y="26.00" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#112536">Per ray</text>
+<rect x="180.00" y="10.00" width="18.00" height="18.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="206.00" y="26.00" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#112536">Ranking and gate</text>
+<rect x="422.00" y="10.00" width="18.00" height="18.00" fill="#A7BDD4" stroke="none" stroke-width="0" rx="0"/>
+<text x="448.00" y="26.00" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#112536">Hidden history</text>
+<rect x="637.00" y="10.00" width="18.00" height="18.00" fill="#A94C21" stroke="none" stroke-width="0" rx="0"/>
+<text x="663.00" y="26.00" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#112536">Shared tile</text>
+<rect x="814.00" y="10.00" width="18.00" height="18.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<text x="840.00" y="26.00" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#112536">Multiple tiles</text>
+<text x="22.00" y="77.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#112536">Bowl 1</text>
+<rect x="145.00" y="54.00" width="481.37" height="33.00" fill="#1D3B55" stroke="none" stroke-width="0" rx="0"/>
+<text x="385.68" y="78.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">58.07</text>
+<rect x="626.37" y="54.00" width="16.87" height="33.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<rect x="643.24" y="54.00" width="293.95" height="33.00" fill="#A7BDD4" stroke="none" stroke-width="0" rx="0"/>
+<text x="790.22" y="78.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#112536">35.46</text>
+<rect x="937.19" y="54.00" width="0.05" height="33.00" fill="#A94C21" stroke="none" stroke-width="0" rx="0"/>
+<rect x="937.24" y="54.00" width="36.76" height="33.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<text x="22.00" y="130.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#112536">Bowl 2</text>
+<rect x="145.00" y="107.00" width="493.86" height="33.00" fill="#1D3B55" stroke="none" stroke-width="0" rx="0"/>
+<text x="391.93" y="131.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">59.57</text>
+<rect x="638.86" y="107.00" width="22.54" height="33.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<rect x="661.40" y="107.00" width="280.63" height="33.00" fill="#A7BDD4" stroke="none" stroke-width="0" rx="0"/>
+<text x="801.72" y="131.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#112536">33.85</text>
+<rect x="942.03" y="107.00" width="0.15" height="33.00" fill="#A94C21" stroke="none" stroke-width="0" rx="0"/>
+<rect x="942.17" y="107.00" width="31.83" height="33.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<text x="22.00" y="183.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#112536">Cartons</text>
+<rect x="145.00" y="160.00" width="787.47" height="33.00" fill="#1D3B55" stroke="none" stroke-width="0" rx="0"/>
+<text x="538.73" y="184.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">94.99</text>
+<rect x="932.47" y="160.00" width="13.40" height="33.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<rect x="945.87" y="160.00" width="28.13" height="33.00" fill="#A7BDD4" stroke="none" stroke-width="0" rx="0"/>
+<rect x="974.00" y="160.00" width="0.00" height="33.00" fill="#A94C21" stroke="none" stroke-width="0" rx="0"/>
+<rect x="974.00" y="160.00" width="0.00" height="33.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<text x="22.00" y="236.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#112536">Plane</text>
+<rect x="145.00" y="213.00" width="630.81" height="33.00" fill="#1D3B55" stroke="none" stroke-width="0" rx="0"/>
+<text x="460.40" y="237.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">76.09</text>
+<rect x="775.81" y="213.00" width="82.99" height="33.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="817.30" y="237.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#FFFFFF">10.01</text>
+<rect x="858.80" y="213.00" width="88.12" height="33.00" fill="#A7BDD4" stroke="none" stroke-width="0" rx="0"/>
+<text x="902.86" y="237.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#112536">10.63</text>
+<rect x="946.92" y="213.00" width="0.00" height="33.00" fill="#A94C21" stroke="none" stroke-width="0" rx="0"/>
+<rect x="946.92" y="213.00" width="27.08" height="33.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<line x1="145.00" y1="262.00" x2="974.00" y2="262.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<line x1="145.00" y1="262.00" x2="145.00" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="145.00" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">0%</text>
+<line x1="310.80" y1="262.00" x2="310.80" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="310.80" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">20%</text>
+<line x1="476.60" y1="262.00" x2="476.60" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="476.60" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">40%</text>
+<line x1="642.40" y1="262.00" x2="642.40" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="642.40" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">60%</text>
+<line x1="808.20" y1="262.00" x2="808.20" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="808.20" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">80%</text>
+<line x1="974.00" y1="262.00" x2="974.00" y2="270.00" stroke="#52687B" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="974.00" y="295.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52687B">100%</text>
+</svg>

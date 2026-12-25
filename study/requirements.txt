@@ -1,0 +1,6 @@
+# Reference environment for Python 3.12. Replay uses NumPy alone.
+numpy==2.5.5
+# Needed for geometry generation and the dense-depth access benchmark.
+mujoco==3.3.7
+# Needed only to decode the external TUD-L frames.
+Pillow==13.0.0

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="408" viewBox="0 0 1020 408">
+<title>Task completion relative to per-ray, 2 ms per transaction</title>
+<rect x="0.00" y="0.00" width="1020.00" height="408.00" fill="#FFFFFF" stroke="none" stroke-width="0" rx="0"/>
+<text x="12.00" y="28.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1D3B55">Change in four-visit completion (percentage points)</text>
+<text x="407.00" y="79.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#112536">Uniform transitions</text>
+<line x1="246.50" y1="103.00" x2="246.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="246.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">−0.5</text>
+<line x1="334.00" y1="103.00" x2="334.00" y2="314.00" stroke="#52687B" stroke-width="2" stroke-dasharray="none"/>
+<text x="334.00" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">0</text>
+<line x1="421.50" y1="103.00" x2="421.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="421.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">0.5</text>
+<line x1="509.00" y1="103.00" x2="509.00" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="509.00" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">1</text>
+<line x1="596.50" y1="103.00" x2="596.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="596.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">1.5</text>
+<text x="14.00" y="143.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Single tile</text>
+<line x1="334.00" y1="135.00" x2="334.00" y2="135.00" stroke="#007469" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="334.00" y1="128.00" x2="334.00" y2="142.00" stroke="#007469" stroke-width="2" stroke-dasharray="none"/>
+<line x1="334.00" y1="128.00" x2="334.00" y2="142.00" stroke="#007469" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="334.00" cy="135.00" r="7" fill="#007469" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="334.00" y="118.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#007469">0.00</text>
+<text x="14.00" y="217.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Single, same gate</text>
+<line x1="334.00" y1="209.00" x2="334.00" y2="209.00" stroke="#476F9F" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="334.00" y1="202.00" x2="334.00" y2="216.00" stroke="#476F9F" stroke-width="2" stroke-dasharray="none"/>
+<line x1="334.00" y1="202.00" x2="334.00" y2="216.00" stroke="#476F9F" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="334.00" cy="209.00" r="7" fill="#476F9F" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="334.00" y="192.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#476F9F">0.00</text>
+<text x="14.00" y="291.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Up to two</text>
+<line x1="334.00" y1="283.00" x2="362.48" y2="283.00" stroke="#1D3B55" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="334.00" y1="276.00" x2="334.00" y2="290.00" stroke="#1D3B55" stroke-width="2" stroke-dasharray="none"/>
+<line x1="362.48" y1="276.00" x2="362.48" y2="290.00" stroke="#1D3B55" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="345.39" cy="283.00" r="7" fill="#1D3B55" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="345.39" y="266.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#1D3B55">+0.07</text>
+<text x="807.00" y="79.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#112536">Persistent motion</text>
+<line x1="646.50" y1="103.00" x2="646.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="646.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">−0.5</text>
+<line x1="734.00" y1="103.00" x2="734.00" y2="314.00" stroke="#52687B" stroke-width="2" stroke-dasharray="none"/>
+<text x="734.00" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">0</text>
+<line x1="821.50" y1="103.00" x2="821.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="821.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">0.5</text>
+<line x1="909.00" y1="103.00" x2="909.00" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="909.00" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">1</text>
+<line x1="996.50" y1="103.00" x2="996.50" y2="314.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<text x="996.50" y="344.00" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#52687B">1.5</text>
+<line x1="722.61" y1="135.00" x2="836.54" y2="135.00" stroke="#007469" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="722.61" y1="128.00" x2="722.61" y2="142.00" stroke="#007469" stroke-width="2" stroke-dasharray="none"/>
+<line x1="836.54" y1="128.00" x2="836.54" y2="142.00" stroke="#007469" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="773.88" cy="135.00" r="7" fill="#007469" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="773.88" y="118.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#007469">+0.23</text>
+<line x1="694.12" y1="209.00" x2="728.30" y2="209.00" stroke="#476F9F" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="694.12" y1="202.00" x2="694.12" y2="216.00" stroke="#476F9F" stroke-width="2" stroke-dasharray="none"/>
+<line x1="728.30" y1="202.00" x2="728.30" y2="216.00" stroke="#476F9F" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="711.21" cy="209.00" r="7" fill="#476F9F" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="711.21" y="192.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#476F9F">−0.13</text>
+<line x1="785.27" y1="283.00" x2="956.17" y2="283.00" stroke="#1D3B55" stroke-width="3.4" stroke-dasharray="none"/>
+<line x1="785.27" y1="276.00" x2="785.27" y2="290.00" stroke="#1D3B55" stroke-width="2" stroke-dasharray="none"/>
+<line x1="956.17" y1="276.00" x2="956.17" y2="290.00" stroke="#1D3B55" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="865.02" cy="283.00" r="7" fill="#1D3B55" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="865.02" y="266.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#1D3B55">+0.75</text>
+<text x="14.00" y="393.00" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#52687B">Reference: per-ray coverage. Whiskers resample 12 camera blocks within each motion model.</text>
+</svg>

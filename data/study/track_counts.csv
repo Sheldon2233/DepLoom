@@ -1,0 +1,13 @@
+obj,rule,clips,no_hits,reference,at20,at40,reference_only,shift_only,empty_set
+1,strict,32,0,0,0,0,0,0,32
+2,strict,32,0,5,0,0,5,0,27
+3,strict,32,0,1,0,0,1,0,31
+1,missing,32,0,0,0,0,0,0,32
+2,missing,32,0,6,0,0,6,0,26
+3,missing,32,0,2,0,0,2,0,30
+1,front,32,0,4,22,16,0,4,16
+2,front,32,0,9,20,22,0,3,8
+3,front,32,0,3,16,13,0,4,16
+1,fraction,32,0,31,33,8,12,0,1
+2,fraction,32,0,32,26,6,15,0,0
+3,fraction,32,0,32,5,0,27,0,0
