@@ -1,0 +1,6 @@
+# Reference environment on CPython 3.12.14. NumPy suffices for table checks.
+numpy==2.5.5
+# Required for simulated sensor checks, servo tests and rendering.
+mujoco==3.3.7
+# Required for recorded depth timings and vector figure generation.
+Pillow==13.0.0

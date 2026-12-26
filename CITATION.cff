@@ -1,26 +1,34 @@
 cff-version: 1.2.0
 message: "Please cite the technical preprint for the version of DepLoom that you use."
-title: "DepLoom: Selecting One Cached Depth Tile Under Occlusion"
+title: "DepLoom: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers"
 type: software
 authors:
   - name: "MASHIRO MAO"
-version: "1.3"
+version: "1.4"
 date-released: "2026-12-26"
 repository-code: "https://github.com/Sheldon2233/DepLoom"
-url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3"
+url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4"
 keywords:
   - robotics
   - depth sensing
   - motion planning
   - active perception
+  - depth history retrieval
+  - budgeted sensing
+  - value of information
+  - robot manipulation
+  - adaptive information acquisition
+  - adaptivity gap
+  - occlusion
+  - MuJoCo
 preferred-citation:
   type: generic
   status: preprint
   authors:
     - name: "MASHIRO MAO"
-  title: "DepLoom: Selecting One Cached Depth Tile Under Occlusion"
-  version: "1.3"
+  title: "DepLoom: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers"
+  version: "1.4"
   year: 2026
   month: 12
-  notes: "Technical preprint, version 1.3"
-  url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3"
+  notes: "Technical preprint, version 1.4"
+  url: "https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4"

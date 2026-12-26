@@ -1,134 +1,135 @@
-#let title = "DepLoom: Selecting One Cached Depth Tile Under Occlusion"
+#let title = "DepLoom: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers"
 #let repo = "https://github.com/Sheldon2233/DepLoom"
-#set document(title:title+" | Short version",author:"MASHIRO MAO",keywords:("robotics","active perception","depth retrieval"))
-#set text(font:"Libertinus Serif",size:11.2pt,lang:"en")
-#set page(paper:"a4",margin:(x:21mm,top:20mm,bottom:19mm),
- header: [#text(size:9pt,fill:rgb("384958"))[DepLoom #h(1fr) Short version  /  v1.3  /  December 2026] #v(-5pt) #line(length:100%,stroke:0.4pt+gray)],
- footer: context [#text(size:9pt,fill:rgb("384958"))[#link(repo+"/tree/v1.3")[github.com/Sheldon2233/DepLoom] #h(1fr) #counter(page).display("1 / 1",both:true)]])
-#set par(justify:true,leading:.69em,spacing:.78em)
-#set heading(numbering:"1.1")
-#show heading.where(level:1): it=>block(above:11pt,below:7pt,text(size:14pt,weight:"bold")[#counter(heading).display() #h(0.4em) #it.body])
-#let cite(..ks) = super(typographic:false,size:.73em,"["+ks.pos().map(str).join(", ")+"]")
-#let fig(n,id,caption)=block(above:9pt,below:9pt,breakable:false)[
-  #image("../figures/"+id+".svg",width:100%,alt:caption)
+#set document(title: title + " | Short version", author: "MASHIRO MAO", keywords: ("robotics", "active perception", "depth history retrieval", "motion planning", "value of information", "adaptive sensing", "adaptivity gap", "occlusion"))
+#set text(font: "Libertinus Serif", size: 11.3pt, lang: "en")
+#set par(justify: true, leading: 0.71em, spacing: 0.95em)
+#let small(body) = text(size: 9pt, fill: rgb("39414a"), body)
+#set page(paper: "a4", margin: (x: 23mm, top: 22mm, bottom: 22mm),
+ header: context [#small[DepLoom #h(1fr) Research brief   /   v1.4   /   December 2026] #v(-4pt) #line(length: 100%, stroke: 0.45pt + gray)],
+ footer: context [#small[#link(repo)[github.com/Sheldon2233/DepLoom] #h(1fr) #counter(page).display("1 / 1", both: true)]])
+#set heading(numbering: "1.1")
+#show heading.where(level:1): it => block(above: 13pt, below: 8pt, text(size: 15pt, weight: "bold")[#counter(heading).display() #h(0.45em) #it.body])
+#show heading.where(level:2): it => block(above: 11pt, below: 6pt, text(size: 12pt, weight: "bold")[#counter(heading).display() #h(0.4em) #it.body])
+#let tab(n,cap,body) = block(breakable:false,above:9pt,below:10pt)[
+  #text(size:9.8pt)[*Table #n.* #cap]
   #v(-2pt)
-  #set par(leading:.38em)
-  #text(size:9.4pt)[*Figure #n.* #caption]
+  #set text(size:10pt)
+  #body
 ]
-#let tab(n,cap,header,rows)=block(above:9pt,below:8pt,breakable:false)[
- #text(size:9.5pt)[*Table #n.* #cap]
- #v(-2pt)
- #set text(size:10pt)
- #table(columns:(1fr,)+((auto,)*(header.len()-1)),align:(x,y)=>if x==0 {left} else {right},stroke:none,inset:(x:4pt,y:3pt),
- table.hline(stroke:.8pt),..header.map(x=>strong(x)),table.hline(stroke:.4pt),..rows.flatten(),table.hline(stroke:.8pt))
+#let cite(..ks) = super(typographic:false, size:0.72em, "["+ks.pos().map(str).join(", ")+"]")
+#set math.equation(numbering:"(1)")
+#let draw(n,id,cap,w:100%) = block(breakable:false,above:9pt,below:9pt)[
+  #align(center,image("../figures/"+id+".svg",width:w,alt:cap))
+  #v(-2pt)
+  #set par(leading:0.45em)
+  #text(size:9.7pt)[*Figure #n.* #cap]
 ]
+#let results(n,cap,h,rows,sz:10pt)=tab(n,cap,[
+ #set text(size:sz)
+ #table(columns:(1fr,)+((auto,)*(h.len()-1)),align:(x,y)=>if x==0 {left} else {right},stroke:none,inset:(x:4pt,y:3.2pt),
+    table.hline(stroke:0.85pt),..h.map(x=>strong(x)),table.hline(stroke:0.45pt),
+    ..rows.flatten(),table.hline(stroke:0.85pt))
+])
+#let headingtitle = [DepLoom: Choosing Two Cached Depth Tiles \ for Deadline-Constrained Transfers]
 #align(center)[
- #text(weight:"bold",size:20pt)[DepLoom: Selecting One Cached Depth Tile \ Under Occlusion]
- #v(3pt)
- #text(size:12pt)[MASHIRO MAO]
- #v(-2pt)
- #text(size:9.6pt)[Self-published technical preprint  ·  #link(repo+"/blob/v1.3/paper/DepLoom.pdf")[Full paper and proofs]  ·  #link(repo+"/tree/v1.3/study")[Reproduction package]]
+ #text(size:20pt,weight:"bold",headingtitle)
+ #v(4pt)
+ *MASHIRO MAO* #h(1em) #small[Independent research #h(1em) #link(repo + "/blob/v1.4/paper/DepLoom.pdf")[Full paper and proofs] #h(1em) #link(repo)[Code and data]]
 ]
-#block(inset:(x:9pt))[
- *Abstract.* A robot can inspect a cached depth tile when its wrist hides a moving obstacle. We score each tile by the clearance decisions its possible responses would change. A graph calculation agrees with enumeration on 65,487 addresses. For an equal number of reads, a planar replay gains 8.81 percentage points in recovery of resolvable waits. The gain nearly disappears in a fixed sequence of visits. We then compare waiting, reading and executing under a common deadline. When each of two rounds allows either target first, the joint policy completes 45.84% of 98,304 simulated routes, versus 40.33% for an immediate rule. The same action planner with separate acquisition reaches 45.56%. Planning the order explains most of the difference. Choosing one candidate before evaluating its future value matches the full policy’s completion count.
+#v(4pt)
+#block(inset:(x:5mm))[
+ #set text(size:10.65pt)
+ #set par(leading:0.55em)
+ *Abstract.* A robot can take a clear detour or look for a shortcut in cached depth. If two gaps share a moving obstacle, retrieving its tile can identify which neighbor to query even when the first reply alone cannot authorize a crossing. We compare an adaptive two-read plan with the best ordered pair selected from the preview. Both may stop early. We derive a sharp bound on the value of adapting the second address and a fast search with a checkable loss bound. On two transfer simulations the adaptive plan gains 2.49 and 2.69 percentage points in on-time completion. On a planar arm model it gains 3.68 points, or 1.73 at matched expected spending. Restricting the second request to a neighbor recovers most of the advantage. The effect depends on the available routes and the archive interface.
 ]
-#fig(1,"choice","The MuJoCo inset illustrates the task. Green segments mark compatible bowl positions. Visible rays are colored. Two tiles tie in position coverage. Separate replays on the same history show an all-background return and a single hit (filled cell). The tile with higher mean gain can still require waiting.")
-= The decision before a read
-A visible ray may admit a response that excludes the last blocking obstacle position. A position count gives a rare response as much credit as a frequent one. In Figure 1 the older tile adds 41 passing requests on 3,843 histories. The newer tile adds 41 on 3,321 histories and 55 on 315. This is enough to rank the two tiles before seeing the stored measurements.
+#draw(1,"fork/branch","A costly detour remains open. All five strips are masked in the current view. The earlier return at 2 directs the next request to 1 or 3. The lower branch in C gives the paired timelines in D. Both policies pay for two reads before moving. The same 235 ms operation follows each motion. The renders show hidden replay states.")
+= The value of an unresolved passage
+A longer path can be feasible yet leave too little time for the rest of a task. The Canadian Traveler Problem with remote sensing already captures the value of testing an uncertain shortcut.#cite(1) Robots can also retrieve past depth along a candidate motion.#cite(2,3) The difficult case in Figure 1 is that no single measurement can admit a faster path. Its value depends on the next query.
 
-Historical projection is established in robot navigation,#cite(1) and FootQuery retrieves previously visible terrain using predicted foot placement.#cite(2) Decision-guided perception also allocates computation by testing how hypothetical objects would affect a planner.#cite(3) We study a different access constraint. Headers expose geometry and past visibility, while each transfer reveals one tile's target measurements. The method solves a specific value-of-information problem#cite(4) and identifies the resulting limit on one-step recovery.
-
+Our earlier four-visit test combined retrieval, waiting and visit order. Changing visit order first accounted for 4,764 of the 5,421 additional completions in 98,304 routes. We therefore fix the destination and ask what changes when a controller can choose the second tile after observing the first.
 #pagebreak()
 
-= A payoff for each predicted response
-A history $omega=(v_0,dots,v_T)$ is a path through successive layers of a motion graph. Every edge satisfies the displacement bound, and the last vertex must match the current observation. Let $Omega$ contain all such paths. A live vertex lies on at least one of them. A historical address $q$ at layer $t_q$ maps a state $v$ to a predicted vector $z_q (v)$ of visible hit and background bits. Before selection, only this mapping and the current observation are known.
+= How a shared obstacle directs a query
+Five sliders form four gaps. A sparse preview provides an interval of possible positions for each slider. A request retrieves one earlier dense depth strip and narrows the interval using a known speed bound. To cross, both bordering intervals must leave room for the load, a 2 mm reserve and obstacle motion until the load clears. Time spent reading tightens this test. The robot can always take a detour.
 
-A request $(i,h)$ is a motion and a dispatch delay. Obstacle reachability expands with delay, so passing times form a prefix of the integer window $40,dots,80$ ms. The first failing time is $c_i (x)$ at terminal state $x$, with 81 if all times pass. Write $b_i$ for its minimum over compatible terminals. For response $z$, let $d_i (q,z)$ be the minimum over histories predicting that response. An actual read permits motion only if the surviving set is nonempty and $h<d_i (q,z)$. The gain in authorized requests at a live vertex is
-$ g_q (v) = sum_i (d_i (q,z_q (v))-b_i). $
-The verifier uses the complete observed pattern in all comparisons. Unexpected patterns trigger a wait.
+== A comparison with adaptive stopping
+The preview includes a deadline and the conditional distribution of each reply. Let $V_k$ be the probability of meeting the deadline if the controller starts the fastest permitted motion after $k$ requests. It includes the downstream service time. After a first request at $i$ returns $z$, the value of having $j$ available is
+$ L_(i j)(z)= max{V_1(z), space bb(E)_(Z_j) V_2(z,Z_j)}. $
+A fixed prefix can choose any ordered pair from the preview and may stop after receiving the first reply. The adaptive controller can also change its partner. Their optimal values for a given first request are
+$ F_i=max_j bb(E)_z L_(i j)(z), quad A_i=bb(E)_z max_j L_(i j)(z). $
+Maximize each over all first choices including immediate dispatch. The resulting values $F$ and $A$ coincide exactly when some adaptive-optimal first choice has a common maximizing partner across all replies of positive probability. A reply for which stopping is optimal allows every partner. Immediate dispatch also counts as a common choice.
 
-*Mean gain.* Compute prefix counts $a(v)$ forward, and compatible suffix counts $s(v)$ and minimum reachable deadlines backward. Taking the minimum of these deadlines over all live vertices sharing code $z$ yields $d_i (q,z)$. Every prefix and feasible suffix at $v$ can be joined. Thus $a(v)s(v)$ is the number of histories through that vertex. With uniform path weights and $L_t$ the live vertices in layer $t$, the expected gain is
-$ mu_q=1/M sum_(v in L_(t_q)) a(v)s(v)g_q (v), quad M=abs(Omega). $
-DepLoom v1.1 computed this objective by enumeration as a reference. The graph removes the need to list the histories.
+== Two unresolved passages
+For a pivot shared by two gaps whose endpoints all require a read, let $a$ and $b$ be the chances that the pivot clears the left and right sides at the second dispatch. Let $c$ be the chance of clearing both. Write $u$ and $v$ for the nonnegative improvements over stopping from querying the corresponding neighbor when that side is clear. Each includes the chance the other endpoint fails and the cost of delay. With independent replies,
+$ A_i-F_i = min(a u,b v) - c min(u,v). $
+A pivot is valuable when it leaves two promising alternatives on different replies. If the same neighbor always wins, the overlap term cancels the smaller expected gain.
 
-*Worst loss.* For each history define $H(omega)$ as the largest gain among addresses with their ordinary post-read checks. A controller that has yet to read the archive may have to commit to an address that loses on this history. Let $m(v)$ be the largest gain for an address at the layer of $v$, or zero for an empty layer. Propagate the largest $m$ attainable along a prefix ending at $v$ and a suffix beginning there, giving $P(v)$ and $S(v)$. The worst loss of the fixed choice is
-$ R_q=max_(v in L_(t_q)) (max(P(v),S(v))-g_q (v)). $
-The gain of $q$ is fixed at $v$. Any attaining prefix can be extended along a feasible suffix, and conversely. This proves exactness. With known pattern codes, all means and losses take $O(K(|V|+|E|+sum_q |V_(t_q)|))$ arithmetic operations for $K$ motions. The passes specialize familiar graph inference techniques.#cite(5)
+== What limits the gain?
+Adaptive acquisition and information complementarity have established formulations.#cite(4,5) Precommitted orders with adaptive stopping and graph probing provide close comparisons.#cite(6,7) Here one read concerns a single obstacle. Only the two adjacent requests can share a gap with it.
 
-An address with $R_q=0$ wins under every distribution on the same paths with verifier support fixed. On the plane such an address exists in 3,492 of 5,599 groups with a positive one-tile gain. Those groups contain only 35.73% of active histories. The largest observation groups often admit several competing addresses.
-
-*Stability under changes in motion.* Mix a fraction $rho$ of an arbitrary distribution into the uniform prior. For a nominal winner $w$, set $Delta_q=mu_w-mu_q$ and $D_q=max_(omega in Omega) (g_q-g_w)$. A competitor with $D_q>0$ can tie at $rho=Delta_q/(Delta_q+D_q)$ by assigning the added mass to a history attaining $D_q$. Propagating the minimum compatible gain of $w$ to every competing vertex gives all thresholds in one more pair of passes. In Figure 1 the newer tile can tie with a shift of just 1.16% of the prior mass.
-
+Let $B$ denote success from the preview alone at the two-read clock. For independent replies and one path per gap, $A-F <= (1-B)/2$. To see tightness, mask three tiles. The middle slider leaves only one side open, with either side equally likely. Each outer slider passes with probability $1-epsilon$. If only a shortcut meets the deadline, querying the middle first gives $1-epsilon$ against $(1-epsilon)/2$ for a fixed pair. More generally, for $B<1$ and $f=(F-B)/(1-B)$, the sharp bound on $(A-F)/(1-B)$ is $min(1-f,2f(1-f))$. The full paper gives a five-slider construction.
 #pagebreak()
 
-= Information limits under a single read
-We compare two sets of 128 synthetic visibility masks over the same bowl motion, 1,920 camera and target conditions with approaching cartons, and 288 planar configurations. In the planar experiment, a load of radius 19 mm moves 18 mm forward and 22 mm laterally in 120 ms. The obstacle is a disk of radius 22 mm. We check 1 ms samples with a 2 mm reserve and allow obstacle motion up to 0.10 mm/ms. A lattice of 210 positions over four exposures 40 ms apart gives 21,262 possible histories per configuration. MuJoCo rays determine top-face hits and wrist occlusion.
+= Experiments
+Each test compares identical previews, latency rules, motion libraries and service draws. We use a 40 ms base delay and 12 ms per serial request. The load moves 120 mm across the fixtures. Service is uniform from 0 to 240 ms in 1 ms steps. We center seven deadline offsets on the completion time of the clear fallback plus 120 ms of service. The stage has a lift. The planar FR3 model has two exterior paths. A separate condition permits lifting on the arm.
 
-One address serves the delay window and both directions, except for cartons where the side is known. Recovery divides the additional requests a tile clears by the additional requests the entire archive clears, both relative to the current view. Per-ray coverage counts possible current positions for which a ray outcome could exclude every blocker. Joint coverage does so for complete patterns. EC²#cite(6) and DIRECT#cite(7) each choose only the first test, with full-archive deadline vectors as class labels. The graph agrees with explicit enumeration on every address.
+The EC² control uses cross-class edge weights for the fastest route.#cite(8) The stage panels each contain 900 layouts and 37,800 trials. The retimed arm panel contains 1,200 layouts and 25,200 trials repeated at three speed bounds. The three evaluations of a trial stay together. We integrate hidden replies and service conditional on each preview and also check sampled paired outcomes. Intervals resample whole layouts 20,000 times within mask widths.
+#results(1,"Expected completion (%). All policies except the bottom two can dispatch immediately. Exactly-two policies incur identical delay and volume in every pair.",("Controller","Primary","Shifted","Planar arm"),(
+ ("Preview only","40.33","40.46","40.43"),
+ ("Probability gate","46.71","47.99","50.05"),
+ ("Optimal fixed prefix","51.13","53.07","55.80"),
+ ("Adaptive at the fixed expected allowance","52.24","54.26","57.53"),
+ ("EC² first test","52.95","55.01","58.28"),
+ ("Adaptive within adjacent pairs","53.56","55.70","59.34"),
+ ("Adaptive","53.62","55.76","59.48"),
+ ("Exactly two, fixed","48.06","50.30","52.83"),
+ ("Exactly two, adaptive","51.23","53.64","57.06"),
+))
+#draw(2,"fork/gain","Planar arm. Panel A shows expected completion (%). Panel B shows paired differences and 95% intervals. The matched policy randomizes between plans under the fixed rule’s expected read count on each preview. EC² chooses its first query by class-edge reduction, then uses an optimal continuation.")
+The arm gains 3.68 points (3.53 to 3.83) over the best fixed prefix. Sampled completions rise from 41,785 to 44,672 across 75,600 evaluations, with 3,260 wins and 373 losses. Expected reads rise from 0.820 to 0.988. Limiting the adaptive policy to the same expected spending on each preview retains 1.73 points (1.66 to 1.80). Forcing both to read twice gives 4.23 (4.07 to 4.38).
+#pagebreak()
+== Where the gain comes from
+When the fixed policy's first choice and stop decisions are frozen, reassigning its second address changes only 19 sampled requests on the arm and adds two completions. Keeping the first choice but allowing a different stopping rule and partner adds 2.58 expected points. Choosing the first tile for that continuation adds the other 1.10. The first request has to anticipate the alternatives it creates.
 
-#tab(1,"Recovery (%) under a one-tile cap. The mean rule optimizes this metric under the replay’s uniform history weights. Grouping the same histories by explicit enumeration gives exactly the same rates.",
- ("Rule","Bowl 1","Bowl 2","Cartons","Plane"),(
- ("Per ray","58.07","59.57","94.99","76.09"),
- ("Joint patterns","58.86","60.90","94.99","78.92"),
- ("EC²","54.93","57.70","96.16","73.07"),
- ("DIRECT","54.32","56.91","96.16","72.75"),
- ("Mean with per-ray gate","60.10","62.29","96.61","84.90"),
- ("Mean","60.10","62.29","96.61","86.10"),
- ))
-On the plane, per-ray coverage and the mean make 2,439,467 reads apiece under the same trigger. The latter gains 8.81 percentage points (pp), with a central 95% range of 7.53 to 11.04 pp across 20,000 paired resamples of 24 camera blocks. The unrestricted mean adds 85,533 reads and reaches 86.10% of 18,431,921 recoverable waits. It resolves 37.16% of all excess waits. Even the complete archive resolves only 43.15%.
+In 53,174 arm evaluations, no single tile could reveal a faster crossing. These cases provided 90.07% of the aggregate gain. By contrast, the 6,097 evaluations in which the preview already certified an interior shortcut gained 0.16 points. A probability gate tuned on 6,300 development trials misses the former opportunities. A stronger rule chooses the first tile by summing the weighted clearance probabilities of adjacent pairs, then optimizes the continuation. It scores 59.19%, only 0.29 points behind full search.
 
-#fig(2,"gap","Per-ray recoveries plus four sources of missed requests. A better ranking and read gate can recover the green segment. The blue-gray segment would require knowing the actual past to select an address. Gold requires combining addresses. Sharing one address across requests costs less than 0.02 pp here.")
+In a post hoc subgroup of 27,590 evaluations, the detour has a positive but uncertain chance of success, the preview selects it and no single read can improve on it at the first clock. The gain is 5.23 points, or 2.75 at matched expected spending. Here two distant reads can certify only a route that one could already certify at the earlier clock. An adjacent second choice is therefore sufficient.
+#draw(3,"fork/conditions","Expected completion gain over the best fixed prefix. Left, varying numbers of masked bands on the stage. Center, serial access on the arm. Right, larger motion libraries for both controllers. The lifting control matches slack relative to the faster fallback.")
+== Fixed station order
+In an exploratory simulation a part passes three independent fixtures in sequence under one deadline. Each policy replans at each station and can spend up to four reads in total, at most two per station. We integrate future previews before choosing a current action. On 120 lines per panel, expected completion rises from 44.23% to 46.32% and from 45.73% to 47.94%. The corresponding sampled gains are 2,178 and 2,308 completions in 107,520 orders per panel. With four mandatory reads assigned in advance, all six possible allocations favor adaptation on both panels.
 
-If either direction at 60 ms suffices, the full archive defines overlapping admissible regions. In the 112 planar groups with overlap, the first DIRECT test recovers 91.59% of 176,157 waits. Maximizing the chance that a single common direction passes recovers 95.59%. This comparison concerns the first test. The full sequential policy has a different budget.
+== Search cost
+Grouping replies by whether each side passes the one- and two-read checks gives at most nine groups per slider. A distant address affects a disjoint set of gaps. Its expected value is the upper envelope of three lines in the success of the delayed fallback. Prefix and suffix sweeps evaluate all first choices in $O(R+L log L)$ time for $R$ raw local replies and $L$ gaps.
 
-*Bounded errors.* Suppose one historical bit may flip. Two clean patterns can then produce the same reading exactly when they differ in at most two bits.#cite(8) Replacing each predicted deadline by the smallest one in that neighborhood counts requests that pass for every possible reading. With a common one-error verifier, the address optimized for clean returns guarantees 24.17% planar recovery. Optimizing the guarantee raises it to 25.43% while clean recovery falls from 50.27% to 48.89%.
-
+Keeping the two neighbors and one distant candidate gives a linear-time alternative. A chord bound certifies exact success on 75,546 of the 75,600 arm evaluations. Exhaustive search found a positive loss in one case. An exact implementation needed a new distant ranking in only 1.60% of evaluations.
 #pagebreak()
 
-= From a single read to four visits
-A route requires four visits with a return to rest after each. A visit takes 320 ms including dispatch and dwell. The 1,920 ms deadline permits eight 80 ms waits. A free decision can dispatch at 40 ms. Reading one tile moves dispatch to 42 ms. Each accepted command must pass for every feasible obstacle center at its actual delay. The kinematic simulation checks clearance every millisecond.
+= Interpretation
+A clear alternative makes the gain useful only when it consumes a meaningful share of the deadline. On the arm, allowing a fast lift reduces the gain from 3.68 points to 0.06 at equal fallback slack. Allowing every integer-millimeter crossing position in the interior corridors and adjusting the two exterior paths gives a 1.49-point gain. On the earlier four-visit task, the new decision rule changed 45,119 completions to 45,157 in 98,304 routes.
 
-*Fixed order.* With the targets alternating in a prescribed sequence, the original mean and per-ray rules issue identical schedules on 3,002 of 3,072 persistent-motion paths. Of the other 70, both miss 45 and both finish ten. The mean wins 11 and loses four, a gain of 0.23 pp. With the per-ray read trigger the mean loses four completions on balance. The 8.81 pp in Section 3 counts individual recoverable requests, including many delays per observation. The route has a single required direction, a specific service time and a chance to wait for another view.
+The interface also matters. A priority list chosen separately for each preview with free skips can attain the adaptive optimum under a two-read cap. It puts the optimal first tile at the head, then skips to the desired partner. A genuinely fixed prefix must buy the next tile or stop. With up to five serial reads even the fixed-prefix deficit falls to 0.20 points. An optional whole-bank fetch with one 12 ms delay reaches 63.34%. Local decoding of all five separately compressed strips took a median 0.80 ms on a recorded-depth test. The simulation delay is a controlled setting. A hardware study should measure the access contract first.
 
-*Two rounds.* Now each round requires A and B in either order. Every policy can choose the first side. The remaining time, feasible histories from current and paid evidence, and number of available reads define a decision state. Under the shared prediction model, $F(I,a)$ is the probability of completing all visits after action $a$ followed by a policy that uses only free observations. This use of a common continuation follows rollout planning.#cite(10)
+The simulations assume independent track motion, calibrated geometry and known response laws. We checked the arm offline with a rigid load in MuJoCo.#cite(9) A torque-rate audit led us to impose a common minimum stroke duration of 160 ms. The original and corrected estimates both round to a gain of 3.68 points. Real camera noise and physical tracking remain open tests.
 
-#fig(3,"order","A paired development example. When A is available, a tile from 40 ms earlier reveals that B is also available. Taking B first leaves time for A, whereas the reverse order misses the deadline.")
+We also removed the hard cap and limited expected purchases separately on each preview. At an allowance of one tile and a 12 ms fee, the adaptive policy reaches 53.69% against 53.04% for a fixed prefix and 51.86% for the best parallel subset. A priority list with free forward skips reaches 53.69% as well. The two-read result measures the ability to change the next purchase. A skip-enabled interface can supply that ability.
 
-*Query rule.* Compare the best free action, including a wait, with reading a tile and then taking the best action for the measured response. Consider only tiles with some chance of certifying a new direction. Buy the best one if its estimated completion gain exceeds 0.01, a threshold set during development. Update the feasible histories with the measured tile and replan at the next decision. The continuation model mixes uniform and persistent motion equally before conditioning on compatible local paths. It never sees the realized disturbance law.
+*Conclusion.* The central question is which first observation leaves a useful second choice. With two paid requests and a costly detour, a shared obstacle can direct the second request even when the first cannot permit a crossing. An adjacent-only continuation already comes within 0.14 points on the arm.
 
-#pagebreak()
-
-= Matched completion results
-Each of two panels contains 49,152 trials over 12 camera positions, two approaches, two sampling phases and two motion laws. The second panel changes the camera centers. All policies share the disturbances, geometry and two-read limit per route. In fixed order, retaining evidence and forecasting completion gives 34,759 successes across both panels. Immediate release with the same memory and prior gives 34,752. Even a scheduler that sees the entire disturbance in advance completes at most 35,240 under the same observation and clearance requirements.
-
-#tab(2,"Each round allows either visit first. The panels have equal weight. Reads count paid historical tiles. Every controller must complete both rounds.",
- ("Rule","New paths","New cameras","All reads","Success"),(
- ("Immediate without reads","18,327","19,458","0","38.44%"),
- ("Immediate","19,339","20,307","46,527","40.33%"),
- ("Plan order","21,731","22,679","44,342","45.18%"),
- ("Plan without reads","20,867","22,035","0","43.64%"),
- ("Separate","21,905","22,885","43,599","45.56%"),
- ("Read only if blocked","21,930","22,893","27,821","45.60%"),
- ("Screen one","22,031","23,036","33,496","45.84%"),
- ("Joint","22,029","23,038","33,834","45.84%"),
- ))
-Immediate release takes the first available side. Plan order compares feasible sides by their continuation values. Separate also permits a deliberate wait, but still reads only if blocked, ranking by the probability of immediate release. Joint gains 0.252 pp (95% camera bootstrap interval 0.167 to 0.338) and 0.311 pp (0.216 to 0.425) over Separate with 22.4% fewer reads. Of the 277 net gains, 223 occur on routes where the first difference is reading while a visit is available. Screen one evaluates only the most likely candidate to open a direction and matches Joint in aggregate. Access to history adds 2.20 pp with planning and 1.89 pp with immediate release.
-
-*Scope.* The measurements assume exact simulated labels. Strict depth agreement retains six annotated tracks in 96 four-frame clips from TUD-L.#cite(9) A calibrated rule retains 95. At 40 ms of extra delay, Joint gains just 32 completions over Separate. With 2 ms of delay and a uniform-only forecast it loses 97. Hardware evaluation requires measured latency and calibration.
-
-#text(size:12pt,weight:"bold")[Selected references]
-#set text(size:9.3pt)
-#set par(leading:.39em,spacing:.45em,justify:false)
-#let refitem(k,url,body)=block(above:5pt,below:5pt,grid(columns:(2em,1fr),[\[#k\]],link(url,body)))
-#refitem(1,"https://doi.org/10.1109/ICRA.2018.8463195")[P. R. Florence et al. NanoMap: Fast, uncertainty-aware proximity queries with lazy search over local 3D data. _ICRA_, 2018.]
-#refitem(2,"https://arxiv.org/abs/2609.21447")[T. Dong et al. FootQuery: Future-touchdown-guided retrieval from depth history for perceptive humanoid locomotion. arXiv:2609.21447, 2026.]
-#refitem(3,"https://arxiv.org/abs/2611.23030")[H. P. Cong et al. Check your blind spots: Decision-guided perception by probing the planner with hypothetical objects. arXiv:2611.23030, 2026.]
+#v(4pt)
+#small[#link(repo + "/blob/v1.4/paper/DepLoom.pdf")[Full preprint] #h(1em) #link(repo + "/tree/v1.4/fork")[Experiment code] #h(1em) #link(repo + "/tree/v1.4/data/fork")[Paired records] #h(1em) #link(repo + "/blob/v1.4/docs/overlap.md")[Method comparison]]
+#v(7pt)
+// References begin
+#let refitem(k,url,body) = block(breakable:false,above:4pt,below:4pt,grid(columns:(2.25em,1fr),[\[#k\]],link(url,body)))
+#text(size:15pt,weight:"bold")[References]
+#v(3pt)
+#set par(leading:0.42em,justify:false)
+#set text(size:9.4pt)
+#refitem(1,"https://ijcai.org/proceedings/2009/0080.pdf")[Z. Bnaya, A. Felner and S. E. Shimony. Canadian Traveler Problem with remote sensing. _IJCAI_, 2009.]
+#refitem(2,"https://doi.org/10.1109/ICRA.2018.8463195")[P. R. Florence et al. NanoMap: Fast, uncertainty-aware proximity queries with lazy search over local 3D data. _ICRA_, 2018.]
+#refitem(3,"https://arxiv.org/abs/2609.21447")[T. Dong et al. FootQuery: Future-touchdown-guided retrieval from depth history for perceptive humanoid locomotion. arXiv:2609.21447, 2026.]
 #refitem(4,"https://arxiv.org/abs/1401.3474")[A. Krause and C. Guestrin. Optimal value of information in graphical models. _JAIR_ 35, 557–591, 2009.]
-#refitem(5,"https://doi.org/10.1109/18.910572")[F. R. Kschischang, B. J. Frey and H.-A. Loeliger. Factor graphs and the sum-product algorithm. _IEEE Transactions on Information Theory_ 47(2), 498–519, 2001.]
-#refitem(6,"https://proceedings.neurips.cc/paper/2010/hash/1e6e0a04d20f50967c64dac2d639a577-Abstract.html")[D. Golovin, A. Krause and D. Ray. Near-optimal Bayesian active learning with noisy observations. _NeurIPS_, 2010.]
-#refitem(7,"https://doi.org/10.1609/aaai.v29i1.9694")[Y. Chen et al. Submodular surrogates for value of information. _AAAI_, 2015.]
-#refitem(8,"https://doi.org/10.1002/j.1538-7305.1950.tb00463.x")[R. W. Hamming. Error detecting and error correcting codes. _Bell System Technical Journal_ 29(2), 147–160, 1950.]
-#refitem(9,"https://arxiv.org/abs/1808.08319")[T. Hodaň et al. BOP: Benchmark for 6D object pose estimation. _ECCV_, 2018.]
-#refitem(10,"https://doi.org/10.1109/LRA.2020.2978451")[S. Bhattacharya, S. Badyal, T. Wheeler, S. Gil and D. Bertsekas. Reinforcement learning for POMDP: Partitioned rollout and policy iteration with application to autonomous sequential repair problems. _IEEE Robotics and Automation Letters_ 5(3), 3967–3974, 2020.]
-#v(5pt)
-#text(size:9pt)[*Disclosure.* Generative AI assisted with coding, analysis and manuscript preparation.]
+#refitem(5,"https://arxiv.org/abs/1703.08636")[Y. Chen and B. Waggoner. Informational substitutes. _FOCS_, 2016. Full version arXiv:1703.08636.]
+#refitem(6,"https://arxiv.org/abs/1911.01632")[S. Chawla et al. Pandora’s box with correlations: Learning and approximation. arXiv:1911.01632, 2019.]
+#refitem(7,"https://arxiv.org/abs/2606.09729")[A. Gupta, B. Moseley and R. Zhou. Bayesian probing on graphs. arXiv:2606.09729, 2026.]
+#refitem(8,"https://proceedings.neurips.cc/paper/2010/hash/1e6e0a04d20f50967c64dac2d639a577-Abstract.html")[D. Golovin, A. Krause and D. Ray. Near-optimal Bayesian active learning with noisy observations. _NeurIPS_, 2010.]
+#refitem(9,"https://doi.org/10.1109/IROS.2012.6386109")[E. Todorov, T. Erez and Y. Tassa. MuJoCo: A physics engine for model-based control. _IROS_, 2012.]

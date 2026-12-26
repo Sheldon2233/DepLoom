@@ -1,172 +1,113 @@
 <div align="center">
 
 # DepLoom
-### Selecting One Cached Depth Tile Under Occlusion
+### Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers
 
-**MASHIRO MAO** · Robotics technical preprint · v1.3 · December 2026
+**Active perception · Robot motion planning · Depth history retrieval**
 
-[**Short paper · 5 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 34 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](study/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
+**MASHIRO MAO** · Robotics preprint · v1.4 · December 2026
 
-[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.3.zip) · [Simulation video](figures/crossing.mp4) · [Results](data/study/README.md) · [Prior work](docs/related-work.md) · [BibTeX](paper/DepLoom.bib)
+[**Short paper · 5 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 18 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](fork/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
+
+[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.4.zip) · [Data](data/fork/README.md) · [Prior work](docs/overlap.md) · [BibTeX](paper/DepLoom.bib) · [Earlier versions](CHANGELOG.md)
 
 </div>
 
-A robot carrying a load can reach A now. The wrist hides part of a moving obstacle, so B must wait. **Would one cached depth tile reveal that the robot should visit B first?** DepLoom evaluates the possible returns before fetching a strip, then checks the measured return against every compatible obstacle position.
+DepLoom studies **when to query cached depth despite a feasible path**. It combines budgeted active sensing, adaptive information acquisition and deadline-aware motion planning for robot manipulation under occlusion.
 
-[![A single historical strip reduces 38 possible centers to three. B becomes feasible. Taking B first makes both visits fit.](figures/order.svg)](data/study/task_examples.csv)
+A robot can go around a row of moving fixtures. The detour is clear, but it may leave too little time for the next operation. **Which two pieces of cached depth could establish a shorter crossing?**
 
-At 1,040 ms, only one read remains. The controller predicts a 32.06% chance of finishing with the best free action and 34.14% with a read. One hit among six visible rays leaves three possible centers. Both visits now pass. Starting with B finishes at 1,680 ms. Starting with A leaves B blocked until the deadline. [Paired example and counterexample](docs/task.md) · [Online policy](study/policy.py) · [Simulation](study/rounds.py)
+One read alone may leave every shortcut closed. Reading the obstacle shared by two gaps first can tell the robot which of its neighbors to check. DepLoom plans the first address together with the decision to stop, check the left neighbor, check the right neighbor or look farther away.
 
-## When does a better decision finish the task?
+[![An arm crosses a bank of sliding fixtures. Two possible historical returns lead to different second addresses. One example compares two dispatches at 64 ms.](figures/fork/branch.svg)](docs/selection.md)
 
-**Fixed order.** Changing only the address ranking recovers **8.81 percentage points** more single-step requests on a planar replay. The original four-visit test gives a different comparison. On 3,072 persistent-motion paths, mean and per-ray selection issue identical commands at identical times on 3,002 paths. Of the other 70, the mean wins 11 and loses four, a net **0.23 points**. With the per-ray read trigger held fixed, the mean loses four completions overall. [Single-step controls](data/study/factorial.csv) · [Schedule comparison](data/study/divergence.csv)
+In the lower example, the two policies pay for two tiles and dispatch at **64 ms**. The fixed pair leaves the arm with the detour. Reading tile 2 first and then tile 3 qualifies a short crossing. The transfer and downstream operation finish in 1,543 ms instead of 2,101 ms, against a 1,902 ms deadline. [Follow the raw returns](docs/selection.md) · [Editable diagram](figures/editable/branch.drawio) · [Successful and missed transfers](figures/fork/traces.svg)
 
-[![Of the 70 differing schedules, both policies miss 45 and both finish ten.](figures/schedules.svg)](study/bridge.py)
+## Research questions
 
-With fresh trajectories, two reads per route and identical memory, the completion forecast gains **seven completions out of 98,304** over immediate release under the same prior. Even a scheduler that sees the full trajectory in advance can complete only 35,240 routes using the allowed observations, compared with 34,759 online. [Bound and assumptions](study/ceiling.py)
+- **Value of information.** When should a robot inspect an uncertain shortcut if a clear detour already exists?
+- **Sequential sensor selection.** Can two individually insufficient depth measurements establish clearance between moving obstacles?
+- **Adaptivity gap.** How much does a conditional second query gain over a fixed query order with adaptive stopping, and when can free skips recover the same policy?
 
-**Two rounds with a choice of order.** Each round requires one visit to A and one to B. All policies can choose either first. Each has two paid reads over the entire 1,920 ms route, one per decision at most. They share camera geometry, the initial preference and the underlying disturbance. Each policy sees only the observations it acquires along its own schedule. A read costs 2 ms of dispatch delay. This is a second task with its own controls.
+**Related areas** include active feature acquisition, decision-theoretic planning, stochastic probing, motion planning under uncertainty and MuJoCo simulation with a Franka Research 3 arm. [Closest prior work and differences](docs/overlap.md) · [Two-query algorithm](docs/selection.md)
 
-| Policy | New paths / 49,152 | Shifted cameras / 49,152 | Completion | Total reads |
-|:--|--:|--:|--:|--:|
-| Immediate release | 19,339 | 20,307 | 40.33% | 46,527 |
-| Earliest cutoff | 20,331 | 21,343 | 42.39% | 45,883 |
-| Plan visit order | 21,731 | 22,679 | 45.18% | 44,342 |
-| Plan order and waiting without reads | 20,867 | 22,035 | 43.64% | 0 |
-| Same planner, separate read rule | 21,905 | 22,885 | 45.56% | 43,599 |
-| Read only when blocked | 21,930 | 22,893 | 45.60% | 27,821 |
-| Score one candidate | 22,031 | 23,036 | 45.84% | 33,496 |
-| **Joint wait, read and execute** | **22,029** | **23,038** | **45.84%** | **33,834** |
+[中文研究问题](README.zh-CN.md) · 主动感知 · 历史深度检索 · 遮挡下的机器人运动规划 · 序贯观测选择
 
-The joint rule compares the best free action, including waiting, with the value of reading and choosing an action after the response. A read must have some chance of opening an additional direction. The estimated gain in completion probability must exceed 0.01, set in development.
+## What changes under a shared deadline?
 
-* **Where the 5.51 points come from.** In successive comparisons, planning the order adds 4,764 completions. Allowing deliberate waits adds 380. Changing acquisition adds 277. These increments depend on the comparison order.
-* **Holding the action planner fixed.** Relative to separate acquisition, joint decisions gain 0.252 points (95% camera interval 0.167 to 0.338) and 0.311 points (0.216 to 0.425). They use 22.4% fewer transactions and 14.6% fewer visible target bits. A controller with no historical reads and the same planner finishes 2,165 fewer routes.
-* **How much scoring is necessary?** Selecting one candidate by its probability of opening a direction matches full scoring in total completions, with 338 fewer reads. On fresh follow-up trajectories a simple 5.5% probability cutoff, matched to the development read count, comes within 0.057 and 0.006 points of full scoring. The second interval includes zero.
+The comparison holds visit order, motion choices, preview and clearance tests fixed. The fixed policy optimizes both potential addresses **for each preview**. It can stop after any return and choose the final path from the observed evidence. The adaptive policy can also condition the second address on the first response. That option changes which first address is worth buying.
 
-[![Paired completion gains and camera-level uncertainty. The right panel resolves the smaller differences between read rules.](figures/outcomes.svg)](data/study/task_pairs.csv)
-
-[![First decision that differs between Joint and Separate. The largest net gain occurs when Joint reads while one side is already clear.](figures/first.svg)](data/study/first_summary.csv)
-
-Joint and Separate make identical decisions on 77,108 routes. Among the rest, **223 of the 277 net extra completions** occur on routes where Joint first reads while a visit is possible. Another 47 come from routes where it initially skips a read while blocked, and seven from routes where the policies choose different tiles. The counts include later actions. [How the groups are defined](study/first-protocol.md)
-
-[![The benefit of history with planning and with immediate release.](figures/access.svg)](data/study/contributions.csv)
-
-**When the read advantage shrinks.** With the same order and wait planner, joint acquisition gains 277 completions at 2 ms of extra delay and 32 at 40 ms. Under a uniform-only forecast at 2 ms it loses 97. In these last two conditions both camera intervals include zero. On a separate set of 49,152 routes, carrying the estimated motion law across visits reduces its Brier score from 0.184 to 0.042 with equal initial weights, yet adds only 14 completions. [Delay and prior sweep](data/study/sensitivity_pairs.csv) · [Motion filter](data/study/filter_pairs.csv)
-
-[Controller and results guide](docs/task.md) · [Primary design](study/joint-protocol.md) · [Address substitutions](data/study/address_pairs.csv) · [Rate control](data/study/rate_pairs.csv) · [All paired results](data/study/task_pairs.csv)
-
-These are kinematic simulations. MuJoCo supplies ray visibility at 127 tool poses per camera. The moving disk follows a lattice and observations have exact target labels. The simulator checks the 2 mm reserve every millisecond. The main panels reuse the same 98,304 routes across tasks and policies. The CPU timing study is separate from the assumed transfer delay.
-
-## A single read under occlusion
-
-A robot is carrying a cup past a moving bowl. Its wrist blocks the latest view. **Which strip of an earlier depth image could change the decision to wait?**
-
-[![Two historical tiles tie in position coverage. The older one has higher expected gain but leaves this particular motion blocked.](figures/choice.svg)](docs/examples.md)
-
-Both strips cover 2,091 pairs of possible positions and requests. The older strip gains **24.89 requests per history** on average, compared with **24.25** for the newer one. In the last two rows a separate replay of the same history shows what each address would return. The policy can read just one. [Run this example](study/example.py) or [inspect the six candidate tiles](docs/examples.md).
-
-## What the graph computes
-
-A request is a motion and a dispatch delay. At selection time, the controller knows the current view, its past poses, calibrated visibility and the bound on obstacle motion. It can predict what a strip would show for each possible state. It has yet to see the actual historical measurements.
-
-1. **Work backward from clearance.** For each motion, find the first delay that fails at each possible current position. Pass the earliest reachable failure backward through the motion graph. Merge vertices that predict the same complete tile response.
-2. **Count the decisions a read can change.** Combine the number of paths reaching each vertex with the number of compatible continuations. Weight its additional passing requests by that count. The best mean matches direct enumeration on **65,487 candidate addresses** across 9,830 observation groups.
-3. **Find where that choice loses.** Propagate the largest alternative gain along feasible paths. This gives the worst loss against a single address chosen with knowledge of the history. A further pass identifies a competing tile and the smallest change to the prior that can bring it level.
-4. **Verify the measured tile.** Release a requested motion only if it passes for every surviving history. The worked example shows why a high score cannot authorize motion by itself.
-
-[Selector](study/envelope.py) · [Stability and counterexamples](study/stability.py) · [Bounded errors](study/bit_errors.py) · [Two-read policy](study/two.py) · [Derivations](paper/main.typ)
-
-[Version 1.1](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) already computed the mean by enumeration as a reference. [Version 1.2](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) introduced a graph calculation for the mean, the largest loss and sensitivity to the prior. It measures how much of the shortfall is attributable to ranking and how much requires different information. The [comparison with prior work](docs/related-work.md) covers historical depth retrieval, decision-guided sensing, value of information and decision regions.
-
-## How much can one read recover?
-
-A recoverable wait is a request that the current view blocks and the complete archive would clear. Each method can read at most one historical tile. All use the same post-read check. The metric pools requests over the 40–80 ms window. **These percentages concern single decisions.** Task completions appear below.
-
-| Selection rule | Bowl 1 | Bowl 2 | Cartons | Planar disk |
-|:--|--:|--:|--:|--:|
-| Coverage on ties | 56.34% | 58.39% | 91.45% | 69.63% |
-| Per-ray coverage | 58.07% | 59.57% | 94.99% | 76.09% |
-| Joint position coverage | 58.86% | 60.90% | 94.99% | 78.92% |
-| EC², first test | 54.93% | 57.70% | 96.16% | 73.07% |
-| DIRECT, first test | 54.32% | 56.91% | 96.16% | 72.75% |
-| Mean gain, same trigger as per ray | 60.10% | 62.29% | 96.61% | 84.90% |
-| **Mean gain, graph or enumeration** | **60.10%** | **62.29%** | **96.61%** | **86.10%** |
-| Full-archive recoverable waits | 39,543,751 | 38,126,824 | 8,374,287 | 18,431,921 |
-
-The mean rule directly optimizes this metric for equally weighted compatible histories. On the plane, at **2,439,467 reads for each policy**, changing only the ranking adds 1,623,018 recoveries, or **8.81 percentage points**. Allowing another 85,533 reads brings the gain to 10.01 points. Among all 42,713,538 excess waits, the mean resolves 37.16% and even the full archive resolves only 43.15%.
-
-[![Decomposition of the additional waits that require better ranking, knowledge of the history or several reads.](figures/gap.svg)](data/study/gaps.csv)
-
-On the bowl fixture, the hidden history accounts for much of the gap. On the plane the ranking and the unavailable history cost similar amounts. EC² and DIRECT are evaluated under the same first-test budget, with an additional test for overlapping admissible motions. [First-test code](study/direct.py) · [Block comparisons](data/study/paired.csv) · [Counts](data/study/gaps.csv)
-
-## When does selecting a tile pay off?
-
-**Computation.** For one group of 6,136 compatible histories, mean and worst-loss scoring takes 0.872 ms on the graph and 15.60 ms by explicit enumeration. Both receive precomputed response codes. A prebuilt index is faster for the mean alone when the geometry repeats. [Timing scope](study/README.md#local-timing)
-
-**Storage.** On 184 paired MuJoCo depth histories, the median CPU times below include selection, access, decoding where needed and filtering of the candidate states. Geometry and predicted codes are resident. Full reads skip selection. The full archive resolves 1,123 requests before charging time, compared with 999 for one selected band. [Measurements](data/study/online.csv)
-
-| Historical storage | Mean, one tile | All available tiles |
-|:--|--:|--:|
-| Individually compressed bands | 0.575 ms | 2.697 ms |
-| Raw range arrays | 0.261 ms | 0.041 ms |
-| Pre-extracted bits | 0.259 ms | 0.020 ms |
-
-**Original v1.2 route comparison.** When a wait yields new observations, local gains can shrink. In 36,864 first-release episodes the mean adds 108 releases over per-ray coverage. In a separate four-visit kinematic task, an assumed 2 ms per transaction gives the following paired results. The same disturbance streams are used for every controller. The service cost is a sensitivity setting, independent of the CPU measurements above.
-
-| Four visits by 1,920 ms | Uniform / 3,072 | Persistent / 3,072 | Tiles, persistent |
+| Simulated task | Best fixed prefix | Adaptive | Difference in percentage points (95% interval) |
 |:--|--:|--:|--:|
-| Per-ray coverage | 869 | 1,204 | 6,585 |
-| Mean, same trigger | 869 | 1,200 | 6,595 |
-| Mean | 869 | 1,211 | 10,024 |
-| Fixed pair with early stop | 869 | 1,222 | 16,898 |
-| Adaptive, up to two | 871 | 1,227 | 17,230 |
-| Full archive in one transaction | 872 | 1,234 | 87,610 |
-| Continuous filter | 881 | 1,291 | 0 retrospective |
+| Cartesian transfer, primary | 51.13% | 53.62% | +2.49 [2.37, 2.62] |
+| Cartesian transfer, shifted | 53.07% | 55.76% | +2.69 [2.57, 2.81] |
+| Planar FR3 transfer | 55.80% | **59.48%** | **+3.68 [3.53, 3.83]** |
+| Three stations, primary | 44.23% | 46.32% | +2.09 [1.85, 2.33] |
+| Three stations, shifted | 45.73% | 47.94% | +2.21 [1.99, 2.43] |
 
-Under persistent motion the mean adds seven completions, or 0.23 points. The paired camera bootstrap interval runs from −0.07 to +0.59 points. With the original read trigger it completes four fewer tasks. Continuously processing every exposure yields the highest completion count here and incurs processing outside the historical transfer count. [All service costs](data/study/route_totals.csv) · [Paired differences](data/study/comparisons.csv) · [Task design](study/route-protocol.md)
+Entries are model-expected on-time completion. Each transfer allows up to two serial reads at 12 ms each. Three-station orders share four credits and keep the station sequence fixed. The arm panel uses 25,200 common histories evaluated at three speeds within 1,200 layouts. The 95% intervals use 20,000 paired block resamples. The [arm results](data/fork/retimed/confirm.csv) include sampled outcomes as well. The adaptive method wins 3,260 and loses 373, for 44,672 versus 41,785 completions over 75,600 evaluations.
 
-## What happens when observations disagree?
+[![Arm completion across three speeds and comparisons at equal time, matched expected purchases and different access rights.](figures/fork/gain.svg)](data/fork/retimed/confirm.csv)
 
-A [recorded-depth diagnostic](study/temporal-protocol.md) uses **576 TUD-L depth frames**. In 96 four-frame evaluation clips, strict 10 mm agreement at every predicted hit retains six reference tracks. An empirically calibrated mismatch threshold retains 95, including 54 in which the annotated track is the sole survivor among nine alternatives. The clips include supplied poses and synthetic translations. This tests consistency of observations, separately from robot motion.
+## What explains the 3.68 points?
 
-In a [bounded-error simulation](study/bit-protocol.md), one historical bit may flip. Keeping the same error-tolerant verifier, optimizing for the worst return raises guaranteed planar recovery from 24.17% to 25.43% and reduces clean recovery from 50.27% to 48.89%. A measured error distribution and an independent clearance reference remain necessary for physical deployment.
+- **Spending matters.** The methods average 0.988 and 0.820 reads. Constraining the adaptive plan to the fixed rule’s expected spending at each preview retains **1.73 points** [1.66, 1.80]. Forcing both to take exactly two reads gives 57.06% versus 52.83%, a **4.23-point** difference. Compulsory reads can waste time.
+- **The first choice and stopping rule matter together.** Keep the fixed first choice, then optimize the next action and the gain is 2.58 points. Preserve its buy-or-stop decisions as well and switching the second address alone adds just 0.00035 points. [Paired interventions](data/fork/retimed/compact.csv)
+- **A clear detour and a clear shortcut have different implications.** In 53,174 evaluations no individual tile could reveal a faster path at the one-read clock. These contribute 90.07% of the expected gain. When the preview already permits an interior shortcut, the advantage is 0.16 points. [All groups](data/fork/retimed/confirm-groups.csv)
+- **Simple alternatives work well.** A probability threshold tuned on development data reaches 50.05%. A deadline-weighted adjacent-pair score with optimal continuation reaches 59.19%. Restricting second reads to neighbors reaches 59.34%. The full search adds **0.14 points** over this last policy.
 
-[![Carton task in the original MuJoCo kinematic fixture.](figures/crossing.png)](figures/crossing.mp4)
+**When the detour still has a chance.** In a post hoc split, 27,590 evaluations have a viable but uncertain detour, no faster route in the preview and no single tile that could open a faster crossing at the first clock. Expected completion rises from 45.19% to 50.42% (+5.23 points, 95% interval 5.03 to 5.43), or by 2.75 points with the conditional spending limit. The adjacent-only policy matches the optimum throughout this group. These are the same histories as in the main table. [All 12 cells](data/fork/opportunity-cells.csv) · [Contrasts](data/fork/opportunity-gaps.csv)
 
-*The earlier carton replay illustrates the motion geometry.* [Video](figures/crossing.mp4) · [Earlier figures](figures/editable/) · [Original numerical supplement](data/RESULTS.md)
+## What does the theory predict?
+
+With a first address fixed, a common second address is sufficient exactly when the sets of optimal partners intersect across the supported replies. Stopping is available in every partner comparison. Global equality requires such a first address among the adaptive optima, including immediate dispatch if it ties.
+
+Let $B$ be success with preview evidence at the two-read clock, $F$ the best fixed success and $A$ adaptive success. For $B<1$ put $f=(F-B)/(1-B)$. With independent conditional replies and one route per gap, the sharp bound is
+
+$$0\leq\frac{A-F}{1-B}\leq\min\{1-f,2f(1-f)\}\leq\frac{1}{2}.$$
+
+A five-slider family approaches this curve. Only two neighbors share a passage with a first address. An independent distant request can still rescue a branch when both neighbors fail. The [rational checks](fork/bound.py) enumerate every first choice and fixed pair. The [per-preview audit](data/fork/curve.csv) checks both stopping rules across 705,600 inputs, including repeated conditions.
+
+[![Three continuations in the sharp example and a histogram of normalized gains for planar arm previews.](figures/fork/curve.svg)](paper/DepLoom.pdf)
+
+The [planner](fork/bank.hpp) groups replies by their effect on the two incident gaps at both dispatch times. A [two-sweep search](fork/envelope.hpp) solves the two-request problem in $O(R+L\log L)$ time for $R$ supported replies and $L$ gaps. A [linear shortlist](fork/shortlist.hpp) certifies optimal success in 75,546 of 75,600 arm evaluations and loses success in one. An [exact lazy index](fork/lazy.hpp) builds a new distant ranking only when a bound leaves the choice unresolved. [Algorithm and worked example](docs/selection.md)
+
+## When should the controller fetch the whole frame?
+
+[![How mask width, read count, transaction delay and motion flexibility change the advantage.](figures/fork/conditions.svg)](data/fork/README.md)
+
+With two reads, a preordered list with free forward skips can express **every** adaptive second choice. At five reads and 1 ms per request, even the fixed-prefix gap falls to 0.015 points. When one transaction can return all five tiles, an optional bulk fetch reaches 63.34%. With a fast lift the adaptive advantage at equal slack is 0.061 points. With all integer lateral offsets it is 1.49 points. An [expected allowance study](data/fork/retimed/mean.csv) removes the hard cap.
+
+The 12 ms charge is a simulation parameter. In two local CPU measurements on 576 resident TUD-L frames, decoding all five individually compressed strips took a median 0.80 and 0.98 ms. A full frame is an attractive choice on this machine. These measurements cover decoding and extraction. The [timing protocol](fork/storage.py) and [repeat](data/fork/repeat/storage-summary.csv) are available.
+
+The arm study uses prescribed kinematics, inverse dynamics and collision checks. The [clock correction](fork/retime.py) applies the same 160 ms minimum nonzero stroke to every policy. Both sets of results are archived. The [Cartesian servo test](data/fork/servo.csv) is a separate simulation. Physical execution and end-to-end archive latency remain open experiments.
+
+## Why change the task from v1.3?
+
+In the [previous four-visit study](https://github.com/Sheldon2233/DepLoom/tree/v1.3), changing visit order first accounted for 4,764 of 5,421 additional completions. The last joint decision accounted for 277. On those same 98,304 paths, the new [two-request comparison](data/fork/route.csv) adds **38 completions** over a fixed prefix. Requiring the first test to be able to open an option immediately wins 12 more than the adaptive forecast. The new bank isolates shared boundaries with a fixed destination. Its larger effects concern that geometry. [Development cases and closest studies](docs/overlap.md) · [Version history](CHANGELOG.md)
 
 ## Reproduce
 
-```bash
-git clone --branch v1.3 --depth 1 https://github.com/Sheldon2233/DepLoom.git
-cd DepLoom
-python -m pip install numpy==2.5.5
-python study/example.py
-python study/reproduce.py --quick
-```
-
-The quick run tests the code and audits the saved results. The [study guide](study/README.md) covers the full replay, regeneration of MuJoCo rays, optional external depth data and machine-specific timing. [Tables and units](data/study/README.md) · [Original replay](replay/README.md) · [Version history](CHANGELOG.md)
-
-Rebuild both papers with Typst 0.15.1 from the repository root.
+From the repository root with Python 3.12 and NumPy, run
 
 ```bash
-typst compile --root . paper/main.typ paper/DepLoom.pdf
-typst compile --root . paper/short.typ paper/DepLoom-Short.pdf
+python fork/theorem.py
+python fork/bound.py
+python fork/check.py --resample
 ```
 
-## Citation
+The [reproduction guide](fork/README.md) covers a new simulation from seeds, C++17, MuJoCo, external assets, plotting and Typst compilation. All tables, including ties and negative controls, have a [data guide](data/fork/README.md). The [original replay](replay/), [four-visit experiment](study/README.md) and [older comparison notes](docs/related-work.md) remain available.
 
-This is a self-published technical preprint. It has not undergone peer review. Please cite the version used.
+## Cite
 
 ```bibtex
 @misc{mao2026deploom,
   author = {{MASHIRO MAO}},
-  title = {{DepLoom}: Selecting One Cached Depth Tile Under Occlusion},
+  title = {{DepLoom}: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers},
   year = {2026},
-  note = {Technical preprint, version 1.3},
-  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3}
+  note = {Technical preprint, version 1.4},
+  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4}
 }
 ```
 
-[CITATION.cff](CITATION.cff) · [BibTeX](paper/DepLoom.bib) · [Credits and disclosure](NOTICE.md) · [Report a reproduction issue](https://github.com/Sheldon2233/DepLoom/issues)
+[Provenance, credits and terms](NOTICE.md) · [Citation metadata](CITATION.cff) · [Typst sources](paper/)

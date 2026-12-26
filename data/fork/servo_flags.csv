@@ -1,0 +1,6 @@
+control,panel,omega,block,hood,method,tasks,done,wins,losses,extra_ms,unsettled,contact,reserve,peak_tracking_mm
+servo,shifted,100,261,3,fixed,42,18,2,0,1740,0,0,1,29.589682
+servo,shifted,100,261,3,adaptive,42,20,0,0,1878,0,0,1,31.102102
+servo,shifted,100,261,3,neighbor,42,20,0,0,1878,0,0,1,31.102102
+servo,shifted,100,261,3,always_fixed,42,17,2,0,1764,0,0,1,29.589682
+servo,shifted,100,261,3,always_adapt,42,19,0,0,1959,0,0,1,31.102102

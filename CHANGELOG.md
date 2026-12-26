@@ -1,8 +1,8 @@
 # Public record
 
-[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](study/README.md)
+[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](fork/README.md)
 
-**MASHIRO MAO** · *DepLoom: Selecting One Cached Depth Tile Under Occlusion*
+**MASHIRO MAO** · *DepLoom: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers*
 
 The dates below refer to the public repository. GitHub displays times in the reader's time zone. The two original commits are dated December 25 in UTC and December 26 in UTC+8. The manuscript uses the author's local calendar date.
 
@@ -13,6 +13,15 @@ The dates below refer to the public repository. GitHub displays times in the rea
 | v1.1 · December 2026 | Nine-page revision, the numerical supplement, a criterion for a strict coverage gap, and new analyses of the existing inputs and counts. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) · [PDF](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) |
 | v1.2 · December 2026 | Four-page short paper, twenty-page technical preprint, graph inference, reference comparisons, task simulation, dense archive measurements and a recorded-depth test. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom.pdf) |
 | v1.3 · December 2026 | Five-page short paper, 34-page technical preprint, joint wait/read/visit decisions and matched follow-up simulations. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.3/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.3/paper/DepLoom.pdf) |
+| v1.4 · December 2026 | Five-page short paper, 18-page preprint, proof and experiments on two historical requests for one transfer, fixed-order follow-up, archived timing correction and whole-arm checks. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.4/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.4/paper/DepLoom.pdf) |
+
+## What changed in v1.4
+
+- The new question is how a shared obstacle directs a second measurement under a deadline. We preserve the earlier four-visit task, [retest it](data/fork/route.csv), and separate the new transfer and [three-station study](data/fork/orders.csv) from earlier results.
+- The [method](docs/selection.md) includes a tight bound as a function of fixed-policy success, a [five-slider example](fork/bound.py), exact search and a fast shortlist with a certificate. The [prior-art comparison](docs/overlap.md) covers feasible alternatives, value of information, probing, path evaluation and ordering with free skips.
+- [Paired interventions](data/fork/retimed/compact.csv) distinguish selecting a partner from revising the stop decision. All tested motion freedoms, sensor costs, schedules, bulk reads and alternative controllers are in the [data guide](data/fork/README.md).
+- [Retiming](fork/retime.py) follows the whole-arm audit. Both clocks remain available. New figures show actual simulated histories. The [editable main figure](figures/editable/branch.drawio) retains the paired timelines.
+- The v1.3 code, data, figures and technical notes are included unchanged. Use the [v1.3 tag](https://github.com/Sheldon2233/DepLoom/tree/v1.3) for the corresponding papers and homepage.
 
 ## What changed in v1.3
 
