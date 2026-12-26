@@ -1,4 +1,4 @@
-# Reproducing the v1.2 study
+# Reproducing the v1.3 study
 
 [Full preprint](../paper/DepLoom.pdf) · [Short paper](../paper/DepLoom-Short.pdf) · [Data dictionary](../data/study/README.md) · [Related work](../docs/related-work.md) · [v1.1 rail experiments](../replay/README.md)
 
@@ -14,7 +14,7 @@ python study/reproduce.py --quick
 
 The example produces the six scores in Figure 1. A at −80 ms gains 157,563 requests over 6,330 compatible histories. A at −40 ms gains 153,486. The exact threshold for the first challenger is 1359/117409. The two counterfactual reads at the end of the program are separate replays, each restricted to one address.
 
-The quick check runs 13 unit tests, recomputes paired summaries, checks the recorded-depth counts, cross-checks the saved timings and rebuilds the six analytical plots in memory. It reads the published block tables. Use the full run below to regenerate those blocks.
+The quick check runs 24 unit tests, recomputes paired summaries, checks the recorded-depth counts, cross-checks the saved timings and rebuilds the eleven analytical figures in memory. It reads the published block tables. Use the full run below to regenerate those blocks.
 
 ## Full deterministic run
 
@@ -23,7 +23,7 @@ python -m pip install -r study/requirements.txt
 python study/reproduce.py --geometry --jobs 3
 ```
 
-Use one worker on a memory-constrained machine. Omitting `--geometry` reuses two small ray archives and removes the MuJoCo dependency. Normal invocations compare the recomputed rows with the published CSVs, with assertions enabled. The two geometry programs compare arrays by value. Keep Python optimization flags off. For a new experiment, work in a separate copy. Individual numerical programs accept `--write` to replace their outputs. The measurement programs use `--save` instead.
+Use one worker on a memory-constrained machine. Omitting `--geometry` reuses three ray archives and removes the MuJoCo dependency. Normal invocations compare the recomputed rows with the published CSVs, with assertions enabled. The three geometry checks compare arrays by value. Keep Python optimization flags off. For a new experiment, work in a separate copy. Individual numerical programs accept `--write` to replace their outputs. The measurement programs use `--save` instead.
 
 | Preprint | Program | What it independently checks or measures |
 |:--|:--|:--|
@@ -39,6 +39,32 @@ Use one worker on a memory-constrained machine. Omitting `--geometry` reuses two
 | Sec. 9.1, Table 8 | [rollout.py](rollout.py) | Paired first-release episodes with new observations after each wait. |
 | Sec. 9.2, Figure 6, Table 9 | [route.py](route.py) | Simulate four visits, visibility changes, two obstacle processes and three service costs. |
 | All | [audit.py](audit.py), [check.py](check.py), [figures.py](figures.py) | Aggregate registration and task results, compare related counters and render editable SVGs. |
+| Sec. 10, Figure 7 | [bridge.py](bridge.py), [factorial.py](factorial.py) | Compare two schedules on every old route. Recompute one-read recovery while changing the request, camera and clearance test. |
+| Sec. 11, Figure 8 | [belief.py](belief.py), [forecast.py](forecast.py), [cases.py](cases.py) | Retain feasible positions, forecast visits from free observations and reproduce two complete decision traces. |
+| Sec. 12, Tables 12–13 | [joint.py](joint.py), [dispatch.py](dispatch.py), [ceiling.py](ceiling.py), [transport.py](transport.py) | Evaluate fixed order, retry clocks, projections, historical selectors and a trajectory-aware scheduling bound. |
+| Sec. 12, Tables 14–15 | [rounds.py](rounds.py), [contributions.py](contributions.py), [first.py](first.py) | Compare acquisition and planning with two visits per round. Compute the effect of access to history with and without planning. |
+| Sec. 12, Tables 16–17 | [address.py](address.py), [rate.py](rate.py) | Substitute address rankings under a common gate and compare a simpler read rule calibrated on development runs. |
+| Sec. 12, follow-ups | [sensitivity.py](sensitivity.py), [filtering.py](filtering.py), [credit.py](credit.py) | Change the transfer delay or forecast law. Test Bayesian updating and reserving the final credit on separate new samples. |
+| Sec. 12, implementation | [policy.py](policy.py), [task_stats.py](task_stats.py), [task_figures.py](task_figures.py) | Check decision maps, summarize paired trials, resample cameras and reproduce Figures 7–11. |
+
+## Reproducing a task comparison
+
+The [task guide](../docs/task.md) describes the observation and action model. The [data dictionary](../data/study/README.md) maps table labels to executable policies. In particular, **Joint in the two-round results uses `limited` in the code.** The internal name `joint` in those files denotes an earlier rule without the eligibility condition or the read fee.
+
+```bash
+python study/bridge.py
+python study/dispatch.py --jobs 2 --split dev newpaths newviews
+python study/rounds.py --jobs 2 --split dev newpaths newviews
+python study/task_stats.py
+python study/contributions.py
+python study/policy.py --audit
+```
+
+These commands check the original schedule comparison, fixed-order controllers, two-round controllers, aggregate contrasts and an independent implementation of four decision rules. The last command checks all response branches at 208,765 development decisions. It shares the transition model and partition routine with the evaluator. To check only saved counts, run `task_stats.py` and `contributions.py` from this list with the same `study/` prefix. The full run also recomputes the projected controllers, ceilings, selector controls, timing sensitivity and follow-ups. A worker may keep several hundred MiB of continuation arrays. Expect the full simulation to take hours on a laptop. The quick check does not generate new routes.
+
+The simulator draws the disturbance once per trial. All controllers face the same disk motion and initial target preference. Their chosen visits and waits change the images they can subsequently acquire. The `dev` panel has 6,144 routes. `newpaths` and `newviews` each have 49,152 fresh routes. Within each panel the methods, budgets, clocks and two task definitions reuse these draws. An observation frame, counterfactual return or repeated use of a trajectory is never an extra trial. The calibrated read rule, credit option and carried-motion filter have their own streams. See the [joint design](joint-protocol.md), [address control](address-protocol.md), [read-rate control](rate-protocol.md), [credit control](credit-protocol.md), [latency test](sensitivity-protocol.md), [motion filter](filter-protocol.md) and [first disagreement analysis](first-protocol.md).
+
+The geometry step checks [make_plane.py](make_plane.py), [route_masks.py](route_masks.py) and `python study/joint.py --mode geometry`. Subsequent policies use the verified visibility arrays. MuJoCo provides calibrated rays for prescribed poses. A separate kinematic calculation evaluates clearance along each motion. The program sends no commands to hardware.
 
 ## What the selector can see
 
@@ -86,8 +112,12 @@ python study/online.py
 
 Run each alone on an idle CPU. Timing and speed use NumPy only. Storage and online regenerate dense MuJoCo range data. Storage times decoding and lookup with prior compilation. Online includes fresh selection, retrieval and verification with resident geometry and codes. Acquisition, visibility generation, system I/O and robot control are outside both clocks. `online.py --report` reads the saved batches. The paper uses the median across per-case medians. These hardware-dependent numbers will vary. The stated 0, 2 and 4 ms transactions in the route experiment are controlled assumptions.
 
+Run `python study/policy.py` to inspect the saved controller measurements. In a working copy, `python study/policy.py --save` replaces the timing samples with local measurements. The benchmark cycles through four policies on 1,081 inputs chosen at development reads. Continuation tables and observation partitions are warm. Address selection and action valuation are recomputed. The benchmark excludes transfer, image acquisition, building the tables and sending a command.
+
 ## How the design evolved
 
 The [first protocol](protocol.md) follows the v1.1 rail results. The [four-visit protocol](route-protocol.md) follows the initial release study. Both are internal design notes. The stability radius, DIRECT comparison, overlap test, exact offset partition, simple second-read controls, shared-trigger task comparison, continuous-filter controls, indexed timing and dense storage analyses are follow-ups. The [historical fault protocol](bit-protocol.md) follows the recorded-depth diagnostic. The clean-return optimum and mixture sweep at fixed verification radius are additional comparisons after inspecting the one-bit result. The nominal and bounded-error experiments have distinct observation models. None of these notes constitutes an external preregistration.
+
+The [joint design](joint-protocol.md) records the fixed-order study and the subsequent choice to allow either order within a round. Early development exposed a clock-unit error. All reported results use a corrected conversion between 80 ms wait slots and 40 ms frames. The [transition tests](test_joint.py) include a one-wait case. The read-rate, last-credit and filtering experiments use separate fresh samples after inspection of the main results. Other sensitivity comparisons reuse the main draws.
 
 [First release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.0) · [v1.1 preprint](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) · [Version history](../CHANGELOG.md)

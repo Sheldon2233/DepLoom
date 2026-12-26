@@ -1,0 +1,9 @@
+# Can past observations correct a poor motion prior?
+
+This follow-up responds to the loss under uniform-only prediction in the sensitivity test. It uses new trajectories and the same verifier, two-round task and two-read limit. Use 256 trajectories per camera, phase, approach and motion population, with seeds 7321037 and 8491021. This gives 24,576 trajectories at the original cameras and 24,576 at the shifted cameras. Keep both panels separate from the main sample.
+
+Compare a local restart with a filter carrying the posterior over motion law and incoming edge from the beginning of the route. Both use the same acquired observations. The filter receives no additional images and no population indicator. Compare priors assigning 0.5 or 0.1 probability to persistent motion at the start. Both assign positive mass to both laws. Zero mass on a law would prevent Bayesian updating from recovering it. The simulator still uses half of each motion population.
+
+For each prior and update scheme run the full acquisition policy, the separate acquisition rule and the calibrated probability-only gate. Keep the 0.01 completion threshold, 0.055 probability threshold and action planner fixed. Within each rule compare the update schemes on paired trajectories. Within the carried filter compare full acquisition with separate and probability-only acquisition. Use the same sampled clearance and camera resampling checks. Record the Brier score for the predicted persistent-motion probability at the final attempted decision, including failures. The true law is used for this diagnostic after each run. A good score for identifying the process need not improve route completion.
+
+Earlier development used exact simulated visibility labels and the same two transition laws. This test varies the initial probability and retained information, leaving the physical laws and procedural geometry unchanged. It is exploratory.

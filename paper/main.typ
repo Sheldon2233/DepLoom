@@ -36,12 +36,12 @@
  #v(2pt)
  #text(size:12pt)[MASHIRO MAO]
  #v(-2pt)
- #small[Robotics technical preprint  ·  Version 1.2  ·  Self-published, not peer reviewed]
+ #small[Robotics technical preprint  ·  Version 1.3  ·  Self-published, not peer reviewed]
 ]
 #v(1pt)
 #block(inset:(x:8pt))[
  #set text(size:10.45pt)
- *Abstract.* When a wrist hides a moving obstacle, an earlier depth tile can reveal whether a robot can proceed. The challenge is to select the address before seeing its contents. We express the gain from a possible tile response as the number of additional dispatch times for which every compatible obstacle trajectory clears a proposed motion. A layered motion graph computes the mean gain, worst loss relative to the best address for each history, and the sensitivity of the preferred address to the motion prior. On 65,487 candidates, the graph agrees with explicit enumeration. In a planar replay, the mean-optimal choice recovers 86.10% of waits resolvable by the archive, compared with 76.09% for per-ray coverage. With one possible bit flip and the same verifier, optimizing for the worst reading raises guaranteed recovery from 24.17% to 25.43% at a cost of 1.38 points on clean returns. In a separate four-visit task at 2 ms per read, the nominal rule gains 0.23 percentage points under persistent motion and ties per-ray coverage under uniform transitions. In local CPU tests, selection and verification take 0.575 ms for one compressed band versus 2.697 ms for all bands. With uncompressed arrays, the full read is faster.
+ *Abstract.* When a robot’s wrist occludes a moving obstacle, a cached depth tile can change whether the robot should wait or which motion it should execute. We score each address before reading its contents by propagating clearance deadlines through a motion graph. The mean gain and worst loss agree with enumeration for 65,487 addresses. On a planar replay, changing only the ranking raises recovery of resolvable waits from 76.09% to 84.90%. This advantage shrinks on a fixed sequence of visits. In 3,072 persistent-motion trials, only 70 schedules differ between the unrestricted mean and per-ray rules. We therefore evaluate reads against the best available action, including waiting. When either visit in each of two rounds can come first, the joint policy completes 45.84% of 98,304 simulated routes, compared with 40.33% for immediate release and 45.56% for the same action planner with a separate read rule. The joint rule uses 22.4% fewer reads than separate acquisition. Planning the visit order accounts for most of the gain. Evaluating one promising tile matches the pooled completion count of scoring all eligible tiles.
 ]
 #draw(1,"choice","The MuJoCo inset illustrates the task. Green segments mark compatible centers on the rail. Colored ticks mark visible rays. The bars group histories by additional requests released. Separate reads on one history yield background only (empty cells) or one hit (filled cell). Each replay pays for one tile.")
 = Introduction
@@ -49,7 +49,7 @@ A robot carrying a cup must check that the way past a moving bowl remains clear.
 
 In Figure 1 two tiles cover the same 2,091 pairs of present positions and requests. Across 6,330 possible histories, the older tile resolves 157,563 requests and the newer one 153,486. Geometry and motion constraints determine the preference before either read. The returned measurements determine whether motion can begin.
 
-We quantify how many missed requests a better ranking can recover. Others require evidence from several tiles or knowledge of which history occurred. The distinction guides the choice between refining the score, paying for a second read and waiting for another view.
+The value of reading also depends on what the robot could do instead. A later view may settle the same question for free. Alternatively, a tile can reveal a second feasible visit while the first is already clear. We compare those choices under a common route deadline.
 
 #pagebreak()
 
@@ -65,7 +65,7 @@ An observation has value when it changes a downstream decision. Athena schedules
 A related family of methods seeks enough evidence to identify a class or an acceptable decision. EC² favors tests that eliminate cross-class edges.#cite(11) DIRECT combines edge objectives for overlapping decision regions,#cite(12) and active edge evaluation uses decision regions to guide costly graph checks.#cite(13) A test can cut many edges while leaving every possible measured outcome ambiguous for the motion of interest. Conversely, a rare, unambiguous outcome can authorize a step even when the other outcomes distinguish few classes. We implement the first tests of both criteria under matched labels and compare them again when either of two directions would suffice.
 
 == Scope of the contribution
-The computational question is how to score possible reads on a motion model with many more histories than states. We reduce each measured-pattern check to a local payoff on a layered graph. That reduction permits joint computation of expected recovery and worst hindsight loss, followed by a test of how much a change in the prior can alter the winning address. A second analysis separates losses due to the read limit, the hidden history and the chosen ranking rule. We also derive the one-tile decision under bounded observation errors. Recorded depths test observation consistency. Simulated tasks measure what remains of a one-step gain when the controller can wait.
+We compute the mean gain, worst hindsight loss and sensitivity of the preferred address to the motion prior on a layered graph. We then separate the effects of ranking, hidden history and the read limit, including the case of bounded observation errors. Finally, we ask when a controller should spend a read given the option to wait or change the order of two visits. Matched simulations isolate the effects of memory, timing and action choice.
 
 #pagebreak()
 
@@ -421,32 +421,301 @@ The test uses 12 new camera positions, two approaches, two sampling phases and 6
 
 #pagebreak()
 
-= Discussion
-== Why single-step gains shrink over a task
-On the persistent-motion task at 2 ms, the mean rule completes 11 trials that per-ray coverage misses and loses four that it completes. This gives a net 0.23 pp across 3,072 trials (paired range −0.07 to 0.59 pp). With the same condition for initiating a read, the mean completes four fewer trials. On uniform transitions the mean completes 25 more individual visits, yet both rules finish the same 869 trials. A local release matters for completion only when subsequent visits also fit within the remaining time. Waiting can supply the missing evidence at a later decision.
+= From a released motion to a completed route
+== What the two percentages measure
+The 8.81 pp in Section 6 and the 0.23 pp in Table 9 measure different interventions. In the planar replay a request specifies one of two directions and one of 41 possible delays. The denominator includes only waits that a complete archive resolves. Changing the address on exactly the same 2,439,467 reads adds 1,623,018 recoveries among 18,431,921 such waits. A single observation can contribute to many requests.
 
-The adaptive policy gains 23 completions over per-ray coverage under persistent motion (0.75 pp, range 0.29 to 1.27). Most of that gain is available with a predetermined second address and an early stop. Jointly choosing both stages adds five completions over that strategy and three over the greedy alternative. It also uses 2,772 more tiles than the greedy alternative. The comparisons describe the value of this specific budget and horizon. A task-level planner could instead value the time left for later visits.
+The route specifies one direction and charges 2 ms per read. The camera poses, motion distribution and clearance calculation also change. The check now includes the return stroke and the disk’s workspace limit. A controller can retry after 80 ms. Each trajectory contributes one binary outcome. For the 0.23 pp comparison, the mean and per-ray rules each choose when to read. The mean makes 10,024 reads against 6,585 for per-ray coverage in the persistent group. At the original trigger the mean completes 1,200 persistent routes, four fewer than per-ray coverage. This comparison also changes later observations whenever the selected motion changes.
 
-== Implications for archive design
-A one-tile constraint is most relevant when the controller can access headers cheaply and historical samples occupy separately serviced blocks. A compact local belief or a batched archive can remove much of the incentive. With persistent motion and a 4 ms transaction the serial archive completes 1,176 trials and the mean completes 1,207. The batched archive completes 1,225. The streaming controller completes 1,291 by continuously processing frames, including ones the selective policies never access.
+== Replaying the same decision states
+To isolate the address choice, we freeze the states reached by per-ray coverage and replay each alternative once at those states. The full archive is available in one diagnostic transaction at 42 ms. The counts include all attempts recorded under the original stopping rule, even if four visits have already become infeasible.
 
-== Transfer to robot sensing
-Every sampled excursion maintains the specified clearance reserve in simulation. The policies share the same verifier and assumptions about motion. The planar task models the load and the self-occluding wrist. Other links, contact dynamics and tracking error would change the clearance calculation. The depth diagnostic shows how an overly strict observation model can discard the reference trajectory. Relaxation keeps more candidates, some of which may still block the command. The bounded-error result requires an upper bound on historical errors and an accurate current observation.
+#results(10,"Additional releases on the per-ray schedule. Archive counts blocked requests resolved by all tiles. Free counts immediate releases. Paid policies share the clearance test at 42 ms.",
+ ("Motion","Attempts","Free","Archive","Per ray","Same gate","Mean"),(
+ ("Uniform","44,911","5,406","369","296","308","327"),
+ ("Persistent","37,718","8,006","611","448","441","493"),
+ ))
+Only 611 of 29,712 blocked attempts under persistence admit a release with the archive. At equal triggers the mean gains 11 and loses 18 of these opportunities. Allowing it to request additional tiles raises its tally to 493. The large planar ranking gain has already disappeared at the decision level on this distribution.
 
-A physical evaluation should synchronize raw depth, joint motion and storage transactions with independent pose measurements of the load and obstacle. The first test is whether the retained set includes the observed motion. The second is whether evidence arrives in time to act. Paired trials under the same disturbances should record completion by the deadline, tail latency, transferred bytes and releases that violate the measured reserve.
+#draw(7,"schedules","Original mean and per-ray runs under persistence. The top strip covers every route. The expanded strip shows only trials in which a command was first issued at a different time.")
 
-== Conclusion
-The graph calculation makes the consequences of a single read explicit. It identifies the best address for a stated prior, the trajectories on which the choice loses and the observations for which no ranking can recover the missing evidence. On the rail, hidden history accounts for most missed requests. On the plane, ranking and hidden history contribute similar losses. Under repeated motion, the cost of accessing evidence and the option to wait determine how much of a one-step improvement reaches the task.
+Of the 70 differing schedules, 28 miss the deadline even with the current disk center revealed at every decision. The two policies both fail on 45 schedules and both succeed on ten. The remaining 11 wins and four losses give $(11-4)/3072$, or 0.23 pp. The corresponding uniform comparison changes 39 schedules without changing a single completion outcome.
 
 #pagebreak()
-#text(size:15pt,weight:"bold")[Reproducibility and disclosure]
-#v(2pt)
-#text(size:10.2pt)[The #link(repo+"/tree/v1.2")[versioned repository] contains the #link(repo+"/blob/v1.2/study/README.md")[study guide], inputs, executable selectors, competing rules, outcome tables and editable plots. The #link(repo+"/tree/v1.1")[earlier version] documents per-ray coverage and the original rail experiments. The planar geometry can be regenerated with MuJoCo. The repository credits MuJoCo Menagerie for the rail illustrations. The recorded-depth test uses the external #link("https://bop.felk.cvut.cz/datasets/")[BOP TUD-L] data. It ships per-clip counts and code. Generative AI assisted with code, analysis and manuscript preparation.]
-#v(4pt)
+
+== Varying the request, clearance test and camera layout
+We repeated the one-step comparison on every four-frame walk of the planar lattice. The 21,262 walks all have equal weight within each configuration. For the original layout we use the 288 combinations of camera, approach and sampling phase from Section 5. For the route layout we use all 48 combinations at the initial decision of Section 9.2. This comparison uses only initial views.
+
+#results(11,"Gain from ranking by the mean instead of per-ray coverage. Each row uses its own common read trigger. Eligible counts waits resolved by the full archive. Per ray and Mean count recoveries.",
+ ("Layout and clearance","Query","Eligible","Per ray","Mean","Gain (pp)"),(
+ ("Plane, outward","Window","18,431,921","14,025,326","15,648,344","8.81"),
+ ("Plane, outward","Known","500,010","389,498","423,204","6.74"),
+ ("Route, outward","Window","4,874,955","3,685,039","3,882,142","4.04"),
+ ("Route, outward","Known","134,525","108,398","112,195","2.82"),
+ ("Plane, return","Window","12,387,886","9,020,441","10,390,333","11.06"),
+ ("Plane, return","Known","226,710","147,789","180,625","14.48"),
+ ("Route, return","Window","5,039,903","4,056,001","4,305,486","4.95"),
+ ("Route, return","Known","136,701","116,397","119,783","2.48"),
+ ))
+*Window* uses one tile choice for all directions and delays. *Known* gives each selector a specific direction, skips motions clear at 40 ms and evaluates any read at 42 ms. *Outward* checks the approach to the waypoint. *Return* checks the complete excursion with the disk confined to its workspace.
+
+The apparent advantage depends on the interaction between geometry and the decision. Under the outward test, specifying the request reduces the gain from 8.81 to 6.74 pp. Changing to the route layout reduces it to 2.82 pp. Checking the full return brings it to 2.48 pp. At the original cameras, the full return test instead widens the gap to 14.48 pp for a known request. These changes depend on which requests enter the denominator.
+
+The last row still assigns equal weight to every compatible walk at initialization. On the actual per-ray schedule the robot repeatedly sees histories shaped by earlier visits and by the disk’s motion. Among recoverable attempts the matched ranking gains 12 of 369 under uniform transitions and loses seven of 611 under persistence. Its objective counts histories equally. The simulator draws transitions from a state-dependent distribution, and the controller chooses which states to revisit. Both changes affect the value of a response.
+
+#pagebreak()
+
+= Joint decisions under a route deadline
+== When another direction is available
+In a fixed sequence, a clear first visit gives the controller little reason to inspect the past. Consider instead two rounds of service. Each round requires a visit to A and a visit to B, in either order. The next round starts after both returns. The load, camera, disk, trajectory, wait and deadline remain those of Section 9. Each policy in this task has the same freedom to choose the first side. This second task asks whether reading can improve a decision even while one motion already passes.
+
+#draw(8,"order","A development trajectory in the second round. Dots show possible disk centers on a cropped lattice, with color marking the feasible subset. The tile discloses six visible bits. The two schedules agree up to 1,040 ms. The last failed retry at 1,600 ms leaves too little time for a visit.")
+
+A is clear at 1,040 ms. Waiting or visiting A immediately gives a best estimated completion probability of 32.06%. Before accessing the tile, the controller estimates 34.14% if it reads and then chooses an action. The observed pattern leaves three of 38 possible current centers. B now passes too. Taking B first leaves A available at 1,360 ms. With A first, B stays blocked at every remaining decision. Both policies start this round with one read left.
+
+== A counterexample to spending the last read
+In a second development trajectory, B is available at 720 ms. The forecast assigns 55.98% to the best free action and 59.36% to reading. The measured tile leaves all four centers possible. Both controllers visit B, but only the controller that skipped the read can still query the archive at 1,040 ms. It uses that query to verify A. The other controller runs out of time. These two selected traces identify opposite effects of reserving access. Section 12 measures their net effect on new disturbances.
+
+#pagebreak()
+
+== Valuing a read before observing its contents
+Let $I$ contain the current observation, the known tool poses, the feasible histories retained from earlier decisions, the outstanding visits, the remaining time and the remaining read budget. Write $C_h (I)$ for the set of outstanding directions that pass the clearance check for every compatible center at delay $h$. Include the action $W$ for one wait. At most one historical tile may be read per decision. Its response $z$ restricts $I$ to $I_(q z)$ and consumes one credit.
+
+Let $F(I,a)$ be the forecast probability that the route finishes by the deadline if the controller first takes $a$ and then uses only free views. The best free choice and the value of querying tile $q$ are
+$ V_0 (I) &= max_(a in C_40 (I) union {W}) F(I,a), \
+  V_q (I) &= sum_z p(z | I,q) max_(a in C_42 (I_(q z)) union {W}) F(I_(q z),a). $
+Here a subscript on $C$ specifies milliseconds. The maximization inside the sum chooses a common action for every history with the same response. The address itself must be chosen before that response. Only the measured branch determines the command.
+
+A candidate must have a possible response adding a direction to the free set. Define its probability of doing so as
+$ U_q (I) = sum_z p(z | I,q) bold(1) [C_42 (I_(q z)) without C_40 (I) != emptyset]. $
+The joint policy takes the highest $V_q$ among tiles with $U_q>0$ if a credit remains and $V_q>V_0+0.01$. Otherwise it takes the best free action. The 0.01 threshold, chosen on development trajectories, prices a scarce read in units of estimated completion probability. It is separate from the 2 ms transaction. A single-candidate variant scores all tiles by $U_q$ and evaluates $V_q$ only for the winner.
+
+== Computing a continuation
+At each decision we restrict the four most recent exposure layers to states consistent with acquired evidence. A feasible edge joins neighbors or a stay. The prediction starts uniformly over centers at the oldest layer with zero incoming displacement. It mixes the two motion laws equally before conditioning on the retained constraints. For each possible return we sum the joint probability mass by motion law and incoming edge. The likelihoods restart locally at the next real decision. Feasibility propagates across the whole route.
+
+The forecast advances eight 40 ms transitions after a visit or two after a wait. At each future decision it groups reachable centers by the predicted visible bits, takes a feasible direction in preference order, and waits if none passes. It assigns one to completion and zero to exhausted slack with visits outstanding. Backward expectation over the same hidden transitions gives $F$ for each candidate. The controller replans after each actual observation. The policy uses the remaining budget to decide whether a query is available. The continuation approximates the value of later decisions with no further paid reads.
+
+#pagebreak()
+
+== Relation to active perception and control
+Planning under partial observability already couples control to the information available at each step.#cite(25) In manipulation, Pajarinen and Kyrki model uncertain actions and occluded objects in a partially observable decision process.#cite(26) Models with observation costs study whether to acquire a state measurement before acting or to control and measure jointly.#cite(27,28) Evaluating candidate decisions under a fixed continuation is a standard form of rollout.#cite(29)
+
+The specific decision here concerns a historical strip that may change which visit is admissible *now*. The response refers to a past position, so it constrains the current motion only through the time-indexed graph. Its price can also shrink the set of admissible dispatches. The criterion $U_q$ identifies opportunities to open another direction. The difference $V_q-V_0$ asks whether any of those opportunities warrants spending a read before the next free observation.
+
+== Evaluation protocol
+Each panel includes 12 camera positions, two approaches, two ray phases, two motion laws and 512 independently generated trajectories per combination. The first panel uses new disturbances at the original cameras. The second changes both the disturbances and camera centers. Each panel has 49,152 routes. All controllers share the initial target preference and disk trajectory of each route. After each visit the preferred side switches to the opposite of the side just served. Value ties favor execution, then the preferred side. Decisions affect which tool poses enter the history. The online policies see neither the realized motion law nor future disk states. Offline bounds are labeled separately.
+
+The 6,144 original routes served as development data. The fixed-order results motivated the two-round task. We fixed its primary rules before generating the new trajectories. The main comparisons use a two-read cap over the entire route and a 12-read control. Twelve is the maximum number of decisions under the 80 ms retry clock. We count unsuccessful queries as reads. Every controller stops when the time left falls below 320 ms times the number of visits still required. We score a failed route at the 1,920 ms horizon. Earlier termination changes the number of reads relative to Table 9, whose simulation continued while a single visit still fit.
+
+For each paired comparison we resample the 12 cameras with replacement 20,000 times, retaining all phases, approaches and motion laws within a camera. Intervals give the central 95% of differences. Camera positions form a designed grid. These intervals describe sensitivity to that grid. We report the panels separately. The pooled rate weights their trajectories equally. Replaying those paths under another clock, cap or precedence rule supplies a matched comparison, with the same sample size.
+
+*Checks.* MuJoCo supplies visibility for 127 tool poses at each camera. At dispatch the simulator checks the true center against the same deadline as the feasible set. It then checks the interpolated motion every millisecond. All accepted visits in these simulations maintained the specified 2 mm reserve at those samples.
+
+#pagebreak()
+
+= Task completion under matched observation budgets
+== Fixed order isolates the value of memory
+First keep the original four targets in the prescribed sequence. A free release goes ahead immediately. When blocked, the fixed-order forecast compares waiting with a read that has some chance of allowing the required motion. It reads only for a positive estimated gain and executes any certified return. This comparison uses no additional probability threshold. The two-round policy in the next section also chooses direction and permits deliberate waits.
+
+#results(12,"Fixed order, at most two reads per route. Each panel contains 49,152 trials. Reads count historical tiles over all trials. Both mean rules use uniform weights on compatible paths. The weighted rule uses the same local motion model as the forecast.",
+ ("Policy","New paths","Reads","New cameras","Reads"),(
+ ("Current views with memory","16,225","0","17,129","0"),
+ ("Fresh mean","16,308","33,355","17,385","27,359"),
+ ("Retained mean","16,924","23,470","17,810","18,699"),
+ ("Weighted immediate","16,926","23,383","17,826","18,690"),
+ ("Completion forecast","16,932","23,388","17,827","18,741"),
+ ("All exposures","17,212","0","18,111","0"),
+ ("Exact center at each decision","19,833","0","20,219","0"),
+ ))
+Retaining earlier evidence adds 616 and 425 completions to the fresh mean. The forecast completes 34,759 routes, compared with 34,752 for weighted immediate. The panel differences are 0.012 pp (−0.004 to 0.028) and 0.002 pp (−0.004 to 0.008). At the 12-read cap those differences are four and minus one. When the next visit is fixed and an unproductive read fits within the normal wait, predicting the remaining route rarely changes whether the deadline is met.
+
+== The cost of missing a frame
+A separate timing test allows a fresh attempt every 40 ms. With serial access, a read that fails to authorize a visit returns after the next frame boundary, so the controller retries at 80 ms. With pipelining the controller can still use the 40 ms frame. Both rules see the same timing alternatives within each comparison. The visit slot stays at 320 ms.
+
+At the two-read cap, the serial forecast gains 26 completions over weighted immediate on new paths and eight on new cameras. It reads 15,816 versus 18,459 tiles and 12,027 versus 14,760. With pipelining the gains fall to nine and two. The serial gains are 0.053 pp (0.012 to 0.098) and 0.016 pp (−0.026 to 0.065). The changed retry clock affects both methods. We attribute only the paired within-clock differences to the controller.
+
+#pagebreak()
+
+== How many fixed-order failures can a better selector prevent?
+We replayed the per-ray selector with the same two-credit limit and stopping rule as Table 12. On new paths it completes 16,301 routes. Giving it the same memory as the forecast raises that count to 16,896. On new cameras the counts are 17,384 and 17,770. The forecast gains 0.073 pp and 0.116 pp over per-ray scoring with memory, using 42,129 reads across both panels against 33,627. Replacing only the fresh per-ray ranking by the mean at its original trigger gains two completions in the first panel and loses three in the second.
+
+*Hindsight bound.* For each realized trajectory we let an offline planner choose the time and address of every read. The planner sees the entire trajectory for selecting actions. A motion must still pass the clearance test using only evidence earned on its branch. Let $D(I,t)$ be the minimum number of further reads needed to complete all visits. For each choice $q$ of a tile or no read, condition the state on its actual return. Enumerate each permitted action $a$, including waiting. With $I'$ the resulting state at the next decision, the recursion is
+$ D(I,t) = min_(q,a) { c(q) + D(I',t + delta(a)) }. $
+Here $c$ is one for a read and zero otherwise. A wait advances time by 80 ms and a visit by 320 ms. Completion costs zero. Insufficient time costs infinity. A route counts at budget $b$ if $D(I_0,0) <= b$. Every legal online schedule appears in this finite search, so the count bounds online performance for the specified verifier.
+
+#results(13,"Fixed sequence on the same 98,304 trials. The offline search can also read or wait while a motion is clear. The last row relaxes the observation requirement.",
+ ("Information and timing","New paths","New cameras","Total"),(
+ ("Offline, no historical reads","16,252","17,158","33,410"),
+ ("Offline, one read","17,073","17,966","35,039"),
+ ("Offline, two reads","17,183","18,057","35,240"),
+ ("Offline, twelve reads","17,197","18,070","35,267"),
+ ("True center at every decision","19,833","20,219","40,052"),
+ ))
+At two reads the forecast falls 481 completions (0.49 pp) short of the offline scheduler. Even twelve credits add just 27 successes to the bound. Revealing the current center instead adds 4,812 over the two-read bound. The observations leave many routes uncertifiable even with perfect scheduling. Requiring immediate execution whenever a free or paid release passes lowers the two-read bound by just 92, to 35,148.
+
+*Other planners.* A dynamic program that uses uniform weights on feasible centers to predict each future view completes 34,666 routes with 70,431 reads. Weighting its next observation by the current path mixture and executing whenever clear yields 34,799 completions with 50,414 reads. This gains 40 over the fixed-order forecast at a cost of 8,285 extra reads.
+
+#pagebreak()
+
+== Two visits per round in either order
+All policies may choose either outstanding direction and retain the evidence they collect. The immediate rule dispatches the first certified side in preference order. When both sides are blocked, it selects the tile most likely to permit a visit. The earliest-cutoff variant breaks a choice between two certified sides by taking the one with less dispatch margin. The order planner instead uses $F$ to choose among feasible visits. The separate controller adds the option to wait when a visit is available, while leaving the immediate acquisition rule intact.
+
+#results(14,"Two rounds, two reads per route. Counts in each panel use 49,152 paired trials. The last column pools both panels. Each round requires one visit per side.",
+ ("Policy","New paths","Reads","New cameras","Reads","Pooled"),(
+ ("Immediate","19,339","26,157","20,307","20,370","40.33%"),
+ ("Earliest cutoff","20,331","25,852","21,343","20,031","42.39%"),
+ ("Plan order","21,731","25,106","22,679","19,236","45.18%"),
+ ("Plan without reads","20,867","0","22,035","0","43.64%"),
+ ("Separate","21,905","24,748","22,885","18,851","45.56%"),
+ ("Blocked only","21,930","15,062","22,893","12,759","45.60%"),
+ ("Open-side score","21,983","27,333","23,018","21,854","45.78%"),
+ ("Screen one","22,031","17,709","23,036","15,787","45.84%"),
+ ("Joint","22,029","17,893","23,038","15,941","45.84%"),
+ ))
+The joint policy gains 5.47 and 5.56 pp over the immediate rule. Planning the visit order alone accounts for 4,764 of the 5,421 net extra completions along this sequence of comparisons. Allowing the same planner to wait adds 380 more. The remaining 277 come from changing the read decision. The increments depend on comparison order. A per-ray rule that sums coverage over outstanding directions and executes the first clear side completes 39,504 routes with 41,160 reads.
+
+#draw(9,"outcomes","Positive values favor the joint policy. Each point compares the same disturbance streams. Panel B resolves the smaller differences between acquisition rules with a common action planner.")
+
+#pagebreak()
+
+== Which part of the read decision matters?
+The joint policy wins 168 and loses 44 routes against the separate controller on the first panel. On the second panel it wins 200 and loses 47. The gains of 0.252 pp (0.167 to 0.338) and 0.311 pp (0.216 to 0.425) come with 22.4% fewer historical reads overall. Each of the 24 camera groups has a positive net difference. The gains over separate acquisition are larger under persistent motion (0.415 and 0.472 pp) than under uniform motion (0.090 and 0.151 pp). Access to the archive adds 2,165 completions with planning and 1,861 with immediate release. The difference is 304 routes, or 0.31 pp.
+
+#draw(10,"access","Effects of archive access on task completion. Without reads, planning order and waiting already adds 5,117 completions. The difference between the two read gains is 0.305 pp (0.110 to 0.529) and 0.313 pp (0.142 to 0.505) on the individual panels.",w:97%)
+
+*Reading while a visit is available.* Blocked only retains the joint value calculation and threshold, but permits a read only if every outstanding visit is blocked. Relaxing this condition adds 99 and 145 completions. It also increases total reads from 27,821 to 33,834. In 6,809 of those 33,834 reads, at least one visit was available before the read. The option costs transfers and can consume the last credit, as the second example illustrates.
+
+*Selecting the address.* The open-side score maximizes $U_q$, reads whenever that probability is positive and uses the same action planner after the response. Screening a single winner adds the 0.01 threshold. Full joint scoring instead evaluates every eligible address. Screen one wins two more routes in the first panel and loses two in the second. The methods disagree on 38 outcomes among 98,304. Their paired intervals for full scoring minus screening are −0.022 to 0.014 pp and −0.010 to 0.020 pp. Screen one uses 338 fewer reads. Screening offers a simpler way to choose the address in this setting.
+
+#results(15,"Budget and horizon controls, pooled over the two panels. All rows retain the same clearance test. A zero fee still incurs the 2 ms service delay and consumes a credit.",
+ ("Controller","Cap","Completed","Reads"),(
+ ("No eligibility filter or fee","2","44,672","109,207"),
+ ("Eligible tiles, zero fee","2","45,009","49,254"),
+ ("Next two visits only","2","45,004","36,164"),
+ ("Joint","2","45,067","33,834"),
+ ("Joint","12","45,219","36,104"),
+ ("Open-side score","12","45,295","96,275"),
+ ))
+With 12 credits, the open-side score completes 76 more tasks than the joint rule and spends 60,171 more reads. Thus a fee chosen for scarce credits can reject useful evidence when transfers are plentiful. The shorter forecast plans the next two visits with all remaining wait time. Extending it to all visits gains 63 completions under the two-read cap.
+
+#pagebreak()
+
+== Where the acquisition policies first diverge
+Joint and Separate agree throughout 77,108 routes. We group the others by the first decision where they choose different reads. Up to that point they have the same information and the same action planner.
+
+#draw(11,"first","Joint versus Separate. Each route enters one row at most. Wins and losses count final completion outcomes, including later decisions. Both panels use the same two-read cap.",w:95%)
+
+On 5,671 routes Joint first reads while one visit is possible. It opens and takes the other direction on 1,189 of them. In this subset Joint wins 233 routes and loses two. Across the entire group the net gain is 223. The corresponding panel gains are 85 and 138. The blocked-only intervention in Section 12.5 changes the policy on every visit and yields a different contrast.
+
+== Substituting the tile selector
+Each controller uses the full joint rule to decide whether to read. At purchase we replace the address ranking alone. The planner acts on the selected response. Different results can change subsequent purchases.
+
+#results(16,"Paired address substitutions, 49,152 trials per panel. Pooled wins and losses are for full scoring against each row. Reads are totals for the named policy.",
+ ("Ranking","New paths","New cameras","Wins","Losses","Reads"),(
+ ("Most recent eligible","21,455","22,756","959","103","33,848"),
+ ("Coverage on ties","21,987","22,937","196","53","33,951"),
+ ("Per-ray coverage","21,996","23,007","111","47","33,988"),
+ ("EC², uniform","21,986","22,980","169","68","34,145"),
+ ("DIRECT, uniform","21,988","22,965","182","68","34,083"),
+ ("EC², mixture","21,985","22,973","171","62","34,154"),
+ ("DIRECT, mixture","21,987","22,952","184","56","34,119"),
+ ("Uniform path count","22,016","23,024","62","35","33,815"),
+ ("Opening probability","22,028","23,035","19","15","33,855"),
+ ("Full scoring","22,029","23,038","–","–","33,834"),
+ ))
+For each blocked side, the full archive at 42 ms defines a region of histories certifying that visit. Histories in neither region form a wait class. EC² uses the exact membership classes. DIRECT allows the two motion regions to overlap. We test both uniform path weights and the planner’s mixture.
+
+On 27,545 of the joint policy’s 33,834 purchases, at least two eligible addresses compete. Replacing the ranking with $U_q$ would change 1,727 addresses at those states. When allowed to follow its own observations, that replacement wins 15 routes and loses 19. Full scoring gains 0.002 pp (−0.014 to 0.018) and 0.006 pp (−0.006 to 0.022). By comparison it gains 0.085 and 0.175 pp over the mixture-weighted DIRECT test. The ranking matters most against a rule that uses recency alone.
+
+The probability row uses full scoring to authorize a read. Screen one in Table 14 needs only the value of its chosen address.
+
+#pagebreak()
+
+== Does a local probability threshold suffice?
+The separate controller in Table 14 reads only when every direction is blocked. A stronger alternative allows the same purchases as the joint policy but uses a simpler gate. It picks the tile most likely to open a new direction and reads when $max_q U_q$ reaches a fixed threshold. It uses the same planner to choose whether to wait and which side to visit. It needs no forecast for hypothetical tile responses.
+
+We selected a threshold by matching the joint policy’s total reads on the 6,144 development routes. The search used 31 thresholds from zero to 0.15 at increments of 0.005. A cutoff of 0.055 gave 2,270 reads, closest to the joint policy’s 2,258. Selection used only read counts. We then generated 49,152 new routes at each of the two camera layouts, separate from the primary comparison. Each policy again had two credits per route.
+
+#results(17,"Follow-up with fresh disturbances and the same wait and order planner. The middle threshold was chosen on development data. Adjacent thresholds measure sensitivity. Each column of counts refers to one panel.",
+ ("Rule","Original sites","Reads","Shifted sites","Reads"),(
+ ("Separate","22,097","24,821","22,666","18,824"),
+ ("Probability ≥ 0.050","22,224","18,517","22,821","16,432"),
+ ("Probability ≥ 0.055","22,219","18,338","22,819","16,253"),
+ ("Probability ≥ 0.060","22,216","17,997","22,810","15,954"),
+ ("Screen one","22,247","17,766","22,823","16,023"),
+ ("Joint","22,247","17,956","22,822","16,199"),
+ ))
+Against the calibrated gate, the joint policy wins 51 and loses 23 trials at the original sites. It wins 28 and loses 25 at shifted sites. The two differences are 0.057 pp (0.014 to 0.106) and 0.006 pp (−0.026 to 0.041). Joint reads 34,155 tiles compared with 34,591 for the calibrated rule, a difference of 1.26%. The comparison with separate acquisition yields larger gains of 0.305 and 0.317 pp on these same trials.
+
+The local probability captures much of the decision value. It can identify a useful read even while another direction is available. The completion forecast additionally weighs how much that new direction matters for the deadline. The small difference at shifted sites favors testing the local rule first where forecasting costs are high.
+
+*Transaction accounting.* A tile can expose different numbers of rays. Across the main trials the joint controller transfers 411,152 visible target bits compared with 481,470 for separate acquisition, a reduction of 14.6%. The 22.4% reduction counts tile transactions. Neither measure includes headers, padding or the source depth image.
+
+#pagebreak()
+
+== Sensitivity to service time and predicted motion
+The main comparison assumes the planner knows the service time and gives each motion law half the prior mass. We varied one assumption at a time on the same 98,304 trajectories. Every controller pays the specified delay on a purchase. The free dispatch remains at 40 ms, the retry at 80 ms and the next visit slot at 320 ms. Both motion populations remain in the test when a controller predicts with just one law.
+
+#results(18,"Two-round task with two reads. Delay is the extra time before dispatch. All counts pool the two camera grids. The last column gives Joint minus Separate in completions.",
+ ("Delay","Forecast","Separate","Reads","Joint","Reads","Gain"),(
+ ("0 ms","Mixture","44,795","44,172","45,084","34,276","+289"),
+ ("2 ms","Mixture","44,790","43,599","45,067","33,834","+277"),
+ ("4 ms","Mixture","44,705","42,649","44,980","32,825","+275"),
+ ("20 ms","Mixture","44,408","35,246","44,611","27,007","+203"),
+ ("40 ms","Mixture","44,058","28,884","44,090","18,144","+32"),
+ ("2 ms","Uniform","44,647","43,565","44,550","22,323","−97"),
+ ("2 ms","Persistent","44,766","43,674","45,042","36,316","+276"),
+ ))
+A longer transaction leaves fewer opportunities to change the visit. At 20 ms, joint acquisition gains 0.177 and 0.236 pp. At 40 ms the gains fall to 0.020 pp (−0.024 to 0.059) and 0.045 pp (−0.006 to 0.104). Under uniform-only prediction, joint acquisition gains 50 completions on uniform motion and loses 147 on persistent motion. Both camera intervals for the combined populations include zero. The 0.055 probability rule completes 44,873 routes with that forecast, 323 more than joint acquisition, using 10,795 additional reads.
+
+== Inferring the motion law across visits
+A follow-up used 24,576 fresh routes per grid. We replaced the local restart with a filter that carries the joint probability of the motion law and the two most recent centers. After a wait or visit it predicts the first edge of the next four-frame window and conditions on acquired observations. Both controllers use the same observation rights. The filter learns from the route without receiving its true motion law.
+
+With equal prior weights, the mean squared error of the persistent-motion probability at the final decision falls from 0.184 to 0.042. The joint controller completes 22,533 routes instead of 22,519, an increase of 14 in 49,152. With initial persistent mass 0.1, the error falls from 0.308 to 0.065 and completions rise from 22,468 to 22,506. Of these 38 gains, 29 come from the original cameras and nine from the shifted cameras. Identifying the motion law more accurately changes relatively few completion outcomes.
+
+#pagebreak()
+
+== Reserving the last transaction
+The forecast values future free observations but assigns no value to a future paid read. The failure in Section 11 motivates a direct test of this approximation. With two visits and one credit left, suppose the planner would buy a tile although its best free action already visits a side. For that free visit, we propagate the mixture through eight transitions and condition on the next free image. We then permit a single extra transaction at that future decision. The forecast may select a different future address for each possible free image. Every hidden history producing that image shares the same choice.
+
+Let $Y$ denote the observation after the return and $I_Y$ the corresponding information state. The extra value of retaining a credit for that decision is
+$ R(I,a) = sum_y p(y | I,a) max(0, max_q V_q (I_y) - 0.01 - V_0 (I_y)). $
+We set the increment to zero when no tile can clear the last visit. The controller compares buying now with $V_0(I)+R(I,a)$, charging the same fee on the current purchase. At the next real decision the policy uses its actual evidence.
+
+This analysis followed inspection of the two main panels. We used two additional disjoint seeds with 49,152 fresh trials each. Adding this option changes an action on ten routes at the original cameras and twelve at the shifted cameras. It gains one completion in the first panel and loses one in the second. The corresponding single-candidate correction changes 23 routes, also with one gain and one loss. On these fresh panels the original joint policy gains 0.267 and 0.281 pp over separate acquisition. The last-credit correction adds no net completions.
+
+== Computation and verification
+A separate implementation computes one policy at a time. It agrees with the joint experiment driver on 208,765 development decisions across four controllers, including the action assigned to each possible response. The two implementations share their observation partitions and transition model. Independent tests enumerate feasible paths and physical transitions, including a case with just one 80 ms wait left.
+
+We timed all 1,081 distinct development inputs on which the joint policy requested a tile. For each input we recomputed each choice four times, rotating the order of methods. With the partitions and continuation tables resident, the median and 95th percentile of the per-input medians were 0.106 and 0.877 ms for full scoring, 0.068 and 0.516 ms for one candidate, and 0.013 and 0.125 ms for immediate release. Peak stored continuation arrays occupied 267.5 MiB in one camera and phase. These CPU measurements exclude table construction, image access and control. The 2 ms read delay in the experiments is a separate assumption.
+
+
+The historical graph calculation in Section 4 avoids listing complete paths. The reference task planner uses enumeration of 21,262 four-frame walks and caches future values on pairs of adjacent centers. Increasing the spatial resolution or history length will require a more compact state representation.
+
+#pagebreak()
+
+= Discussion
+== The controller benefits from a choice of actions
+A historical tile can matter in two ways. It can release a required motion when the current view is inconclusive. It can also reveal a second way to proceed, allowing the controller to leave an easier visit for later. The fixed-order comparison tests the first effect. Under the shared motion prior and evidence, the completion forecast changes few outcomes. The second round in Figure 8 illustrates the second effect. Reading an apparently unnecessary tile changes the route through the remaining targets.
+
+The incremental comparisons in Table 14 separate three design choices. Choosing the side by its continuation value supplies the largest gain. Allowing a deliberate wait helps when the first feasible visit would leave a difficult target for the return. Pricing a read against both of those free actions yields a smaller gain while limiting demand for historical data. On the tested lattice, the probability of opening an additional direction is an effective way to choose a single candidate for that valuation.
+
+== Limits of the evidence
+These comparisons keep the feasible set independent of the probabilities used for ranking. The simulator supplies exact top-face labels and the same admissible motion graph used by the verifier. At a 40 ms service delay or under a uniform-only forecast, the intervals for the incremental effect of joint acquisition span zero. The delay is prescribed. Full-frame processing, compressed storage and remote access can place very different demands on a robot. The continuous filter in Table 12 consumes every exposure and avoids historical transfers. Its higher fixed-order completion rate makes it a useful reference where online processing is affordable.
+
+The planar model includes a load, self-occlusion and a moving disk. The two-round variant assumes that precedence constraints allow either visit first. Tasks with a required sequence need the fixed-order comparison. Accelerations, link geometry, controller latency, contact dynamics and calibration drift would change the feasible set. Section 7 shows why even small registration errors warrant attention.
+
+A physical evaluation should log synchronized depth, joint states, transfer timestamps and independent obstacle poses. It should first test whether the compatible set covers the measured motion. A paired trial can then compare the same precedence rules, transfer limits and full decision latencies, with clearance and completion as separate outcomes.
+
+== Conclusion
+On a fixed route the robot gains more from remembering past observations than from predicting the value of another read. When task order is flexible, a tile can be useful even if the robot is ready to move. The largest gain comes from choosing which visit to attempt first. Selecting the tile by its chance of opening a direction, then evaluating that one option against the best free action, matches the pooled completion count of full scoring with fewer reads.
+
+#pagebreak()
+
 #text(size:15pt,weight:"bold")[References]
 #set par(leading:0.5em,spacing:0.55em,justify:false)
-#set text(size:9.9pt)
-#let refitem(k,url,body) = block(above:5.1pt,below:5.1pt,grid(columns:(2.20em,1fr),[\[#k\]],link(url,body)))
+#set text(size:10.4pt)
+#let refitem(k,url,body) = block(above:6.8pt,below:6.8pt,grid(columns:(2.20em,1fr),[\[#k\]],link(url,body)))
 #refitem(1,"https://doi.org/10.1109/ICRA.2018.8463195")[P. R. Florence et al. NanoMap: Fast, uncertainty-aware proximity queries with lazy search over local 3D data. _ICRA_, 2018.]
 #refitem(2,"https://arxiv.org/abs/2411.04326")[J. Lee et al. Rapid quadrotor navigation in diverse environments using an onboard depth camera. _SSRR_, 2024.]
 #refitem(3,"https://arxiv.org/abs/2609.21447")[T. Dong et al. FootQuery: Future-touchdown-guided retrieval from depth history for perceptive humanoid locomotion. arXiv:2609.21447, 2026.]
@@ -464,6 +733,13 @@ The graph calculation makes the consequences of a single read explicit. It ident
 #refitem(15,"https://proceedings.mlr.press/v9/weiss10a.html")[D. Weiss and B. Taskar. Structured prediction cascades. _AISTATS_, 2010.]
 #refitem(16,"https://ijcai.org/proceedings/2003/46")[T. Wang and C. Boutilier. Incremental utility elicitation with the minimax regret decision criterion. _IJCAI_, 2003.]
 #refitem(17,"https://scholars.duke.edu/publication/652713")[J. Berger and L. M. Berliner. Robust Bayes and empirical Bayes analysis with ε-contaminated priors. _Annals of Statistics_ 14, 461–486, 1986.]
+
+#pagebreak()
+
+#text(size:15pt,weight:"bold")[References (continued)]
+#set par(leading:0.5em,spacing:0.55em,justify:false)
+#set text(size:10.4pt)
+#let refitem(k,url,body) = block(above:6.8pt,below:6.8pt,grid(columns:(2.20em,1fr),[\[#k\]],link(url,body)))
 #refitem(18,"https://arxiv.org/abs/2605.10495")[C. Jansen and G. Schollmeyer. Robust Bayes acts under prior perturbations: Contamination, stability, and selection paths. arXiv:2605.10495, 2026.]
 #refitem(19,"https://doi.org/10.1109/IROS.2012.6386109")[E. Todorov, T. Erez and Y. Tassa. MuJoCo: A physics engine for model-based control. _IROS_, 2012.]
 #refitem(20,"https://doi.org/10.1186/s40064-016-2670-y")[S. Safari and M. R. Hooshmandasl. On twelve types of covering-based rough sets. _SpringerPlus_ 5, 1003, 2016.]
@@ -471,3 +747,14 @@ The graph calculation makes the consequences of a single read explicit. It ident
 #refitem(22,"https://arxiv.org/abs/1808.08319")[T. Hodaň et al. BOP: Benchmark for 6D object pose estimation. _ECCV_, 2018.]
 #refitem(23,"https://doi.org/10.1016/j.robot.2011.03.005")[L. Jaulin. Set-membership localization with probabilistic errors. _Robotics and Autonomous Systems_ 59(6), 489–495, 2011.]
 #refitem(24,"https://doi.org/10.1002/j.1538-7305.1950.tb00463.x")[R. W. Hamming. Error detecting and error correcting codes. _Bell System Technical Journal_ 29(2), 147–160, 1950.]
+#refitem(25,"https://doi.org/10.1016/S0004-3702(98)00023-X")[L. P. Kaelbling, M. L. Littman and A. R. Cassandra. Planning and acting in partially observable stochastic domains. _Artificial Intelligence_ 101, 99–134, 1998.]
+#refitem(26,"https://doi.org/10.1016/j.artint.2015.04.001")[J. Pajarinen and V. Kyrki. Robotic manipulation of multiple objects as a POMDP. _Artificial Intelligence_ 247, 213–228, 2017.]
+#refitem(27,"https://proceedings.neurips.cc/paper/2021/hash/83e8fe6279ad25f15b23c6298c6a3584-Abstract.html")[H. A. Nam, S. Fleming and E. Brunskill. Reinforcement learning with state observation costs in action-contingent noiselessly observable Markov decision processes. _NeurIPS_, 2021.]
+#refitem(28,"https://ojs.aaai.org/index.php/ICAPS/article/view/27197")[M. Krale, T. D. Simão and N. Jansen. Act-then-measure: Reinforcement learning for partially observable environments with active measuring. _ICAPS_, 212–220, 2023.]
+#refitem(29,"https://doi.org/10.1109/LRA.2020.2978451")[S. Bhattacharya, S. Badyal, T. Wheeler, S. Gil and D. Bertsekas. Reinforcement learning for POMDP: Partitioned rollout and policy iteration with application to autonomous sequential repair problems. _IEEE Robotics and Automation Letters_ 5(3), 3967–3974, 2020.]
+#v(12pt)
+
+#text(size:15pt,weight:"bold")[Reproducibility and disclosure]
+#v(2pt)
+#text(size:10.2pt)[The #link(repo+"/tree/v1.3")[versioned repository] contains the #link(repo+"/blob/v1.3/study/README.md")[study guide], inputs, executable selectors, competing rules, outcome tables and editable plots. The #link(repo+"/tree/v1.1")[earlier version] documents per-ray coverage and the original rail experiments. The planar geometry can be regenerated with MuJoCo. The repository credits MuJoCo Menagerie for the rail illustrations. The recorded-depth test uses the external #link("https://bop.felk.cvut.cz/datasets/")[BOP TUD-L] data. It ships per-clip counts and code. Generative AI assisted with code, analysis and manuscript preparation.]
+#v(4pt)

@@ -12,6 +12,8 @@ The release contains rendered illustrations and a silent replay video, exported 
 
 The new planar scenes use elementary shapes specified directly in [make_plane.py](study/make_plane.py). The first diagram reuses the original MuJoCo rail render embedded in the editable selection drawing. Counts and response bars use the observation for mask 68. The render illustrates the geometry independently of the mask.
 
+For the v1.3 four-visit experiments, [route_masks.py](study/route_masks.py) generates the ray masks. [route.py](study/route.py) supplies prescribed kinematics and a clearance check. The two timelines in the [order diagram](figures/order.svg) follow one matched simulated development case. The trajectory examples, plots and aggregate task tables are generated from this study. The route experiments use no third-party robot mesh or recorded human motion.
+
 ## Recorded depths
 
 The TUD-L (TU Dresden Light) evaluation used data credited to T. Hodaň, F. Michel and colleagues in [BOP: Benchmark for 6D Object Pose Estimation](https://arxiv.org/abs/1808.08319), ECCV 2018. See the [official dataset list](https://bop.felk.cvut.cz/datasets/) and the [versioned archive](https://huggingface.co/datasets/bop-benchmark/tudl/tree/6527f7d4b25d3e2e8dec84529284d9797b15f7b5). TUD-L is listed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We sampled depth frames and compared model projections under the supplied poses and artificial translations. Raw images, meshes and pose annotations are external. The public numerical outputs of this analysis are sensor.csv, temporal.csv and track_counts.csv in data/study. To the extent these data constitute adapted material, they are provided under the same CC BY-SA 4.0 terms.

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="278" viewBox="0 0 1080 278">
+<title>First difference between Joint and Separate on the same routes</title>
+<rect x="0.00" y="0.00" width="1080.00" height="278.00" fill="#FFFFFF" stroke="none" stroke-width="0" rx="0"/>
+<text x="12.00" y="29.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1D3B55">First difference</text>
+<text x="407.00" y="29.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#1D3B55">Routes</text>
+<text x="518.00" y="29.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#1D3B55">Losses</text>
+<text x="725.00" y="29.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#1D3B55">Wins for Joint</text>
+<text x="1065.00" y="29.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#1D3B55">Net</text>
+<line x1="12.00" y1="44.00" x2="1065.00" y2="44.00" stroke="#CFDCE5" stroke-width="2" stroke-dasharray="none"/>
+<line x1="566.00" y1="54.00" x2="566.00" y2="209.00" stroke="#B4C5D3" stroke-width="2" stroke-dasharray="none"/>
+<text x="12.00" y="86.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#112536">Read with one side clear</text>
+<text x="407.00" y="86.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="end" fill="#112536">5,671</text>
+<rect x="509.75" y="67.00" width="56.25" height="22.00" fill="#A94315" stroke="none" stroke-width="0" rx="0"/>
+<rect x="566.00" y="67.00" width="335.00" height="22.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="499.75" y="86.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="end" fill="#A94315">45</text>
+<text x="910.00" y="86.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#007469">268</text>
+<text x="1065.00" y="86.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#1D3B55">+223</text>
+<text x="12.00" y="140.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#112536">Skip while blocked</text>
+<text x="407.00" y="140.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="end" fill="#112536">14,177</text>
+<rect x="522.25" y="121.00" width="43.75" height="22.00" fill="#A94315" stroke="none" stroke-width="0" rx="0"/>
+<rect x="566.00" y="121.00" width="102.50" height="22.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="512.25" y="140.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="end" fill="#A94315">35</text>
+<text x="677.50" y="140.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#007469">82</text>
+<text x="1065.00" y="140.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#1D3B55">+47</text>
+<text x="12.00" y="194.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#112536">Read a different tile</text>
+<text x="407.00" y="194.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="400" text-anchor="end" fill="#112536">1,348</text>
+<rect x="552.25" y="175.00" width="13.75" height="22.00" fill="#A94315" stroke="none" stroke-width="0" rx="0"/>
+<rect x="566.00" y="175.00" width="22.50" height="22.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="542.25" y="194.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="end" fill="#A94315">11</text>
+<text x="597.50" y="194.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#007469">18</text>
+<text x="1065.00" y="194.00" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#1D3B55">+7</text>
+<line x1="12.00" y1="220.00" x2="1065.00" y2="220.00" stroke="#CFDCE5" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="12.00" y="257.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#52687B">77,108 routes had identical decisions throughout.</text>
+<text x="1065.00" y="257.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="end" fill="#1D3B55">368 wins, 91 losses</text>
+</svg>

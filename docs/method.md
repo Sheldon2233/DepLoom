@@ -1,8 +1,8 @@
 # Per-ray position coverage in v1.1
 
-The [v1.2 paper](../paper/DepLoom.pdf) uses this rule as a baseline. The [new selector](../study/envelope.py) ranks whole response patterns by the number of compatible histories and the requests each reading resolves. See [the study](../study/README.md) for the graph calculation and [related work](related-work.md) for the overlap with earlier methods.
+The [current paper](../paper/DepLoom.pdf) uses this rule as a baseline. The [graph selector](../study/envelope.py) ranks whole response patterns by the number of compatible histories and the requests each reading resolves. See [the study](../study/README.md) for the graph calculation and [related work](related-work.md) for the overlap with earlier methods.
 
-[v1.1 preprint](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) · [Worked examples](examples.md) · [Replay protocol](../replay/README.md)
+[Wait, read and execute in v1.3](task.md) · [v1.1 preprint](https://github.com/Sheldon2233/DepLoom/blob/v1.1/paper/DepLoom.pdf) · [Worked examples](examples.md) · [Replay protocol](../replay/README.md)
 
 DepLoom maps a candidate stopping motion to one archived depth address. The camera, motion family and visible ray coordinates are given. The available actions are **read one tile** or **skip**. Each replay begins from the same state for all selectors.
 

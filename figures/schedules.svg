@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="247" viewBox="0 0 1070 247">
+<title>Why seven extra tasks remain after 3,072 paired episodes</title>
+<rect x="0.00" y="0.00" width="1070.00" height="247.00" fill="#FFFFFF" stroke="none" stroke-width="0" rx="0"/>
+<text x="12.00" y="28.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1D3B55">All persistent-motion trials</text>
+<text x="1057.00" y="28.00" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#1D3B55">3,072</text>
+<rect x="13.00" y="49.00" width="1044.00" height="38.00" fill="#D89C47" stroke="none" stroke-width="0" rx="0"/>
+<rect x="13.00" y="49.00" width="1020.21" height="38.00" fill="#EFF4F8" stroke="none" stroke-width="0" rx="0"/>
+<text x="25.00" y="75.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#1D3B55">Same release schedule in 3,002 trials</text>
+<polyline points="1033.00,91.00 13.00,145.00 1057.00,145.00 1057.00,91.00" fill="#FBF3E5" stroke="none" stroke-linejoin="round" stroke-width="0" stroke-dasharray="none"/>
+<text x="13.00" y="129.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#1D3B55">70 different schedules</text>
+<text x="1037.00" y="129.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#1D3B55">15 different outcomes</text>
+<rect x="13.00" y="146.00" width="669.14" height="40.00" fill="#B4C5D3" stroke="none" stroke-width="0" rx="0"/>
+<text x="348.57" y="174.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#112536">45</text>
+<rect x="684.14" y="146.00" width="147.14" height="40.00" fill="#476F9F" stroke="none" stroke-width="0" rx="0"/>
+<text x="758.71" y="174.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF">10</text>
+<rect x="833.29" y="146.00" width="162.06" height="40.00" fill="#007469" stroke="none" stroke-width="0" rx="0"/>
+<text x="915.31" y="174.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF">11</text>
+<rect x="997.34" y="146.00" width="57.66" height="40.00" fill="#A94315" stroke="none" stroke-width="0" rx="0"/>
+<text x="1027.17" y="174.00" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+<rect x="14.00" y="207.00" width="20.00" height="20.00" fill="#B4C5D3" stroke="none" stroke-width="0" rx="2"/>
+<text x="45.00" y="225.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Both miss</text>
+<rect x="260.00" y="207.00" width="20.00" height="20.00" fill="#476F9F" stroke="none" stroke-width="0" rx="2"/>
+<text x="291.00" y="225.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Both finish</text>
+<rect x="510.00" y="207.00" width="20.00" height="20.00" fill="#007469" stroke="none" stroke-width="0" rx="2"/>
+<text x="541.00" y="225.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Mean only</text>
+<rect x="774.00" y="207.00" width="20.00" height="20.00" fill="#A94315" stroke="none" stroke-width="0" rx="2"/>
+<text x="805.00" y="225.00" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#112536">Per ray only</text>
+</svg>

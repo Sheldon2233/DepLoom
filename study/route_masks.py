@@ -6,21 +6,21 @@ from make_plane import XML,points,sample
 from route import XY,CAMS,PHASES,geometry,DATA
 
 
-def generate():
+def generate(cameras=CAMS):
     m=mj.MjModel.from_xml_string(XML)
     d=mj.MjData(m)
     poses=geometry()[0]
-    masks=np.zeros((len(CAMS),2,len(poses),3,16),bool)
+    masks=np.zeros((len(cameras),2,len(poses),3,16),bool)
     images=np.zeros((2,len(XY),3,16),bool)
     aim=np.vstack([points(p) for p in PHASES])
     for i,xy in enumerate(XY):
         d.mocap_pos[1,:2]=xy*.001
         mj.mj_forward(m,d)
-        _,gap=sample(m,d,CAMS[0],aim,[0,1,1,0,0,0])
+        _,gap=sample(m,d,cameras[0],aim,[0,1,1,0,0,0])
         valid=abs(gap)<1e-8
         np.testing.assert_array_equal(valid,np.linalg.norm(aim[:,:2]-xy,axis=1)<=22)
         images[:,i]=valid.reshape(2,3,16)
-    for j,eye in enumerate(CAMS):
+    for j,eye in enumerate(cameras):
         for k,xy in enumerate(poses):
             d.mocap_pos[0,:2]=xy*.001
             i=(73*j+17*k)%len(XY)
@@ -31,7 +31,7 @@ def generate():
             masks[j,:,k]=keep.reshape(2,3,16)
             _,diff=sample(m,d,eye,aim,[1,1,1,0,0,0])
             np.testing.assert_array_equal((abs(diff)<1.e-8)[keep],images[:,i].ravel()[keep])
-    print(len(poses),'tool poses at',len(CAMS),'cameras,',masks.sum(),'visible rays checked')
+    print(len(poses),'tool poses at',len(cameras),'cameras,',masks.sum(),'visible rays checked')
     return dict(masks=masks,images=images)
 
 

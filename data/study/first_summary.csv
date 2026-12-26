@@ -1,0 +1,9 @@
+split,first,runs,wins,losses,both_done,both_miss,joint_reads,separate_reads,different_action,different_dispatch,opens,take_new,wait_instead,same_action_wins,same_action_losses,take_new_wins,take_new_losses,net,pp,lo,hi
+newpaths,same,37007,0,0,18770,18237,5537,5537,0,0,0,0,0,0,0,0,0,0,0.000000,0.000000,0.000000
+newpaths,read_while_clear,2619,103,18,1665,833,3575,1594,671,1696,536,536,38,11,15,88,0,85,0.172933,0.105794,0.250244
+newpaths,skip_while_blocked,8985,55,19,1286,7625,8049,16777,280,280,0,0,280,53,1,0,0,36,0.073242,0.026449,0.122070
+newpaths,different_address,541,10,7,140,384,732,840,120,120,0,0,74,1,1,0,0,3,0.006104,-0.012207,0.024414
+newviews,same,40101,0,0,20067,20034,6663,6663,0,0,0,0,0,0,0,0,0,0,0.000000,0.000000,0.000000
+newviews,read_while_clear,3052,165,27,1815,1045,4046,1515,784,2054,653,653,36,16,22,145,2,138,0.280762,0.187174,0.404867
+newviews,skip_while_blocked,5192,27,16,787,4362,4248,9391,215,215,0,0,215,26,1,0,0,11,0.022380,-0.008138,0.065104
+newviews,different_address,807,8,4,169,626,984,1282,114,114,0,0,64,1,1,0,0,4,0.008138,-0.004069,0.020396

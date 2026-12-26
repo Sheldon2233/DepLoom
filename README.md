@@ -3,15 +3,64 @@
 # DepLoom
 ### Selecting One Cached Depth Tile Under Occlusion
 
-**MASHIRO MAO** · Robotics technical preprint · v1.2 · December 2026
+**MASHIRO MAO** · Robotics technical preprint · v1.3 · December 2026
 
-[**Short paper · 4 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 20 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](study/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
+[**Short paper · 5 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 34 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](study/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
 
-[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.2.zip) · [Simulation video](figures/crossing.mp4) · [Results](data/study/README.md) · [Prior work](docs/related-work.md) · [BibTeX](paper/DepLoom.bib)
+[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.3.zip) · [Simulation video](figures/crossing.mp4) · [Results](data/study/README.md) · [Prior work](docs/related-work.md) · [BibTeX](paper/DepLoom.bib)
 
 </div>
 
-A robot is carrying a cup past a moving bowl. Its wrist blocks the latest view. **If there is time to read just one strip of an earlier depth image, which strip could change the decision to wait?**
+A robot carrying a load can reach A now. The wrist hides part of a moving obstacle, so B must wait. **Would one cached depth tile reveal that the robot should visit B first?** DepLoom evaluates the possible returns before fetching a strip, then checks the measured return against every compatible obstacle position.
+
+[![A single historical strip reduces 38 possible centers to three. B becomes feasible. Taking B first makes both visits fit.](figures/order.svg)](data/study/task_examples.csv)
+
+At 1,040 ms, only one read remains. The controller predicts a 32.06% chance of finishing with the best free action and 34.14% with a read. One hit among six visible rays leaves three possible centers. Both visits now pass. Starting with B finishes at 1,680 ms. Starting with A leaves B blocked until the deadline. [Paired example and counterexample](docs/task.md) · [Online policy](study/policy.py) · [Simulation](study/rounds.py)
+
+## When does a better decision finish the task?
+
+**Fixed order.** Changing only the address ranking recovers **8.81 percentage points** more single-step requests on a planar replay. The original four-visit test gives a different comparison. On 3,072 persistent-motion paths, mean and per-ray selection issue identical commands at identical times on 3,002 paths. Of the other 70, the mean wins 11 and loses four, a net **0.23 points**. With the per-ray read trigger held fixed, the mean loses four completions overall. [Single-step controls](data/study/factorial.csv) · [Schedule comparison](data/study/divergence.csv)
+
+[![Of the 70 differing schedules, both policies miss 45 and both finish ten.](figures/schedules.svg)](study/bridge.py)
+
+With fresh trajectories, two reads per route and identical memory, the completion forecast gains **seven completions out of 98,304** over immediate release under the same prior. Even a scheduler that sees the full trajectory in advance can complete only 35,240 routes using the allowed observations, compared with 34,759 online. [Bound and assumptions](study/ceiling.py)
+
+**Two rounds with a choice of order.** Each round requires one visit to A and one to B. All policies can choose either first. Each has two paid reads over the entire 1,920 ms route, one per decision at most. They share camera geometry, the initial preference and the underlying disturbance. Each policy sees only the observations it acquires along its own schedule. A read costs 2 ms of dispatch delay. This is a second task with its own controls.
+
+| Policy | New paths / 49,152 | Shifted cameras / 49,152 | Completion | Total reads |
+|:--|--:|--:|--:|--:|
+| Immediate release | 19,339 | 20,307 | 40.33% | 46,527 |
+| Earliest cutoff | 20,331 | 21,343 | 42.39% | 45,883 |
+| Plan visit order | 21,731 | 22,679 | 45.18% | 44,342 |
+| Plan order and waiting without reads | 20,867 | 22,035 | 43.64% | 0 |
+| Same planner, separate read rule | 21,905 | 22,885 | 45.56% | 43,599 |
+| Read only when blocked | 21,930 | 22,893 | 45.60% | 27,821 |
+| Score one candidate | 22,031 | 23,036 | 45.84% | 33,496 |
+| **Joint wait, read and execute** | **22,029** | **23,038** | **45.84%** | **33,834** |
+
+The joint rule compares the best free action, including waiting, with the value of reading and choosing an action after the response. A read must have some chance of opening an additional direction. The estimated gain in completion probability must exceed 0.01, set in development.
+
+* **Where the 5.51 points come from.** In successive comparisons, planning the order adds 4,764 completions. Allowing deliberate waits adds 380. Changing acquisition adds 277. These increments depend on the comparison order.
+* **Holding the action planner fixed.** Relative to separate acquisition, joint decisions gain 0.252 points (95% camera interval 0.167 to 0.338) and 0.311 points (0.216 to 0.425). They use 22.4% fewer transactions and 14.6% fewer visible target bits. A controller with no historical reads and the same planner finishes 2,165 fewer routes.
+* **How much scoring is necessary?** Selecting one candidate by its probability of opening a direction matches full scoring in total completions, with 338 fewer reads. On fresh follow-up trajectories a simple 5.5% probability cutoff, matched to the development read count, comes within 0.057 and 0.006 points of full scoring. The second interval includes zero.
+
+[![Paired completion gains and camera-level uncertainty. The right panel resolves the smaller differences between read rules.](figures/outcomes.svg)](data/study/task_pairs.csv)
+
+[![First decision that differs between Joint and Separate. The largest net gain occurs when Joint reads while one side is already clear.](figures/first.svg)](data/study/first_summary.csv)
+
+Joint and Separate make identical decisions on 77,108 routes. Among the rest, **223 of the 277 net extra completions** occur on routes where Joint first reads while a visit is possible. Another 47 come from routes where it initially skips a read while blocked, and seven from routes where the policies choose different tiles. The counts include later actions. [How the groups are defined](study/first-protocol.md)
+
+[![The benefit of history with planning and with immediate release.](figures/access.svg)](data/study/contributions.csv)
+
+**When the read advantage shrinks.** With the same order and wait planner, joint acquisition gains 277 completions at 2 ms of extra delay and 32 at 40 ms. Under a uniform-only forecast at 2 ms it loses 97. In these last two conditions both camera intervals include zero. On a separate set of 49,152 routes, carrying the estimated motion law across visits reduces its Brier score from 0.184 to 0.042 with equal initial weights, yet adds only 14 completions. [Delay and prior sweep](data/study/sensitivity_pairs.csv) · [Motion filter](data/study/filter_pairs.csv)
+
+[Controller and results guide](docs/task.md) · [Primary design](study/joint-protocol.md) · [Address substitutions](data/study/address_pairs.csv) · [Rate control](data/study/rate_pairs.csv) · [All paired results](data/study/task_pairs.csv)
+
+These are kinematic simulations. MuJoCo supplies ray visibility at 127 tool poses per camera. The moving disk follows a lattice and observations have exact target labels. The simulator checks the 2 mm reserve every millisecond. The main panels reuse the same 98,304 routes across tasks and policies. The CPU timing study is separate from the assumed transfer delay.
+
+## A single read under occlusion
+
+A robot is carrying a cup past a moving bowl. Its wrist blocks the latest view. **Which strip of an earlier depth image could change the decision to wait?**
 
 [![Two historical tiles tie in position coverage. The older one has higher expected gain but leaves this particular motion blocked.](figures/choice.svg)](docs/examples.md)
 
@@ -28,7 +77,7 @@ A request is a motion and a dispatch delay. At selection time, the controller kn
 
 [Selector](study/envelope.py) · [Stability and counterexamples](study/stability.py) · [Bounded errors](study/bit_errors.py) · [Two-read policy](study/two.py) · [Derivations](paper/main.typ)
 
-The [previous version](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) already computed the mean by enumeration as a reference. This revision gives a graph calculation for the mean, the largest loss and sensitivity to the prior. It measures how much of the shortfall is attributable to ranking and how much requires different information. The [comparison with prior work](docs/related-work.md) covers historical depth retrieval, decision-guided sensing, value of information and decision regions.
+[Version 1.1](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) already computed the mean by enumeration as a reference. [Version 1.2](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) introduced a graph calculation for the mean, the largest loss and sensitivity to the prior. It measures how much of the shortfall is attributable to ranking and how much requires different information. The [comparison with prior work](docs/related-work.md) covers historical depth retrieval, decision-guided sensing, value of information and decision regions.
 
 ## How much can one read recover?
 
@@ -63,7 +112,7 @@ On the bowl fixture, the hidden history accounts for much of the gap. On the pla
 | Raw range arrays | 0.261 ms | 0.041 ms |
 | Pre-extracted bits | 0.259 ms | 0.020 ms |
 
-**Repeated motion.** When a wait yields new observations, local gains can shrink. In 36,864 first-release episodes the mean adds 108 releases over per-ray coverage. In a separate four-visit kinematic task, an assumed 2 ms per transaction gives the following paired results. The same disturbance streams are used for every controller. The service cost is a sensitivity setting, independent of the CPU measurements above.
+**Original v1.2 route comparison.** When a wait yields new observations, local gains can shrink. In 36,864 first-release episodes the mean adds 108 releases over per-ray coverage. In a separate four-visit kinematic task, an assumed 2 ms per transaction gives the following paired results. The same disturbance streams are used for every controller. The service cost is a sensitivity setting, independent of the CPU measurements above.
 
 | Four visits by 1,920 ms | Uniform / 3,072 | Persistent / 3,072 | Tiles, persistent |
 |:--|--:|--:|--:|
@@ -75,7 +124,7 @@ On the bowl fixture, the hidden history accounts for much of the gap. On the pla
 | Full archive in one transaction | 872 | 1,234 | 87,610 |
 | Continuous filter | 881 | 1,291 | 0 retrospective |
 
-Under persistent motion the mean adds seven completions, or 0.23 points. The paired camera range runs from −0.07 to +0.59 points. With the original read trigger it completes four fewer tasks. Continuously processing every exposure yields the highest completion count here and incurs processing outside the historical transfer count. [All service costs](data/study/route_totals.csv) · [Paired differences](data/study/comparisons.csv) · [Task design](study/route-protocol.md)
+Under persistent motion the mean adds seven completions, or 0.23 points. The paired camera bootstrap interval runs from −0.07 to +0.59 points. With the original read trigger it completes four fewer tasks. Continuously processing every exposure yields the highest completion count here and incurs processing outside the historical transfer count. [All service costs](data/study/route_totals.csv) · [Paired differences](data/study/comparisons.csv) · [Task design](study/route-protocol.md)
 
 ## What happens when observations disagree?
 
@@ -90,7 +139,7 @@ In a [bounded-error simulation](study/bit-protocol.md), one historical bit may f
 ## Reproduce
 
 ```bash
-git clone --branch v1.2 --depth 1 https://github.com/Sheldon2233/DepLoom.git
+git clone --branch v1.3 --depth 1 https://github.com/Sheldon2233/DepLoom.git
 cd DepLoom
 python -m pip install numpy==2.5.5
 python study/example.py
@@ -115,8 +164,8 @@ This is a self-published technical preprint. It has not undergone peer review. P
   author = {{MASHIRO MAO}},
   title = {{DepLoom}: Selecting One Cached Depth Tile Under Occlusion},
   year = {2026},
-  note = {Technical preprint, version 1.2},
-  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2}
+  note = {Technical preprint, version 1.3},
+  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3}
 }
 ```
 

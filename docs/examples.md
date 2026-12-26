@@ -1,5 +1,7 @@
 # Worked decisions
 
+For the two-round example at 1,040 ms and a case where spending the last credit loses a route, see [the decision traces](task.md).
+
 ## A complete v1.2 example
 
 Run `python study/example.py` with NumPy installed. Figure 1 in the [current paper](../paper/DepLoom.pdf) uses mask 68 and an all-background current view. The older A strip is the expected-gain winner. Its worst loss is 82 requests. C at −80 ms minimizes that loss at 55. Assigning 1.1575% of the prior to a particular path can bring the newer A strip level with the older one.

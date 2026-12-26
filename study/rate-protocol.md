@@ -1,0 +1,7 @@
+# A simpler read gate at a similar transfer rate
+
+Follow-up after inspecting the two main panels. Keep the two-round simulator, two credits per route and the same order and wait planner. The baseline picks the tile with the largest probability of opening an additional side. It reads when that probability is positive and at least a fixed threshold. It uses the same response-dependent action planner as the full policy. Compare with the full policy and with one-candidate valuation. Retain the whole pre-existing sweep of fixed rules.
+
+Set the threshold by minimizing the absolute difference in **total reads** from the full policy on the original 6,144 development routes, with no use of success labels. Search 0 to 0.150 in steps of 0.005. Break ties in favor of the smaller threshold. Lock this value for both camera panels. Use 512 new routes per cell (seeds 5112011 and 6172013). Repeat the comparison at the two adjacent thresholds for sensitivity, even if another value would better match realized transfer counts. Report actual counts, visible bits, paired outcomes and camera intervals. A shared hard cap permits variation in total reads, including across camera layouts. It does not equalize bytes or CPU time.
+
+The reference controllers were selected before these new trajectories. This follow-up addresses the cost of using completion forecasts in the read gate, separately from the value of planning the order of visits. Keep the main results and this follow-up separate.

@@ -54,10 +54,10 @@ def collision_cuts():
 CUT=collision_cuts()
 
 
-def disturbances(index,persistent):
-    rng=np.random.default_rng(SEED+index+int(persistent)*1000)
-    side=rng.integers(0,2,size=RUNS)
-    position=rng.integers(len(XY),size=RUNS)
+def disturbances(index,persistent,seed=SEED,runs=RUNS):
+    rng=np.random.default_rng(seed+index+int(persistent)*1000)
+    side=rng.integers(0,2,size=runs)
+    position=rng.integers(len(XY),size=runs)
     rows=[position]
     a,b=UV
     deg=np.bincount(a)
@@ -65,12 +65,12 @@ def disturbances(index,persistent):
     dest=b[a.argsort(kind='stable')]
     allowed=np.zeros((len(XY),len(XY)),bool)
     allowed[a,b]=True
-    step=np.zeros(RUNS,int)
+    step=np.zeros(runs,int)
     for _ in range(TIME+3):
         new=dest[start[position]+rng.integers(deg[position])]
         if persistent:
             candidate=(position+step).clip(0,len(XY)-1)
-            use=(step!=0)&(candidate==position+step)&allowed[position,candidate]&(rng.random(RUNS)<.8)
+            use=(step!=0)&(candidate==position+step)&allowed[position,candidate]&(rng.random(runs)<.8)
             new=np.where(use,candidate,new)
         step=new-position
         rows.append(new)
