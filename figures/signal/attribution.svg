@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1148" height="436" viewBox="0 0 1148 436">
+<title>Effect of moving one reply bit earlier</title>
+<rect x="0" y="0" width="1148" height="436" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="5" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">A</text>
+<text x="39" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Two requests and three reply bits</text>
+<text x="621" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">B</text>
+<text x="655" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Where the gain arises</text>
+<polyline points="594,3 594,425" fill="none" stroke="#CAD5DF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92" cy="63" r="7" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="112" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Grid A</text>
+<circle cx="261" cy="63" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="281" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Grid B</text>
+<text x="547" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">95% interval</text>
+<rect x="650" y="54" width="18" height="16" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="679" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Fixed addresses</text>
+<rect x="876" y="54" width="18" height="16" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="905" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Interaction</text>
+<polyline points="147,91 147,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="147" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">0</text>
+<polyline points="740,91 740,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="740" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">0</text>
+<polyline points="276,91 276,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="276" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">1</text>
+<polyline points="859,91 859,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="859" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">1</text>
+<polyline points="405,91 405,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="405" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">2</text>
+<polyline points="978,91 978,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="978" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">2</text>
+<polyline points="534,91 534,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="534" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">3</text>
+<polyline points="1097,91 1097,368" fill="none" stroke="#CAD5DF" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1097" y="391" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">3</text>
+<text x="128" y="128" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">Centers</text>
+<polyline points="323.83904305500005,110 340.65719424,110" fill="none" stroke="#006C63" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="323.83904305500005,104 323.83904305500005,116" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="340.65719424,104 340.65719424,116" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="332.34906237300004" cy="110" r="5.7" fill="#006C63" stroke="#006C63" stroke-width="2.3"/>
+<text x="348.34906237300004" y="116" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.44</text>
+<text x="715" y="116" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">A</text>
+<rect x="740" y="102" width="0.17005794281703857" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="740.170057942817" y="102" width="170.8108600601829" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="920.9809180029999" y="116" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.44</text>
+<polyline points="374.631552462,134 394.505637408,134" fill="none" stroke="#2F628A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="374.631552462,128 374.631552462,140" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="394.505637408,128 394.505637408,140" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="384.555138687" cy="134" r="5.7" fill="#FFFFFF" stroke="#2F628A" stroke-width="2.3"/>
+<text x="400.555138687" y="140" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.84</text>
+<text x="715" y="140" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">B</text>
+<rect x="740" y="126" width="0.23842624836095183" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="740.238426248361" y="126" width="218.9015854086391" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="969.1400116570001" y="140" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.84</text>
+<text x="128" y="197" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">±8 mm</text>
+<polyline points="476.903238276,179 492.29596564800005,179" fill="none" stroke="#006C63" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="476.903238276,173 476.903238276,185" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="492.29596564800005,173 492.29596564800005,185" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="484.74010115100003" cy="179" r="5.7" fill="#006C63" stroke="#006C63" stroke-width="2.3"/>
+<text x="500.74010115100003" y="185" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">2.62</text>
+<text x="715" y="185" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">A</text>
+<rect x="740" y="171" width="263.200575855" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="1003.200575855" y="171" width="48.358122105999996" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1061.558697961" y="185" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.41</text>
+<polyline points="475.491788775,203 489.635961396,203" fill="none" stroke="#2F628A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="475.491788775,197 475.491788775,209" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="489.635961396,197 489.635961396,209" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="482.54497161899997" cy="203" r="5.7" fill="#FFFFFF" stroke="#2F628A" stroke-width="2.3"/>
+<text x="498.54497161899997" y="209" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">2.60</text>
+<text x="715" y="209" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">B</text>
+<rect x="740" y="195" width="253.87448837800002" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="993.874488378" y="195" width="55.659245131000034" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1059.533733509" y="209" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.47</text>
+<text x="128" y="266" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">Interior</text>
+<polyline points="412.622404503,248 428.343269304,248" fill="none" stroke="#006C63" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="412.622404503,242 412.622404503,254" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="428.343269304,242 428.343269304,254" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="420.529979631" cy="248" r="5.7" fill="#006C63" stroke="#006C63" stroke-width="2.3"/>
+<text x="436.529979631" y="254" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">2.12</text>
+<text x="715" y="254" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">A</text>
+<rect x="740" y="240" width="154.64166691399998" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="894.641666914" y="240" width="97.68443832700007" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1002.326105241" y="254" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.82</text>
+<polyline points="418.807607364,272 433.466065059,272" fill="none" stroke="#2F628A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="418.807607364,266 418.807607364,278" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="433.466065059,266 433.466065059,278" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="426.12710503200003" cy="272" r="5.7" fill="#FFFFFF" stroke="#2F628A" stroke-width="2.3"/>
+<text x="442.12710503200003" y="278" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">2.16</text>
+<text x="715" y="278" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">B</text>
+<rect x="740" y="264" width="164.01136527300002" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="904.011365273" y="264" width="93.47797967899999" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1007.489344952" y="278" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.79</text>
+<text x="128" y="335" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">All paths</text>
+<polyline points="384.08855071799996,317 397.368357033,317" fill="none" stroke="#006C63" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="384.08855071799996,311 384.08855071799996,323" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="397.368357033,311 397.368357033,323" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="390.749852202" cy="317" r="5.7" fill="#006C63" stroke="#006C63" stroke-width="2.3"/>
+<text x="406.749852202" y="323" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.89</text>
+<text x="715" y="323" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">A</text>
+<rect x="740" y="309" width="143.45888312700004" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="883.458883127" y="309" width="81.39563169500002" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="974.854514822" y="323" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.68</text>
+<polyline points="388.259625495,341 400.686770964,341" fill="none" stroke="#2F628A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.259625495,335 388.259625495,347" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400.686770964,335 400.686770964,347" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="394.50313584" cy="341" r="5.7" fill="#FFFFFF" stroke="#2F628A" stroke-width="2.3"/>
+<text x="410.50313584" y="347" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1.92</text>
+<text x="715" y="347" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="end">B</text>
+<rect x="740" y="333" width="147.509513417" height="16" rx="0" fill="#2F628A" stroke="none" stroke-width="0"/>
+<rect x="887.509513417" y="333" width="80.80733282300002" height="16" rx="0" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="978.31684624" y="347" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0.68</text>
+<text x="327" y="425" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="middle">2 + 1 minus 1 + 2 (percentage points)</text>
+<text x="908" y="425" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="middle">Total gain (percentage points)</text>
+</svg>

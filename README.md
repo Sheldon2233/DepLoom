@@ -1,113 +1,102 @@
 <div align="center">
 
 # DepLoom
-### Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers
+### Query Selection and Reply Precision for Robot Motion Planning under a Bit Budget
 
-**Active perception · Robot motion planning · Depth history retrieval**
+**MASHIRO MAO** · Robotics preprint · v1.5 · December 2026
 
-**MASHIRO MAO** · Robotics preprint · v1.4 · December 2026
+[**Short paper · 8 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 47 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](signal/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
 
-[**Short paper · 5 pages**](paper/DepLoom-Short.pdf) &nbsp; · &nbsp; [**Full paper · 18 pages**](paper/DepLoom.pdf) &nbsp; · &nbsp; [**Reproduce**](fork/README.md) &nbsp; · &nbsp; [**中文**](README.zh-CN.md)
-
-[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.4.zip) · [Data](data/fork/README.md) · [Prior work](docs/overlap.md) · [BibTeX](paper/DepLoom.bib) · [Earlier versions](CHANGELOG.md)
+[Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.5) · [Download ZIP](https://github.com/Sheldon2233/DepLoom/archive/refs/tags/v1.5.zip) · [Results](data/signal/README.md) · [Related work](docs/overlap.md) · [BibTeX](paper/DepLoom.bib)
 
 </div>
 
-DepLoom studies **when to query cached depth despite a feasible path**. It combines budgeted active sensing, adaptive information acquisition and deadline-aware motion planning for robot manipulation under occlusion.
+**Which piece of depth history should a robot ask for when it already has a clear detour?** The detour can cost the robot its deadline. Two shorter routes share a moving obstacle. Its last visible position can reveal which neighboring gap is worth inspecting, but waiting for an answer also consumes time.
 
-A robot can go around a row of moving fixtures. The detour is clear, but it may leave too little time for the next operation. **Which two pieces of cached depth could establish a shorter crossing?**
+![Two transfers with identical previews. A pivot reply picks a neighbor. In one history it reveals a shortcut, in the other the earlier parallel pair wins.](figures/signal/replies.svg)
 
-One read alone may leave every shortcut closed. Reading the obstacle shared by two gaps first can tell the robot which of its neighbors to check. DepLoom plans the first address together with the decision to stop, check the left neighbor, check the right neighbor or look farther away.
+*Same preview, different histories.* Both trials have a 1,902 ms deadline. In the first, a conditional second request finishes 532 ms earlier. In the second it misses the deadline and the parallel pair succeeds. The [recorded decisions](data/signal/guarded/trace.csv) and [code map](data/signal/guarded/trace-map.csv) give the observations, dispatch times and motions behind the illustration.
 
-[![An arm crosses a bank of sliding fixtures. Two possible historical returns lead to different second addresses. One example compares two dispatches at 64 ms.](figures/fork/branch.svg)](docs/selection.md)
+## Two questions, two resource limits
 
-In the lower example, the two policies pay for two tiles and dispatch at **64 ms**. The fixed pair leaves the arm with the detour. Reading tile 2 first and then tile 3 qualifies a short crossing. The transfer and downstream operation finish in 1,543 ms instead of 2,101 ms, against a 1,902 ms deadline. [Follow the raw returns](docs/selection.md) · [Editable diagram](figures/editable/branch.drawio) · [Successful and missed transfers](figures/fork/traces.svg)
+| Question | What both policies get | Comparison | Main result |
+|:--|:--|:--|:--|
+| Is a delayed address choice worth one bit? | Two reads and three logical bits per transfer | Choose parallel or serial vs. the optimal parallel pair | **+2.97 / +2.60 percentage points** in expected on-time completion on A / B at ±8 mm |
+| When reads are pooled, which requests should a command name? | Full ranks, up to two rounds and 126 reads per 126 transfers | Four chosen sets vs. the best single order | **207 more on time, 69 fewer reads** in 25,200 new simulated transfers |
+| Does choosing between adjacent sites explain the result? | Same first-site search, same two-bit command and workload | Four chosen sets vs. stop, left, right or both | **138 more on time, 32 fewer reads** on those same transfers |
 
-## Research questions
+A transfer is one simulated dispatch followed by a service time. The recorded-depth tests evaluate local range predicates separately. The paper is a technical preprint. It reports simulation, recorded images and local CPU timings.
 
-- **Value of information.** When should a robot inspect an uncertain shortcut if a clear detour already exists?
-- **Sequential sensor selection.** Can two individually insufficient depth measurements establish clearance between moving obstacles?
-- **Adaptivity gap.** How much does a conditional second query gain over a fixed query order with adaptive stopping, and when can free skips recover the same policy?
+## One bit for an address
 
-**Related areas** include active feature acquisition, decision-theoretic planning, stochastic probing, motion planning under uncertainty and MuJoCo simulation with a Franka Research 3 arm. [Closest prior work and differences](docs/overlap.md) · [Two-query algorithm](docs/selection.md)
+A parallel request returns two bits from one site and one bit from another at 52 ms. A serial request returns one bit from the first site, spends one bit selecting a second site and test, and receives the last bit at 64 ms. The planner can select the better schedule using only the current preview. Each candidate path must clear every position still compatible with the replies.
 
-[中文研究问题](README.zh-CN.md) · 主动感知 · 历史深度检索 · 遮挡下的机器人运动规划 · 序贯观测选择
+![Parallel and serial protocols and the effect of lateral motion freedom on expected on-time completion](figures/signal/feedback.svg)
 
-## What changes under a shared deadline?
+A balanced first split recovers most of the benefit. Optimizing the split adds just 0.27 and 0.23 points. A third simultaneous reader can run both follow-up tests in advance. A wide enough crossing range also removes much of the reason to wait. Moving a rail stop shifts the largest drop in gain to the predicted 15, 13 and 11 mm. See [the matched intervention](data/signal/rail-diff.csv), [the A comparison](data/signal/guarded/overlap-paired-original.csv) and [the B comparison](data/signal/guarded/overlap-paired-fresh.csv).
 
-The comparison holds visit order, motion choices, preview and clearance tests fixed. The fixed policy optimizes both potential addresses **for each preview**. It can stop after any return and choose the final path from the observed evidence. The adaptive policy can also condition the second address on the first response. That option changes which first address is worth buying.
+## Two bits for a set of requests
 
-| Simulated task | Best fixed prefix | Adaptive | Difference in percentage points (95% interval) |
-|:--|--:|--:|--:|
-| Cartesian transfer, primary | 51.13% | 53.62% | +2.49 [2.37, 2.62] |
-| Cartesian transfer, shifted | 53.07% | 55.76% | +2.69 [2.57, 2.81] |
-| Planar FR3 transfer | 55.80% | **59.48%** | **+3.68 [3.53, 3.83]** |
-| Three stations, primary | 44.23% | 46.32% | +2.09 [1.85, 2.33] |
-| Three stations, shifted | 45.73% | 47.94% | +2.21 [1.99, 2.43] |
+A byte-aligned reply can already carry a full rank. Here each returned rank costs one read. The two bits index a public menu of at most four follow-ups, including stop when offered. They cover the command alone. All policies may also skip or read any subset in parallel.
 
-Entries are model-expected on-time completion. Each transfer allows up to two serial reads at 12 ms each. Three-station orders share four credits and keep the station sequence fixed. The arm panel uses 25,200 common histories evaluated at three speeds within 1,200 layouts. The 95% intervals use 20,000 paired block resamples. The [arm results](data/fork/retimed/confirm.csv) include sampled outcomes as well. The adaptive method wins 3,260 and loses 373, for 44,672 versus 41,785 completions over 75,600 evaluations.
+The best single order can choose the first site, any permutation of the other four and a prefix length **after** seeing the first rank. This is sufficient when one can choose a nested family of optimal follow-ups. Otherwise a short command can name sets that one order cannot express.
 
-[![Arm completion across three speeds and comparisons at equal time, matched expected purchases and different access rights.](figures/fork/gain.svg)](data/fork/retimed/confirm.csv)
+![At the same pivot and budget, a length requests both neighbors and command 01 requests only tile 3. Right, paired completion gains on B, D and E.](figures/signal/commands.svg)
 
-## What explains the 3.68 points?
+In the [worked example](data/signal/deadlines/example.csv), both methods choose the same motion at 64 ms. The command saves one read. In sample E, 7,314 of 11,419 serial starts offered sets that could not all be expressed as prefixes of one order. The selected set included a nonadjacent site 2,842 times.
 
-- **Spending matters.** The methods average 0.988 and 0.820 reads. Constraining the adaptive plan to the fixed rule’s expected spending at each preview retains **1.73 points** [1.66, 1.80]. Forcing both to take exactly two reads gives 57.06% versus 52.83%, a **4.23-point** difference. Compulsory reads can waste time.
-- **The first choice and stopping rule matter together.** Keep the fixed first choice, then optimize the next action and the gain is 2.58 points. Preserve its buy-or-stop decisions as well and switching the second address alone adds just 0.00035 points. [Paired interventions](data/fork/retimed/compact.csv)
-- **A clear detour and a clear shortcut have different implications.** In 53,174 evaluations no individual tile could reveal a faster path at the one-read clock. These contribute 90.07% of the expected gain. When the preview already permits an interior shortcut, the advantage is 0.16 points. [All groups](data/fork/retimed/confirm-groups.csv)
-- **Simple alternatives work well.** A probability threshold tuned on development data reaches 50.05%. A deadline-weighted adjacent-pair score with optimal continuation reaches 59.19%. Restricting second reads to neighbors reaches 59.34%. The full search adds **0.14 points** over this last policy.
+### Sample E · 200 paired batches
 
-**When the detour still has a chance.** In a post hoc split, 27,590 evaluations have a viable but uncertain detour, no faster route in the preview and no single tile that could open a faster crossing at the first clock. Expected completion rises from 45.19% to 50.42% (+5.23 points, 95% interval 5.03 to 5.43), or by 2.75 points with the conditional spending limit. The adjacent-only policy matches the optimum throughout this group. These are the same histories as in the main table. [All 12 cells](data/fork/opportunity-cells.csv) · [Contrasts](data/fork/opportunity-gaps.csv)
+The layout tuples are disjoint from A–D. Deadline offsets are sampled at integer millisecond resolution. All methods use the same continuation values fitted on A. Policies see the current preview and credit balance. The primary comparison and the spatial control were fixed before generating E.
 
-## What does the theory predict?
+| Follow-ups | Index bits | Expected on time | On time / 25,200 | Reads |
+|:--|--:|--:|--:|--:|
+| Optimal single order | 3 | 64.027% | 16,180 | 24,935 |
+| Adjacent sites | 2 | 64.335% | 16,249 | 24,898 |
+| Two selected sets | 1 | 64.534% | 16,339 | 24,888 |
+| Three selected sets | 2 | 64.802% | 16,386 | 24,869 |
+| **Four selected sets** | **2** | **64.808%** | **16,387** | **24,866** |
+| Two optimized orders | 3 | 64.807% | 16,381 | 24,867 |
+| Any of 16 sets | 4 | 64.808% | 16,385 | 24,867 |
 
-With a first address fixed, a common second address is sufficient exactly when the sets of optimal partners intersect across the supported replies. Stopping is available in every partner comparison. Global equality requires such a first address among the adaptive optima, including immediate dispatch if it ties.
+Against one order the sampled gain is **0.82 percentage points** (95% paired batch interval 0.66 to 0.99, 324 wins and 117 losses). Against the spatial control it is **0.55 points** (0.38 to 0.71). Three commands and two optimized orders both capture almost all of the gain. The interval measures variation across batches from this fixture generator.
 
-Let $B$ be success with preview evidence at the two-read clock, $F$ the best fixed success and $A$ adaptive success. For $B<1$ put $f=(F-B)/(1-B)$. With independent conditional replies and one route per gap, the sharp bound is
+[Orders](data/signal/deadlines/orders-route.csv) · [Menus](data/signal/deadlines/menus-route.csv) · [Paired intervals](data/signal/deadlines/menus-route-paired.csv) · [Alternative training](data/signal/deadlines/menus-stop-paired.csv) · [Forward replay](data/signal/deadlines/forward.csv)
 
-$$0\leq\frac{A-F}{1-B}\leq\min\{1-f,2f(1-f)\}\leq\frac{1}{2}.$$
+## What changes the conclusion?
 
-A five-slider family approaches this curve. Only two neighbors share a passage with a first address. An independent distant request can still rescue a branch when both neighbors fail. The [rational checks](fork/bound.py) enumerate every first choice and fixed pair. The [per-preview audit](data/fork/curve.csv) checks both stopping rules across 705,600 inputs, including repeated conditions.
+- **Replanning.** Changing only the last address adds 15 and eight completions on B and D. Optimizing the first purchase and stopping rule as well adds 210 and 234 against a fixed partner. A longer list with a variable length can already beat a single contingent partner. The set comparison above allows both methods to request multiple records in round two.
+- **Access cost.** Reading all five records in one 12 ms call wins when the call costs as little as a local read. The reported logical budgets assume a shared preview and codebook. Sensor, synchronization and transmission costs require measurement on the intended device.
+- **Tracking.** At a nominal 30 mm planning separation, 13 of 884,293 distinct simulated trajectories dipped below the target per load. Replanning at 30.5 mm preserved the 30 mm target on the sampled traces. The FR3 check uses a 1 ms grid and prescribed slider paths.
+- **Real depth.** On TUD-L, choosing the second patch adds 47 confirmations in 15,360 tests and 59 in a repeat. On HOPE the primary window comparison gains 11 in 7,520, with an interval spanning zero. These counts refer to confirmed windows.
 
-[![Three continuations in the sharp example and a histogram of normalized gains for planar arm previews.](figures/fork/curve.svg)](paper/DepLoom.pdf)
-
-The [planner](fork/bank.hpp) groups replies by their effect on the two incident gaps at both dispatch times. A [two-sweep search](fork/envelope.hpp) solves the two-request problem in $O(R+L\log L)$ time for $R$ supported replies and $L$ gaps. A [linear shortlist](fork/shortlist.hpp) certifies optimal success in 75,546 of 75,600 arm evaluations and loses success in one. An [exact lazy index](fork/lazy.hpp) builds a new distant ranking only when a bound leaves the choice unresolved. [Algorithm and worked example](docs/selection.md)
-
-## When should the controller fetch the whole frame?
-
-[![How mask width, read count, transaction delay and motion flexibility change the advantage.](figures/fork/conditions.svg)](data/fork/README.md)
-
-With two reads, a preordered list with free forward skips can express **every** adaptive second choice. At five reads and 1 ms per request, even the fixed-prefix gap falls to 0.015 points. When one transaction can return all five tiles, an optional bulk fetch reaches 63.34%. With a fast lift the adaptive advantage at equal slack is 0.061 points. With all integer lateral offsets it is 1.49 points. An [expected allowance study](data/fork/retimed/mean.csv) removes the hard cap.
-
-The 12 ms charge is a simulation parameter. In two local CPU measurements on 576 resident TUD-L frames, decoding all five individually compressed strips took a median 0.80 and 0.98 ms. A full frame is an attractive choice on this machine. These measurements cover decoding and extraction. The [timing protocol](fork/storage.py) and [repeat](data/fork/repeat/storage-summary.csv) are available.
-
-The arm study uses prescribed kinematics, inverse dynamics and collision checks. The [clock correction](fork/retime.py) applies the same 160 ms minimum nonzero stroke to every policy. Both sets of results are archived. The [Cartesian servo test](data/fork/servo.csv) is a separate simulation. Physical execution and end-to-end archive latency remain open experiments.
-
-## Why change the task from v1.3?
-
-In the [previous four-visit study](https://github.com/Sheldon2233/DepLoom/tree/v1.3), changing visit order first accounted for 4,764 of 5,421 additional completions. The last joint decision accounted for 277. On those same 98,304 paths, the new [two-request comparison](data/fork/route.csv) adds **38 completions** over a fixed prefix. Requiring the first test to be able to open an option immediately wins 12 more than the adaptive forecast. The new bank isolates shared boundaries with a fixed destination. Its larger effects concern that geometry. [Development cases and closest studies](docs/overlap.md) · [Version history](CHANGELOG.md)
-
-## Reproduce
-
-From the repository root with Python 3.12 and NumPy, run
+## Run the checks
 
 ```bash
-python fork/theorem.py
-python fork/bound.py
-python fork/check.py --resample
+python -m pip install -r fork/requirements.txt
+python -m unittest discover -s signal -p "test_*.py"
+python signal/verify.py
+python signal/reproduce.py ../deploom-e --stage e --cxx c++
 ```
 
-The [reproduction guide](fork/README.md) covers a new simulation from seeds, C++17, MuJoCo, external assets, plotting and Typst compilation. All tables, including ties and negative controls, have a [data guide](data/fork/README.md). The [original replay](replay/), [four-visit experiment](study/README.md) and [older comparison notes](docs/related-work.md) remain available.
+The last command recompiles the C++17 solvers and replays E from the released Grid A tables. No robot model or camera download is needed for that replay. [Full instructions](signal/README.md) cover all experiments, independent enumeration, external assets and figure generation. [Data guide](data/signal/README.md) maps the paper to CSV and NumPy files.
 
-## Cite
+## Research context
+
+Active perception · robot motion planning under uncertainty · cached depth retrieval · adaptive sensing · value of information · interactive quantization · sensor scheduling · adaptive probing · limited adaptivity · deadline-constrained manipulation · FR3 · MuJoCo
+
+[How this relates to prior work](docs/overlap.md) · [Full Typst source](paper/main.typ) · [Short Typst source](paper/short.typ) · [Editable diagrams](figures/editable/) · [Credits and data terms](NOTICE.md)
+
+## Cite this version
 
 ```bibtex
 @misc{mao2026deploom,
   author = {{MASHIRO MAO}},
-  title = {{DepLoom}: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers},
+  title = {{DepLoom}: Query Selection and Reply Precision for Robot Motion Planning under a Bit Budget},
   year = {2026},
-  note = {Technical preprint, version 1.4},
-  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4}
+  note = {Technical preprint, version 1.5},
+  url = {https://github.com/Sheldon2233/DepLoom/releases/tag/v1.5}
 }
 ```
 
-[Provenance, credits and terms](NOTICE.md) · [Citation metadata](CITATION.cff) · [Typst sources](paper/)
+[Version history](CHANGELOG.md) · [v1.4 and its original papers](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4) · [v1.3](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3) · [v1.2](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [v1.1](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.1) · [v1.0](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.0)

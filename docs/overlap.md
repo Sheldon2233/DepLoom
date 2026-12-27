@@ -1,6 +1,49 @@
-# What is specific to two cached queries?
+# Which parts of DepLoom are specific to this setting?
 
-[Paper](../paper/DepLoom.pdf) · [Planner](../fork/bank.hpp) · [Worked example](selection.md) · [Tests](../data/fork/README.md) · [Earlier one-read study](related-work.md)
+[Short paper](../paper/DepLoom-Short.pdf) · [Full paper](../paper/DepLoom.pdf) · [Tests](../signal/README.md) · [Results](../data/signal/README.md) · [Earlier question](selection.md)
+
+**v1.5 · December 2026.** The starting point is adaptive information acquisition. The technical question is when, in a chain of moving obstacles, a delayed answer can certify a faster crossing than the best earlier pair at a given communication cost. A second question concerns the set of follow-up requests that a small command alphabet can express. This comparison uses mathematical assumptions and experimental controls. It makes no priority claim for the general ideas of active perception, adaptive probing or feedback.
+
+## Planning when information is costly
+
+[Remote sensing in the Canadian Traveler Problem](https://ijcai.org/proceedings/2009/0080.pdf) and [adaptive probing for shortest paths](https://proceedings.neurips.cc/paper/2020/hash/62da5a6d47be0029801ba74a17e47e1a-Abstract.html) account for the cost of inspecting uncertain edges. [Bayesian active edge evaluation](https://ijcai.org/proceedings/2018/679) casts cheap identification of a feasible path as a decision-region problem. [Informative path planning with limited adaptivity](https://proceedings.mlr.press/v238/tan24a.html) studies how many times a plan revises its choices. [Bayesian probing on graphs](https://arxiv.org/abs/2606.09729) makes outcomes depend on shared hidden vertices. A feasible detour and an informative second probe are familiar ingredients.
+
+In this transfer the robot must certify a particular motion against all states compatible with its messages. A trajectory can lose admissibility during a query. A bit can name one of two next tests, but the same bit could refine an earlier simultaneous reply. The comparison therefore grants the fixed pair its best two independent codebooks and earlier dispatch. [Proposition 5 and Table 8](../paper/DepLoom.pdf) explain the complementary endpoint case and quantify the extra round. A third parallel read can reproduce the binary tree.
+
+## Sensing, retrieval and compression
+
+[Athena](https://www.mdpi.com/2224-2708/7/1/5) schedules sensing and information reuse for downstream decisions. [FootQuery](https://arxiv.org/abs/2609.21447) retrieves depth history around predicted footholds. [Park and colleagues](https://arxiv.org/abs/2612.14322) ask when external information can help a robot plan. [Collision-oriented depth encoding](https://arxiv.org/abs/2309.05289) and [communication-aware map compression](https://arxiv.org/abs/2506.20579) connect representation quality to motion planning. These works motivate using the task to choose what a sensor returns.
+
+DepLoom assumes an ordered finite support already exists. Each message must license a motion for every remaining rank. [The rail intervention](../data/signal/rail-diff.csv) links the loss of value of a second observation to the clearance that the mechanical stop supplies. The simulation tests the consequence of that assumption. The [camera experiment](../data/signal/hope.csv) evaluates a separate geometric predicate on real depth.
+
+## Quantization with feedback
+
+[Sequential decentralized detection](https://arxiv.org/abs/math/0608556), [distributed quantization networks](https://arxiv.org/abs/1210.8400) and [interactive scalar quantization](https://arxiv.org/abs/1505.04202) already study how an early message changes a later quantizer. [Tay](https://arxiv.org/abs/1108.6121) analyzes settings where feedback has little asymptotic value. [Rate-efficient control](https://arxiv.org/abs/1704.08931) treats communication cost at the level of the action. DepLoom gives finite results for a motion family. The fixed-track count uses two null states and positive joint support. A prefix-code extension changes how many tracks can be named under a worst-case budget. The independent-reader reversal shows why early precision alone can have zero value.
+
+## Ordering, finite menus and budgets
+
+[Adaptive probing](https://arxiv.org/abs/1902.01461), [K-adaptability](https://optimization-online.org/2014/03/4294/), [decision-dependent information discovery](https://arxiv.org/abs/2004.08490) and [facility location objectives](https://proceedings.mlr.press/v37/wei15.html) provide the relevant abstractions for the command problem. A weighted sum of maxima is a familiar objective. The width criterion follows from [Dilworth's theorem](https://doi.org/10.2307/1969503). The queue recursion uses [stochastic knapsack](https://pubsonline.informs.org/doi/10.1287/opre.46.1.17) principles. These are building blocks.
+
+The specific construction computes, for each possible first rank, the expected deadline reward of every second-round set under the same clearance and delay rules. It uses conditional sums on the line of sliders. This separates four rights that are easy to conflate.
+
+| Permission | Matched comparison | Where to check |
+|:--|:--|:--|
+| Change the second site, keeping the first and every stop decision | Open a fixed policy or freeze a contingent policy | [Integrated comparisons](../data/signal/guarded/integrated-paired-offset8.csv) |
+| Choose a different first site without moving reads between transfers | Refit the best fixed plan at matched conditional spending | [Substitution](../data/signal/holdout/law-offset8.csv) |
+| Vary the number of follow-ups after observing a rank | Best prefix order against one contingent partner, both with future previews | [Ordering control](../data/signal/holdout/lists-paired.csv) |
+| Select incomparable sets in a single additional round | Four commands against one order and against an equal two-bit spatial rule | [New deadlines](../data/signal/deadlines/menus-route-paired.csv) |
+
+An order with arbitrary skipping after the observation expresses every subset. A prefix order can also be sufficient if its winning sets nest. The remaining advantage against one optimized order almost vanishes against two. A three-command menu is within 0.006 percentage points of four in the three tested workloads at the main cap. The core observation is that few distinct requests can capture nearly all of the available decision value in these fixtures.
+
+## How to read the evidence
+
+The paper compares controls implemented on common observations, trajectories, service draws and resource rules. The papers linked above solve related problems under different assumptions. Results in this repository are comparisons of the specified protocols. The recordings and the simulation answer different questions. The [release history](../CHANGELOG.md) identifies the study and timing model behind each version.
+
+---
+
+## Earlier study · v1.4
+
+[Paper](https://github.com/Sheldon2233/DepLoom/blob/v1.4/paper/DepLoom.pdf) · [Planner](../fork/bank.hpp) · [Worked example](selection.md) · [Tests](../data/fork/README.md) · [Earlier one-read study](related-work.md)
 
 **Assessment, 26 December 2026.** Paying for information when a known route is available has direct precedents. A first observation that is valuable only in combination with another is also familiar. The technical question in this release is narrower. Given two historical reads on a line of obstacles, how much can the first reply improve on the best ordered pair that can already stop early, and how cheaply can the controller compute that benefit?
 

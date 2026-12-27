@@ -1,0 +1,10 @@
+scheme,first,numerator,denominator,value
+route,Y,507,800,0.63375
+route,X,161,250,0.644
+route,Z,16,25,0.64
+threshold,Y,507,800,0.63375
+threshold,X,16,25,0.64
+threshold,Z,16,25,0.64
+fixed,Y,247,400,0.6175
+fixed,X,16,25,0.64
+fixed,Z,16,25,0.64

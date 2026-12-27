@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1144" height="400" viewBox="0 0 1144 400">
+<title>How the position of one bit changes two decisions</title>
+<rect x="0" y="0" width="1144" height="400" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="4" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">A</text>
+<text x="38" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Two neighbors</text>
+<text x="391" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">B</text>
+<text x="425" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Three crossings</text>
+<text x="773" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">C</text>
+<text x="807" y="28" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Three outcomes</text>
+<polyline points="369,7 369,391" fill="none" stroke="#CAD5DF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="751,7 751,391" fill="none" stroke="#CAD5DF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="181" y="66" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="21" text-anchor="middle">Which neighbor?</text>
+<rect x="27" y="299" width="308" height="85" rx="7" fill="#DDF1EB" stroke="none" stroke-width="0"/>
+<text x="181" y="329" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="21" text-anchor="middle">2 + 1 over 1 + 2</text>
+<text x="181" y="365" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="middle">1/3  vs.  1/6</text>
+<text x="563" y="66" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="21" text-anchor="middle">Which track?</text>
+<rect x="409" y="299" width="308" height="85" rx="7" fill="#DDF1EB" stroke="none" stroke-width="0"/>
+<text x="563" y="329" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="21" text-anchor="middle">2 + 1 over 1 + 2</text>
+<text x="563" y="365" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="middle">6/9  vs.  5/9</text>
+<text x="945" y="66" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="21" text-anchor="middle">How fast?</text>
+<rect x="791" y="299" width="308" height="85" rx="7" fill="#EAF1F6" stroke="none" stroke-width="0"/>
+<text x="945" y="329" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="21" text-anchor="middle">1 + 2 over 2 + 1</text>
+<text x="945" y="365" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="middle">1/2  vs.  1/3</text>
+<circle cx="55" cy="113" r="20" fill="#DDF1EB" stroke="#006C63" stroke-width="2"/>
+<text x="55" y="120" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">L</text>
+<circle cx="307" cy="113" r="20" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="2"/>
+<text x="307" y="120" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">R</text>
+<rect x="119" y="94" width="124" height="38" rx="4" fill="#EAF1F6" stroke="#2F628A" stroke-width="1.6"/>
+<text x="181" y="120" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Left</text>
+<polyline points="105,113 85,113" fill="none" stroke="#006C63" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="81.325,113.0 95.56938661380582,119.19278342975937 95.56938661380582,106.80721657024063" fill="#006C63"/>
+<circle cx="55" cy="170" r="20" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="2"/>
+<text x="55" y="177" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">L</text>
+<circle cx="307" cy="170" r="20" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="2"/>
+<text x="307" y="177" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">R</text>
+<rect x="119" y="151" width="124" height="38" rx="4" fill="#EAF1F6" stroke="#2F628A" stroke-width="1.6"/>
+<text x="181" y="177" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Neither</text>
+<circle cx="55" cy="227" r="20" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="2"/>
+<text x="55" y="234" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">L</text>
+<circle cx="307" cy="227" r="20" fill="#DDF1EB" stroke="#006C63" stroke-width="2"/>
+<text x="307" y="234" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">R</text>
+<rect x="119" y="208" width="124" height="38" rx="4" fill="#EAF1F6" stroke="#2F628A" stroke-width="1.6"/>
+<text x="181" y="234" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Right</text>
+<polyline points="257,227 279,227" fill="none" stroke="#006C63" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="282.675,227.0 268.4306133861942,220.80721657024063 268.4306133861942,233.19278342975937" fill="#006C63"/>
+<text x="181" y="279" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">A shared slider</text>
+<text x="503" y="99" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="448" y="133" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<rect x="476" y="105" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="503" y="133" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<rect x="538" y="105" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="565" y="133" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<rect x="600" y="105" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="627" y="133" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<text x="565" y="99" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">1</text>
+<text x="448" y="181" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">1</text>
+<rect x="476" y="153" width="54" height="42" rx="4" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="1"/>
+<text x="503" y="181" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">×</text>
+<rect x="538" y="153" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="565" y="181" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<rect x="600" y="153" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="627" y="181" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<text x="627" y="99" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">2</text>
+<text x="448" y="229" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="18" text-anchor="middle">2</text>
+<rect x="476" y="201" width="54" height="42" rx="4" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="1"/>
+<text x="503" y="229" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">×</text>
+<rect x="538" y="201" width="54" height="42" rx="4" fill="#F2F5F8" stroke="#CAD5DF" stroke-width="1"/>
+<text x="565" y="229" fill="#8094A5" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">×</text>
+<rect x="600" y="201" width="54" height="42" rx="4" fill="#DDF1EB" stroke="#CAD5DF" stroke-width="1"/>
+<text x="627" y="229" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="middle">✓</text>
+<text x="564" y="279" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Row ≤ column</text>
+<text x="799" y="117" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="start">Blocked</text>
+<rect x="895" y="97" width="157" height="26" rx="2" fill="#F2F5F8" stroke="none" stroke-width="0"/>
+<text x="1106" y="117" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">0</text>
+<text x="799" y="174" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="start">Slow</text>
+<rect x="895" y="154" width="157" height="26" rx="2" fill="#F2F5F8" stroke="none" stroke-width="0"/>
+<rect x="895" y="154" width="78.5" height="26" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="1106" y="174" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">½</text>
+<text x="799" y="231" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="start">Fast</text>
+<rect x="895" y="211" width="157" height="26" rx="2" fill="#F2F5F8" stroke="none" stroke-width="0"/>
+<rect x="895" y="211" width="157" height="26" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1106" y="231" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end">1</text>
+<text x="945" y="279" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Chance of finishing</text>
+</svg>

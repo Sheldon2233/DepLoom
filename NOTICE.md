@@ -4,6 +4,12 @@ MASHIRO MAO · DepLoom · December 2026
 
 The research artifact accompanies the [technical preprint](paper/DepLoom.pdf). It is an independent public release. Generative AI assisted coding, analysis and manuscript preparation. The manuscript links to the original publications for the related methods.
 
+## Query selection, precision and pooled reads
+
+The v1.5 [code](signal/README.md) and [numerical results](data/signal/README.md) use procedural transfer fixtures and archived arm helpers from v1.4. The [diagram sources](figures/editable/) and [vector plots](figures/signal/) include three simulated views rendered from the pinned FR3 model with [trace.py](signal/trace.py). The archive includes no robot meshes, recorded images, access credentials or model weights. The small numerical training file contains continuation values calculated from synthetic Grid A previews.
+
+The recorded-depth analysis samples the TUD-L frames described below. A second evaluation uses disjoint clips and reuses the development frames. The external camera study uses the [HOPE dataset](https://github.com/swtyree/hope-dataset) from S. Tyree et al., [6-DoF Pose Estimation of Household Objects for Robotic Manipulation: An Accessible Dataset and Benchmark](https://arxiv.org/abs/2203.05701), IROS 2022, via the [BOP RealSense test split](https://huggingface.co/datasets/bop-benchmark/hope/tree/ddd0a26ca3460085e93b648748160fb25e4b5566). The analysis resizes depth frames, samples horizontal strips and reports aggregate window counts. The near-range variant changes the depth scale. The [BOP dataset page](https://bop.felk.cvut.cz/datasets/) lists both collections under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). To the extent that the numerical image results in data/signal constitute adapted material, they are provided under those same terms.
+
 ## Two-request transfer study
 
 The v1.4 [experiments](fork/README.md) generate rail histories, masks and service times procedurally. The [figures](figures/fork/) use numerical results and [MuJoCo renders](fork/visual.py) of three selected simulated histories. The FR3 chain, geometry and source revision are specified in the [arm audit](fork/links.py). The additional tool and payload are geometric proxies. The repository contains no Menagerie meshes. [Planner](fork/bank.hpp), [verification](fork/check.py) and [plotting](fork/figures.py) code accompany the article. The bibliographic and technical comparisons link to the original publications and upstream repositories.

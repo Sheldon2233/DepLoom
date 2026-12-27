@@ -1,8 +1,8 @@
 # Public record
 
-[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](fork/README.md)
+[Latest paper](paper/DepLoom.pdf) · [Citation](paper/DepLoom.bib) · [Reproduction](signal/README.md)
 
-**MASHIRO MAO** · *DepLoom: Choosing Two Cached Depth Tiles for Deadline-Constrained Transfers*
+**MASHIRO MAO** · *DepLoom: Query Selection and Reply Precision for Robot Motion Planning under a Bit Budget*
 
 The dates below refer to the public repository. GitHub displays times in the reader's time zone. The two original commits are dated December 25 in UTC and December 26 in UTC+8. The manuscript uses the author's local calendar date.
 
@@ -14,6 +14,14 @@ The dates below refer to the public repository. GitHub displays times in the rea
 | v1.2 · December 2026 | Four-page short paper, twenty-page technical preprint, graph inference, reference comparisons, task simulation, dense archive measurements and a recorded-depth test. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.2) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.2/paper/DepLoom.pdf) |
 | v1.3 · December 2026 | Five-page short paper, 34-page technical preprint, joint wait/read/visit decisions and matched follow-up simulations. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.3) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.3/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.3/paper/DepLoom.pdf) |
 | v1.4 · December 2026 | Five-page short paper, 18-page preprint, proof and experiments on two historical requests for one transfer, fixed-order follow-up, archived timing correction and whole-arm checks. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.4) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.4/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.4/paper/DepLoom.pdf) |
+| v1.5 · December 2026 | Eight-page brief and 47-page preprint on query selection, reply precision and full-rank follow-up sets. Includes code, paired results and editable figures. | [Release](https://github.com/Sheldon2233/DepLoom/releases/tag/v1.5) · [Short](https://github.com/Sheldon2233/DepLoom/blob/v1.5/paper/DepLoom-Short.pdf) · [Full](https://github.com/Sheldon2233/DepLoom/blob/v1.5/paper/DepLoom.pdf) |
+
+## What changed in v1.5
+
+- The first study charges the command bit and gives an independent parallel pair a 12 ms head start. It adds fixed-pair capacity bounds, an exact partition solver, robustness checks, a three-reader control and an intervention on motion range.
+- The second study compares full-rank queries under batch read limits. A spending-matched control separates the last address from the first purchase and stopping decision. Longer lists, two orders and a two-bit neighbor rule test how many commands the controller needs.
+- [Sample E](data/signal/deadlines/) uses new layouts and millisecond deadline draws. A forward-only replay checks the two-round planner against the stored deployment tape. The release also includes additional MuJoCo tracking tests, a repeated TUD-L test and HOPE recorded depth.
+- [Reproduction](signal/README.md) and [data](data/signal/README.md) are versioned independently from the v1.4 study under `fork/`. The complete v1.4 manuscripts and earlier results remain at their [original tag](https://github.com/Sheldon2233/DepLoom/tree/v1.4).
 
 ## What changed in v1.4
 

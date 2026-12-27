@@ -1,0 +1,5 @@
+panel,menu,total,eligible,above_fixed,above_serial,above_both,extra_sum,above_single_serial,mass_over_half,positive_mass
+original,center,75600,54839,12278,0,0,0,12278,40,8607
+original,offset8,75600,48308,16131,0,0,0,16142,1671,13781
+original,interior,75600,31555,166,0,0,0,169,0,67
+original,all,75600,24545,44,0,0,0,47,0,11

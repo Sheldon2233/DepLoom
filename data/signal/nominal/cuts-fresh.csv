@@ -1,0 +1,15 @@
+panel,menu,exact,contiguous,block,speed_mm_s,id,expected_pp
+fresh,center,free3,three,185,20,14,0.05038529935
+fresh,center,free3,three,299,20,7,0.560589381
+fresh,center,free3,three,299,20,14,0.560589381
+fresh,center,free3,three,382,20,9,0.06097044627
+fresh,center,free3,three,480,20,7,0.560589381
+fresh,center,free3,three,480,20,14,0.560589381
+fresh,center,free3,three,485,20,7,0.560589381
+fresh,center,free3,three,790,20,0,0.2642052672
+fresh,center,free3,three,795,20,0,1.875579469
+fresh,center,free3,three,987,20,16,0.03556609366
+fresh,center,free3,three,990,20,0,1.114404268
+fresh,center,free3,three,1084,20,7,0.560589381
+fresh,offset8,free21,b21,56,10,0,0.1620466989
+fresh,offset8,free21,b21,831,10,15,0.03608154429

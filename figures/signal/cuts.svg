@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1130" height="326" viewBox="0 0 1130 326">
+<title>Where a contiguous code loses information</title>
+<rect x="0" y="0" width="1130" height="326" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="7" y="30" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">A</text>
+<text x="41" y="30" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Two ranges share a stop message</text>
+<text x="698" y="30" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">B</text>
+<text x="732" y="30" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Completion probability</text>
+<text x="56" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reply</text>
+<text x="375" y="70" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">First observation in position order</text>
+<polyline points="675,9 675,252" fill="none" stroke="#CAD5DF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="7" y="117" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="21" text-anchor="start">Exact</text>
+<rect x="118" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="129" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="142" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="153" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="166" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="177" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="190" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="201" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="214" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="225" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="238" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="249" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="262" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="273" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="286" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="297" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="310" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="321" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="334" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="345" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="358" y="90" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="369" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="382" y="90" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="393" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="406" y="90" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="417" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="430" y="90" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="441" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="454" y="90" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="465" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="478" y="90" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="489" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="502" y="90" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="513" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="526" y="90" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="537" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="550" y="90" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="561" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="574" y="90" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="585" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="598" y="90" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="609" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="622" y="90" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="633" y="116" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<text x="720" y="117" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="26" text-anchor="start">87.9911%</text>
+<text x="7" y="206" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="21" text-anchor="start">Ordered</text>
+<rect x="118" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="129" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="142" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="153" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="166" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="177" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="190" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="201" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="214" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="225" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="238" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="249" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="262" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="273" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="286" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="297" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="310" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="321" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="334" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="345" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="358" y="179" width="22" height="38" rx="2" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="369" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">S</text>
+<rect x="382" y="179" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="393" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="406" y="179" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="417" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="430" y="179" width="22" height="38" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="441" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="454" y="179" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="465" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="478" y="179" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="489" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="502" y="179" width="22" height="38" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="513" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="526" y="179" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="537" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="550" y="179" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="561" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="574" y="179" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="585" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="598" y="179" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="609" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<rect x="622" y="179" width="22" height="38" rx="2" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="633" y="205" fill="#FFFFFF" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="middle">C</text>
+<text x="720" y="206" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="26" text-anchor="start">87.9219%</text>
+<text x="718" y="254" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="start">Exact gain</text>
+<text x="1095" y="254" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="22" text-anchor="end">+0.0692 pp</text>
+<rect x="10" y="275" width="24" height="24" rx="3" fill="#506476" stroke="none" stroke-width="0"/>
+<text x="44" y="295" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">S   Stop at 52 ms</text>
+<rect x="244" y="275" width="24" height="24" rx="3" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="278" y="295" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">A</text>
+<rect x="299" y="275" width="24" height="24" rx="3" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="333" y="295" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">B</text>
+<rect x="354" y="275" width="24" height="24" rx="3" fill="#714C94" stroke="none" stroke-width="0"/>
+<text x="388" y="295" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">C</text>
+<text x="422" y="295" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Three tests at tile 2</text>
+<text x="1116" y="295" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Layout 399, trial 7</text>
+</svg>

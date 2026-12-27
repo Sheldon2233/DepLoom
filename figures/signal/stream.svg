@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1148" height="383" viewBox="0 0 1148 383">
+<title>Completion under a hard read budget on new transfer sequences</title>
+<rect x="0" y="0" width="1148" height="383" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="6" y="27" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">A</text>
+<text x="40" y="27" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Gain from access to feedback</text>
+<text x="617" y="27" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="24" text-anchor="start">B</text>
+<text x="651" y="27" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="23" text-anchor="start">Read decisions at a cap of 126</text>
+<polyline points="594,4 594,378" fill="none" stroke="#CAD5DF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="49" cy="59" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="69" y="66" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Up to 2 sites</text>
+<circle cx="253" cy="59" r="7" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="273" y="66" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Up to 3 sites</text>
+<text x="561" y="66" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="end">pp</text>
+<polyline points="61,294 563,294" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="300" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">0</text>
+<polyline points="61,231 563,231" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="237" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">1</text>
+<polyline points="61,168 563,168" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="174" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">2</text>
+<polyline points="61,105 208,105" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="272,105 346,105" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410,105 484,105" fill="none" stroke="#CAD5DF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="111" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">3</text>
+<text x="102" y="328" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">63</text>
+<text x="240" y="328" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">126</text>
+<text x="378" y="328" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">189</text>
+<text x="516" y="328" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="middle">252</text>
+<polyline points="102,175.226628003 240,133.783263789 378,129.11920142099999 516,129.11920142099999" fill="none" stroke="#2F628A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="102,182.85113628599998 102,167.651561049" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92,182.85113628599998 112,182.85113628599998" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92,167.651561049 112,167.651561049" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="102" cy="175.226628003" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="102" y="154.651561049" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">1.89</text>
+<polyline points="240,143.044014561 240,124.57322871" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230,143.044014561 250,143.044014561" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230,124.57322871 250,124.57322871" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="240" cy="133.783263789" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="240" y="111.57322871" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2.54</text>
+<polyline points="378,138.596582859 378,119.678766207" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="368,138.596582859 388,138.596582859" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="368,119.678766207 388,119.678766207" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="378" cy="129.11920142099999" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="378" y="106.678766207" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2.62</text>
+<polyline points="516,138.596582859 516,119.678766207" fill="none" stroke="#2F628A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="506,138.596582859 526,138.596582859" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="506,119.678766207 526,119.678766207" fill="none" stroke="#2F628A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="516" cy="129.11920142099999" r="6" fill="#FFFFFF" stroke="#2F628A" stroke-width="3"/>
+<text x="516" y="106.678766207" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2.62</text>
+<polyline points="102,220.47534915 240,258.9213826752 378,290.65315626249 516,293.9996443390634" fill="none" stroke="#006C63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="102,225.104174358 102,215.79002913300002" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92,225.104174358 112,225.104174358" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="92,215.79002913300002 112,215.79002913300002" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="102" cy="220.47534915" r="6" fill="#006C63" stroke="#006C63" stroke-width="3"/>
+<text x="102" y="202.79002913300002" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">1.17</text>
+<polyline points="240,261.793150017 240,255.92039509469998" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230,261.793150017 250,261.793150017" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230,255.92039509469998 250,255.92039509469998" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="240" cy="258.9213826752" r="6" fill="#006C63" stroke="#006C63" stroke-width="3"/>
+<text x="240" y="242.92039509469998" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">0.56</text>
+<polyline points="378,291.56088152688 378,289.54939935012" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="368,291.56088152688 388,291.56088152688" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="368,289.54939935012 388,289.54939935012" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="378" cy="290.65315626249" r="6" fill="#006C63" stroke="#006C63" stroke-width="3"/>
+<text x="378" y="276.54939935012" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">0.05</text>
+<polyline points="516,294.0 516,293.99893301719" fill="none" stroke="#006C63" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="506,294.0 526,294.0" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="506,293.99893301719 526,293.99893301719" fill="none" stroke="#006C63" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="516" cy="293.9996443390634" r="6" fill="#006C63" stroke="#006C63" stroke-width="3"/>
+<text x="516" y="280.99893301719" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="19" text-anchor="middle">0.00</text>
+<text x="302" y="369" fill="#152735" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="20" text-anchor="middle">Maximum reads per 126 transfers</text>
+<rect x="643" y="50" width="18" height="16" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="672" y="66" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">Parallel only</text>
+<rect x="873" y="50" width="18" height="16" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="902" y="66" fill="#506476" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start">With feedback</text>
+<text x="718" y="114" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Skip</text>
+<rect x="738" y="90" width="309.93357142857144" height="15" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="1057.9335714285714" y="104" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">13,997</text>
+<rect x="738" y="112" width="284.6685714285714" height="15" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="1032.6685714285713" y="126" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">12,856</text>
+<text x="718" y="170" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Single</text>
+<rect x="738" y="146" width="47.252857142857145" height="15" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="795.2528571428571" y="160" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">2,134</text>
+<rect x="738" y="168" width="38.61714285714286" height="15" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="786.6171428571429" y="182" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1,744</text>
+<text x="718" y="226" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Pair</text>
+<rect x="738" y="202" width="112.02071428571429" height="15" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="860.0207142857143" y="216" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">5,059</text>
+<rect x="738" y="224" width="121.32071428571429" height="15" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="869.3207142857143" y="238" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">5,479</text>
+<text x="718" y="282" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Triple</text>
+<rect x="738" y="258" width="88.79285714285714" height="15" rx="2" fill="#2F628A" stroke="none" stroke-width="0"/>
+<text x="836.7928571428572" y="272" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">4,010</text>
+<rect x="738" y="280" width="31.265714285714285" height="15" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="779.2657142857142" y="294" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">1,412</text>
+<text x="718" y="338" fill="#182F44" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="end">Serial</text>
+<text x="748.0" y="328" fill="#2F628A" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">0</text>
+<rect x="738" y="336" width="82.12785714285714" height="15" rx="2" fill="#006C63" stroke="none" stroke-width="0"/>
+<text x="830.1278571428571" y="350" fill="#006C63" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="18" text-anchor="start">3,709</text>
+<polyline points="736,84 736,357" fill="none" stroke="#506476" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
